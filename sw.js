@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v30-width';
+const CACHE = 'floatsting-v31-incline';
 const ASSETS = [
   './',
   './index.html',

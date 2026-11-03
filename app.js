@@ -11,7 +11,7 @@ const WORKOUTS = {
     "ex": [
       [
         "1",
-        "Bench Press",
+        "Incline Barbell Bench Press",
         "3×6–10 · 2–3m"
       ],
       [
