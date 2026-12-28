@@ -26,3 +26,12 @@
 .coach .entry{text-align:left;width:100%;overflow-wrap:anywhere}
 .coach .entry small{display:block}
 .coach img{max-width:100%;max-height:124px;border-radius:9px}
+.coach .recipes{display:grid;gap:10px;min-width:0}
+.coach .recipes:empty{display:none}
+.coach details.panel{display:block}
+.coach details summary{cursor:pointer;font-weight:700;line-height:1.5}
+.coach details summary small{display:block;font-weight:500;margin-top:3px}
+.coach details .matches{color:var(--accent)}
+.coach details strong,.coach details button{display:block;margin-top:12px}
+.coach details p{margin-top:4px}
+.coach .meter button{text-align:center}
