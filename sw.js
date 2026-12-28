@@ -72,7 +72,7 @@ async function cacheArt() {
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
-    Promise.all([caches.open(CACHE).then(c => c.addAll(ASSETS)), cacheArt()])
+    Promise.all([caches.open(CACHE).then(c => c.addAll(ASSETS.map(f => new Request(f, { cache: 'reload' })))), cacheArt()])
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -95,8 +95,9 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (req.mode === 'navigate' || (url.origin === location.origin && SHELL.test(url.pathname))) {
+    // Revalidate: the browser's own cache can hold the previous deploy for ten minutes.
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req.url, { cache: 'no-cache' }).then(function (res) {
         if (res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { try { c.put(req, copy); } catch (err) {} });
