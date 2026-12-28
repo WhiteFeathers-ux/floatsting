@@ -1,6 +1,6 @@
 ---
 name: Float & Sting
-description: Four fast screens for a lifting and swimming week, staged like an anime title card. Night plum ground, bone type, one element color per fighter.
+description: Three fast screens for a lifting and swimming week, staged like an anime title card. Night plum ground, bone type, one element color per fighter.
 colors:
   ink: "#efe9dc"
   muted: "#a69fb8"
@@ -77,7 +77,7 @@ Dela Gothic One for the session name, sheet titles, large kanji and the brand. K
 
 ## Layout
 
-One document, four views, one visible at a time, swapped in place so the timer and checks survive. A phone shows list or detail. From 900px the tabs move to a left rail and list and detail sit side by side. From 1240px a third column, the stage, shows the day's fighter full height and the hero band drops its art.
+One document, three views, one visible at a time, swapped in place so the timer and checks survive. A phone shows list or detail. From 900px the tabs move to a left rail and list and detail sit side by side. From 1240px a third column, the stage, shows the day's fighter full height and the hero band drops its art.
 
 **The No Scroll Rule.** A new element must earn its height. If a screen would scroll at 375 by 667, move detail into the sheet or tighten. Measure it, do not estimate.
 
@@ -148,8 +148,14 @@ The stage is always food. Food shows today's meals as plates with one ring for t
 
 Dish photos are generated, square, shot straight down, cropped to the rim and masked to a circle: `art/meals/*.webp`, 680px. A new recipe needs its own photo and an entry in `sw.js`.
 
+## Cooking
+
+Every recipe opens into one step at a time: a photo of what the pan should look like, one instruction at 18px, and a timer that runs as a ring around the photo. Steps roll on the same wheel but do not loop. A timer keeps running while other steps are read, chimes at zero, and the screen stays awake where the browser allows it. Raw meat, fish and eggs always carry their safe finish. Recipes from Claude use the same screen with plain numbered plates. Step photos: `art/meals/steps/<dish>-<step>.webp`, 600px, cached when first seen.
+
 ## Sets and rest
 
-The exercise in play carries one plate per set. A tap loads it and starts the rest from the plan, using the shorter end of a range. The last plate checks the exercise off. Tapping a loaded plate takes it back.
+The exercise in play carries one plate per set. A tap loads it and starts the rest from the plan, using the shorter end of a range. The last plate checks the exercise off. Tapping a loaded plate takes it back. Under it, a ruler sets the weight in 5 lb notches; the last different day stays beside it as the number to beat. Bodyweight work has no ruler.
+
+On the week list, holding a day lifts it and dropping it on another swaps the two. Move session does the same without dragging. Pause art lives under the list.
 
 Swiping sideways changes the day, or the week on the list. Tapping the art moves to the next scene.

@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v38-plates';
+const CACHE = 'floatsting-v39-cook';
 // Bump only when replacing artwork at an existing URL.
 const ART = 'floatsting-art-v1';
 const ASSETS = [
@@ -96,7 +96,7 @@ self.addEventListener('activate', function (e) {
 });
 
 // Network-first for the app shell so a deploy shows up on the next open; cache is the offline fallback.
-var SHELL = /\/(index\.html|coach\.js|coach-rig\.js|coach\.css|app\.js|app\.css|sw\.js|manifest\.json)?$/;
+var SHELL = /\/(index\.html|coach\.js|coach\.css|app\.js|app\.css|sw\.js|manifest\.json)?$/;
 
 // Cache-first for the local artwork and fonts.
 self.addEventListener('fetch', function (e) {

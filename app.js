@@ -217,50 +217,6 @@ const CARDIO = [
   },
   null
 ];
-const GUIDE = [
-  {
-    "id": "week",
-    "title": "The weekly plan",
-    "summary": "3 lifts, 2 cardio and functional days, 2 rest days",
-    "html": "<p class=\"lead\">The schedule repeats each week. Use Move session to swap days for the selected week; checks stay with each session. Swimming is paused.</p><ul><li><b>Monday.</b> Upper.</li><li><b>Tuesday.</b> Lower.</li><li><b>Wednesday.</b> Full rest.</li><li><b>Thursday.</b> Cardio and functional strength.</li><li><b>Friday.</b> Full body.</li><li><b>Saturday.</b> Cardio and functional strength.</li><li><b>Sunday.</b> Full rest.</li></ul>"
-  },
-  {
-    "id": "sets",
-    "title": "Sets, effort & progress",
-    "summary": "Rep targets and saved checks",
-    "html": "<p class=\"lead\">The displayed sets are the full target.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. Upper, Lower and the original cardio session keep their checks. New sessions start unchecked. Previous records stay on this device. The back routine has its own check in its sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
-  },
-  {
-    "id": "progress",
-    "title": "Growth & recovery",
-    "summary": "Weekly volume and adjustment rules",
-    "html": "<p class=\"lead\">Upper, Lower and Full Body cover the three lifting days. Keep an eye on pulldowns and lateral raises as you track progress.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> The lifts have 16 to 19 working sets. Leave time for a warm-up and the back routine.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
-  },
-  {
-    "id": "core",
-    "title": "Strong core",
-    "summary": "Loaded abs, bracing and trunk control",
-    "html": "<p class=\"lead\">Core is a main training goal. Strengthen the trunk while arms and legs move.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Full Body: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and farmer carry time. Finish before technique breaks down. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">The exercises and exact doses are coaching choices.</p>"
-  },
-  {
-    "id": "cardio",
-    "title": "Cardio Day and your back",
-    "summary": "Both cardio sessions and the back routine",
-    "html": "<p class=\"lead\">Thursday and Saturday pair easy cardio with functional strength and core work. Each session has its own checklist.</p><ul><li><b>Cardio.</b> 25 minutes at a pace where you can talk. A bike or incline walk is easiest to recover from.</li><li><b>Strength.</b> Sled push, farmer carry and half-kneeling chop as a circuit, 3 rounds.</li><li><b>Abs.</b> Side plank, bird dog, curl-up and dead bug. These work the trunk with low load on the spine.</li><li><b>Back routine.</b> Open it from any lifting day. About 10 minutes, 3 to 5 days a week.</li><li><b>Back off.</b> Keep the pace easy enough to talk. Stop any movement that makes your back feel worse.</li></ul><p class=\"lead\">Sources: <a href=\"https://doi.org/10.1093/ptj/78.7.754\" target=\"_blank\" rel=\"noopener\">McGill 1998, low back exercises</a> and a <a href=\"https://link.springer.com/article/10.1007/s40279-021-01587-7\" target=\"_blank\" rel=\"noopener\">43-study review of cardio with lifting</a>. The exact sets and times are coaching choices.</p>"
-  },
-  {
-    "id": "fuel",
-    "title": "Nutrition & the 160 lb goal",
-    "summary": "Surplus, protein, watching the trend",
-    "html": "<div class=\"guide-content\">\n    <p class=\"lead\">Aim for gradual weight gain while lifts improve. Reaching 160 lb does not guarantee a particular appearance or seven pounds of muscle.</p>\n    <div class=\"panel\">\n      <h3>Fuel the Build</h3>\n      <ul>\n        <li><b>Start with a small surplus.</b> Add roughly 150–250 calories to the intake that keeps body weight stable with this activity level. Adjust from weight trends rather than a watch's calorie estimate.</li>\n        <li><b>Protein: 120–145 g daily.</b> A practical target near 1.6–2.0 g/kg around the goal weight. Spread it across 3–4 meals, using foods such as eggs, dairy, fish, meat, tofu or beans.</li>\n        <li><b>Watch the trend.</b> Weigh under similar morning conditions several times a week and compare weekly averages. A conservative starting target is about 0.25–0.5 lb per week. If the average is flat for 2–3 weeks, add about 100 calories daily; reduce slightly if gaining faster or waist size rises quickly.</li>\n        <li><b>Eat for performance.</b> Include carbohydrates, fruit, vegetables and dietary fats. Keep protein consistent on rest days. No supplement is required for this plan.</li>\n        <li><b>Protect both rest days.</b> Easy walking or gentle mobility is optional. Wednesday and Sunday are free by default.</li>\n        <li><b>Think in months.</b> At the suggested pace, a seven-pound scale increase may take roughly 14–28 weeks. Water and glycogen can move the scale sooner; muscle gain varies.</li>\n      </ul>\n    </div>\n    <p class=\"lead\">Research supports adequate protein and cautions against aggressive surpluses. The calorie adjustments and slower gain target above are practical starting choices, not guaranteed outcomes. Sources: <a href=\"https://link.springer.com/article/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">ISSN protein position stand</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/37914977/\" target=\"_blank\" rel=\"noopener\">Helms et al., energy-surplus trial (2023)</a>.</p>\n    </div>"
-  },
-  {
-    "id": "care",
-    "title": "Lifting and back safety",
-    "summary": "Technique, pain and when to get help",
-    "html": "<p class=\"lead\">Train through effort, not through pain.</p><ul><li><b>Joint comfort.</b> Stop exercises that cause sharp or joint pain. Use a comfortable range and seek assessment for persistent symptoms.</li><li><b>Back pain.</b> Go lighter on Romanian deadlifts and skip cable crunches while it hurts.</li><li><b>Emergency.</b> Weakness or numbness in both legs, numbness around the groin, bladder or bowel changes, chest pain, or pain after a serious accident.</li><li><b>Call a doctor the same day.</b> Fever with back pain, or severe pain that starts suddenly or gets worse quickly.</li><li><b>Rest days.</b> Wednesday and Sunday by default. Easy walking or mobility is optional.</li></ul>"
-  }
-];
 const BACK = {
   "lead": "About 10 minutes, 3 to 5 days a week. Hold each rep 10 seconds and keep breathing.",
   "moves": [
@@ -310,11 +266,9 @@ const fighterOf = d => FIGHTERS[CAST_BY_ORIGIN[d.origin]] || FIGHTERS.rest;
 const SCENE_FX = {"flash-7":0.55,"flash-8":0.45,"fang-13":0.46,"ember-13":0.53,"volt-13":0.53,"granite-14":0.58,"tide-7":0.45,"still-12":0.45,"ember-11":0.52,"volt-11":0.48,"still-10":0.52,"granite-8":0.46,"ember-10":0.39,"fang-1":0.43,"fang-3":0.64,"fang-6":0.45,"fang-7":0.38,"fang-8":0.42,"gale-3":0.41,"still-5":0.37,"still-8":0.59,"volt-4":0.65,"volt-6":0.42,"volt-7":0.3,"fang-14":0.56,"fang-15":0.53,"fang-16":0.55,"ember-14":0.49,"ember-15":0.5,"ember-16":0.52,"volt-14":0.55,"volt-15":0.54,"volt-16":0.54,"still-14":0.49,"still-13":0.44,"still-15":0.45,"fang-17":0.51,"fang-19":0.43,"fang-18":0.49,"ember-18":0.5,"ember-20":0.51,"ember-17":0.51,"ember-19":0.31,"volt-17":0.49,"volt-18":0.51,"volt-19":0.42,"still-19":0.47,"still-16":0.46,"still-18":0.5,"still-17":0.48,"fang-20":0.56,"fang-21":0.51,"fang-22":0.55,"fang-23":0.51,"fang-24":0.49,"fang-25":0.43,"still-20":0.46,"still-21":0.5,"still-22":0.31,"ember-21":0.47,"granite-15":0.48};
 /* Rotating portraits share the same setting per fighter; earlier scenes stay in art/scenes */
 const SCENES = { gale: [7], fang: [20,23,21,25,24,22], ember: [14,18,15,21,17,19], volt: [14,17,15,18,16,19], granite: [15], tide: [7], still: [13,22,14,20,18,21], flash: [9] };
-/* Guide pages each borrow one fighter. Presentation only. */
-const TOPIC_CAST = { week: 'upper', sets: 'push', progress: 'pull', core: 'legs', cardio: 'flash', fuel: 'lower', care: 'rest' };
+const POSE_VIEWS = ['today', 'week', 'guide', 'victory'];
 const fid = f => Object.keys(FIGHTERS).find(k => FIGHTERS[k] === f);
 const heroArt = (f, inner) => '<div class="fs-hero-art" aria-hidden="true"><span class="fs-kanji">' + f.kanji + '</span>' + inner + '</div><button class="fs-art-open" data-act="castsheet" data-k="' + fid(f) + '" aria-label="View ' + f.name + '"></button>';
-const POSE_VIEWS = ['today', 'week', 'guide', 'victory'];
 const isSwim = d => !!d.cardio && /swim/i.test(d.cardio.short) && !/optional/i.test(d.cardio.short);
 
 const svg = (d, extra) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>';
@@ -322,7 +276,6 @@ const ICON = {
   coach: svg('<path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/>'),
   today: svg('<path d="M4 8v8m4-11v14m8-14v14m4-11v8M8 12h8M2 12h2m16 0h2"/>'),
   week: svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>'),
-  guide: svg('<path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM13 7a3 3 0 0 1 3-3h4v15h-3a4 4 0 0 0-4 2"/>'),
   check: svg('<path d="m5 12 4 4L19 6"/>', ' stroke-width="2.4"'),
   chev: svg('<path d="m9 6 6 6-6 6"/>', ' class="fs-chev"'),
   back: svg('<path d="m15 6-6 6 6 6"/>'),
@@ -350,9 +303,9 @@ function mount(root, opts) {
   let todayIdx = (now.getDay() + 6) % 7;
   let monday = weekStart(now);
   const S = {
-    view: opts.view || 'today', day: opts.day == null ? null : opts.day, topic: opts.topic || null,
+    view: opts.view || 'today', day: opts.day == null ? null : opts.day,
     preview: !!opts.preview, checks: {}, orders: {}, storageError: !!opts.storageError,
-    sheet: opts.sheet || null, sheetFrom: null, cast: null,
+    sheet: opts.sheet || null, sheetFrom: null,
   };
   function art(f, d, view) {
     d = d || shownDay();
@@ -476,7 +429,26 @@ function mount(root, opts) {
     let h = '<div class="fs-sets" role="group" aria-label="Sets">';
     for (let s = 0; s < n; s++) h += '<button class="fs-disc' + (s === k ? ' is-now' : '') + '" data-act="set" data-idx="' + d.idx + '" data-i="' + i + '" data-p="' + (s + 1) + '" aria-pressed="' + (s < k) + '" aria-label="Set ' + (s + 1) + '"><span>' + (s + 1) + '</span></button>';
     return h + (left ? '<button class="fs-rest-run" data-act="skiprest" aria-label="Skip rest"><b data-rest>' + clock(left) + '</b><small>Skip rest</small><i style="animation-duration:' + rest.secs + 's;animation-delay:-' + (rest.secs - left) + 's"></i></button>'
-      : '<p class="fs-rest-run">' + (rest && k ? '<b>Go</b><small>Rest is up</small>' : '<small>Tap after each set</small>') + '</p>') + '</div>';
+      : '<p class="fs-rest-run">' + (rest && k ? '<b>Go</b><small>Rest is up</small>' : '<small>Tap after each set</small>') + '</p>') + '</div>' + dialHTML(d, i);
+  }
+  /* weight on the exercise in play: a ruler dragged under a fixed mark, 5 lb a notch. The last different day stays in view as the number to beat. */
+  const LOADED = /Press|Row|Pulldown|Raise|Squat|Deadlift|Leg Curl|Extension|Crunch|Chop|Carry|Sled/, NOTCH = 14, TOP = 200;
+  const weights = read('weights-v1', {}) || {};
+  function weightOf(name, day) {
+    const log = weights[name] || {}, days = Object.keys(log).sort(), before = days.filter(k => k < day).pop();
+    return { now: log[day] ?? null, last: before ? log[before] : null, start: log[day] ?? (before ? log[before] : 45) };
+  }
+  function dialHTML(d, i) {
+    const name = d.ex[i][1]; if (!LOADED.test(name)) return '';
+    const w = weightOf(name, dateKey(d.date));
+    return '<div class="fs-dial" role="slider" tabindex="0" aria-label="Weight in pounds" aria-valuemin="0" aria-valuemax="' + TOP * 5 + '" aria-valuenow="' + w.start + '" data-name="' + name + '" data-day="' + dateKey(d.date) + '"><i class="fs-ruler" style="transform:translateX(' + -w.start / 5 * NOTCH + 'px)"></i>' +
+      '<b><span data-lb>' + w.start + '</span> lb</b><small>' + (w.last == null ? 'Drag to set' : 'Last ' + w.last) + '</small></div>';
+  }
+  function setDial(el, v, save) {
+    v = Math.max(0, Math.min(TOP * 5, Math.round(v / 5) * 5));
+    if (+el.getAttribute('aria-valuenow') !== v) { el.setAttribute('aria-valuenow', v); el.querySelector('[data-lb]').textContent = v; try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) {} }
+    if (save) { (weights[el.dataset.name] = weights[el.dataset.name] || {})[el.dataset.day] = v; write('weights-v1', weights); el.querySelector('.fs-ruler').style.transform = 'translateX(' + -v / 5 * NOTCH + 'px)'; }
+    return v;
   }
   function startRest(secs) {
     clearInterval(startRest.t); rest = secs ? { secs: secs, end: Date.now() + secs * 1000 } : null;
@@ -550,46 +522,8 @@ function mount(root, opts) {
         return '<li><button class="fs-wrow' + (isToday ? ' is-today' : '') + (n ? '' : ' is-rest') + '" style="--el:' + fighterOf(d).color + '" data-act="openday" data-idx="' + d.idx + '"' + (d.idx === sel ? ' aria-current="true"' : '') + '>' +
           '<span class="fs-wart" aria-hidden="true">' + art(fighterOf(d), d) + '</span><span class="fs-date"><small>' + DAYS[d.idx] + '</small><b>' + d.date.getDate() + '</b></span>' + av(fighterOf(d), '', d) +
           '<span class="fs-wmain"><b>' + d.name + '</b><small>' + (isToday ? 'Today' + (d.cardio ? ' · ' : '') : '') + (d.cardio ? d.cardio.short + (swimDone(d) ? ' ✓' : '') : (n || isToday ? '' : 'Recover')) + '</small></span>' + (isSwim(d) ? av(FIGHTERS.pool, 'is-mini', d) : '') + side + ICON.chev + '</button></li>';
-      }).join('') + '</ul></div>';
-  }
-
-  function topicItems(html) {
-    const box = document.createElement('div'); box.innerHTML = html;
-    const items = []; let leads = 0;
-    (function walk(node) {
-      Array.prototype.slice.call(node.children).forEach(el => {
-        if (el.matches('ul')) Array.prototype.slice.call(el.children).forEach(li => {
-          const n = li.querySelector('.n'); if (n) n.remove();
-          const b = li.querySelector('b');
-          if (!b || li.textContent.trim().indexOf(b.textContent.trim()) !== 0) { items.push({ title: null, html: li.innerHTML }); return; }
-          const full = b.textContent.trim(), cut = full.indexOf(':');
-          if (cut > 0 && cut < 24) { b.textContent = full.slice(cut + 1).trim(); items.push({ title: full.slice(0, cut), html: li.innerHTML.trim() }); }
-          else { b.remove(); items.push({ title: full.replace(/[.:]$/, ''), html: li.innerHTML.trim() }); }
-        });
-        else if (el.matches('.drills')) { const b = el.querySelector('b'), title = b ? b.textContent.trim() : 'More'; if (b) b.remove(); items.push({ title: title, html: el.innerHTML.trim() }); }
-        else if (el.matches('p')) items.push({ title: el.querySelector('a') ? 'Research and sources' : (leads++ ? 'Also' : 'Overview'), html: el.innerHTML.trim() });
-        else if (!el.matches('h3')) walk(el);
-      });
-    })(box);
-    return items.filter(i => i.title).length >= 3 && items.every(i => i.title) ? items : null;
-  }
-
-  function topicHTML(g) {
-    const items = topicItems(g.html);
-    if (!items) return '<div class="fs-topic">' + g.html + '</div>';
-    const intro = items[0].title === 'Overview' ? items[0] : null;
-    return (intro ? '<div class="fs-topic"><p>' + intro.html + '</p></div>' : '') + '<div class="fs-links">' + items.map((it, i) => it === intro ? '' :
-      '<button class="fs-link" data-act="sheet" data-sheet="guide" data-topic="' + g.id + '" data-gi="' + i + '"><span class="fs-sumtext"><b>' + it.title + '</b></span>' + ICON.chev + '</button>').join('') + '</div>';
-  }
-
-  function guideHTML() {
-    const cur = GUIDE.find(g => g.id === S.topic) || GUIDE[0];
-    const tid = fid(fighterOf(planFor(false)[todayIdx])), ck = FIGHTERS[S.cast] ? S.cast : FIGHTERS[tid] ? tid : 'rest', cf = FIGHTERS[ck], tf = FIGHTERS[TOPIC_CAST[cur.id]] || cf;
-    return '<div class="fs-md' + (S.topic ? ' has-detail' : '') + '"><div class="fs-col fs-md-list"><header class="fs-head fs-band fs-guidehero" style="--el:' + cf.color + '"><div class="fs-hero-text"><h1 class="fs-h1">Guide</h1><p class="fs-sub">How the plan works and why</p><p class="fs-eyebrow fs-meta">' + cf.label + ' · ' + cf.title + '</p></div>' + heroArt(cf, art(cf)) + '</header>' +
-      '<ul class="fs-cast" aria-label="The cast">' + ['upper', 'lower', 'push', 'pull', 'legs', 'pool', 'rest', 'flash'].map(k => '<li style="--el:' + FIGHTERS[k].color + '"><button class="fs-castbtn" data-act="cast" data-k="' + k + '" aria-pressed="' + (k === ck) + '" aria-label="' + FIGHTERS[k].name + ', ' + FIGHTERS[k].label + '">' + av(FIGHTERS[k]) + '<small>' + FIGHTERS[k].label + '</small></button></li>').join('') + '</ul>' +
-      '<ul class="fs-topics">' + GUIDE.map(g => '<li><button class="fs-trow" data-act="opentopic" data-topic="' + g.id + '"' + (g.id === cur.id ? ' aria-current="true"' : '') + '><span><b>' + g.title + '</b><small>' + g.summary + '</small></span>' + ICON.chev + '</button></li>').join('') + '</ul>' +
-      '<button class="fs-art-toggle" data-act="artmotion" aria-pressed="' + S.artMotion + '">' + (S.artMotion ? 'Pause art' : 'Animate art') + '</button></div>' +
-      '<div class="fs-col fs-md-detail fs-read"><button class="fs-back" data-act="back">' + ICON.back + 'Guide</button><header class="fs-head fs-band fs-topichero" style="--el:' + tf.color + '"><div class="fs-hero-text"><h1 class="fs-h2">' + cur.title + '</h1><p class="fs-sub">' + cur.summary + '</p></div>' + heroArt(tf, art(tf)) + '</header>' + topicHTML(cur) + '</div></div>';
+      }).join('') + '</ul><p class="fs-draghint">Hold a day, then drag it onto another to swap them.</p>' +
+      '<button class="fs-art-toggle" data-act="artmotion" aria-pressed="' + S.artMotion + '">' + (S.artMotion ? 'Pause art' : 'Animate art') + '</button></div>';
   }
 
   function sheetHTML() {
@@ -619,9 +553,6 @@ function mount(root, opts) {
       eyebrow = LONG[d.idx] + ' · ' + d.name; title = 'Back routine';
       body = '<p class="fs-sheet-lead">' + BACK.lead + '</p><ol class="fs-moves">' + BACK.moves.map(m => '<li><b>' + m[0] + '</b><span>' + m[1] + '</span><small>' + m[2] + '</small></li>').join('') + '</ol><p>' + BACK.care + '</p><p class="fs-hint">' + BACK.flags + '</p>' +
         '<button class="fs-btn is-primary" data-act="checkback" aria-pressed="' + backDone(d) + '">' + (backDone(d) ? 'Done ✓ · Undo' : 'Mark routine done') + '</button>';
-    } else if (S.sheet.kind === 'guide') {
-      const g = GUIDE.find(x => x.id === S.sheet.topic), it = topicItems(g.html)[S.sheet.gi];
-      eyebrow = g.title; title = it.title; body = '<div class="fs-topic"><p>' + it.html + '</p></div>';
     } else {
       const d = planFor(S.sheet.preview)[S.sheet.idx], isCardio = S.sheet.kind === 'cardio', c = isCardio ? splitCardio(d.cardio.note) : null;
       eyebrow = LONG[d.idx] + ' · ' + d.name; title = isCardio ? d.cardio.short : 'Session notes'; pool = isCardio && isSwim(d);
@@ -660,7 +591,6 @@ function mount(root, opts) {
   function mainHTML() {
     if (S.view === 'coach') return '<section class="coach"></section>';
 
-    if (S.view === 'guide') return guideHTML();
     const d = shownDay();
     if (S.view === 'today') return '<div class="fs-md has-detail">' + weekListHTML() + dayHTML(d, '') + stageHTML(d) + '</div>';
     return '<div class="fs-md' + (S.day == null ? '' : ' has-detail') + '">' + weekListHTML() + dayHTML(d, 'Week') + stageHTML(d) + '</div>';
@@ -668,7 +598,7 @@ function mount(root, opts) {
 
   /* ---------- paint ---------- */
   root.innerHTML = '<div class="fs-shell"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
-    [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide'], ['coach', 'Coach']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
+    [['today', 'Today'], ['week', 'Week'], ['coach', 'Coach']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
   const elMain = root.querySelector('[data-main]'), elSheet = root.querySelector('[data-sheethost]'), elBack = root.querySelector('[data-backdrop]');
   let lastScreen = '', lastEnter = '';
   const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -685,12 +615,11 @@ function mount(root, opts) {
     if (!el || !el.dataset || !el.dataset.act) return null;
     return '[data-act="' + el.dataset.act + '"]' + ['idx', 'i', 'view', 'topic', 'preview', 'k', 'd', 'p', 'gi', 'sheet', 'to'].map(k => el.dataset[k] != null ? '[data-' + k + '="' + el.dataset[k] + '"]' : '').join('');
   }
-  /* phones: the standing figure beside the workout column. The day's fighter in the tab's pose; Guide shows the featured or page fighter. Repainted only when it changes. */
+  /* phones: the standing figure beside the workout column. The day's fighter in the tab's pose. Repainted only when it changes. */
   let lastBack = '';
   function paintBackdrop() {
     const d = shownDay(), own = fighterOf(d);
     let f = own; const view = S.view;
-    if (S.view === 'guide') { const cur = GUIDE.find(g => g.id === S.topic); f = (cur && FIGHTERS[TOPIC_CAST[cur.id]]) || FIGHTERS[S.cast] || own; }
     const mine = ((opts.scenes || {})[f.key] || SCENES[f.key]);
     /* swim days share the stage with Tide, alternating scenes */
     const scenes = mine && (isSwim(d) && f === own ? [].concat.apply([], mine.map((n, i) => [[f.key, n], ['tide', SCENES.tide[i % SCENES.tide.length]]])) : mine.map(n => [f.key, n]));
@@ -726,8 +655,8 @@ function mount(root, opts) {
   }
   function render() {
     root.classList.toggle('is-art-paused', !S.artMotion || document.hidden);
-    const screen = S.view + '|' + S.day + '|' + S.topic + '|' + S.preview;
-    elMain.classList.toggle('is-enter', screen + S.cast !== lastEnter); lastEnter = screen + S.cast;
+    const screen = S.view + '|' + S.day + '|' + S.preview;
+    elMain.classList.toggle('is-enter', screen !== lastEnter); lastEnter = screen;
     const fk = root.contains(document.activeElement) ? keyOf(document.activeElement) : null, st = elMain.scrollTop;
     elMain.innerHTML = mainHTML();
     root.firstElementChild.dataset.view = S.view;
@@ -828,7 +757,6 @@ function mount(root, opts) {
     const a = el.dataset.act; let finished = null;
     if (a === 'closesheet' && el.classList.contains('fs-sheetwrap') && ev.target !== el) return;
     if (a === 'artmotion') { S.artMotion = !S.artMotion; write('character-motion', S.artMotion); }
-    else if (a === 'cast') { S.cast = el.dataset.k; }
     else if (a === 'castsheet') { if (!S.sheet || S.sheet.kind !== 'cast') S.sheetFrom = keyOf(el); S.sheet = { kind: 'cast', k: el.dataset.k, pose: 0 }; }
     else if (a === 'castpose' && S.sheet?.kind === 'cast') { S.sheet.pose = +el.dataset.p; }
     else if (a === 'move') { S.sheet = { kind: 'move', idx: +el.dataset.idx, preview: S.view === 'today' ? false : S.preview }; S.sheetFrom = keyOf(el); }
@@ -845,10 +773,10 @@ function mount(root, opts) {
       const d = planFor(S.sheet.preview)[S.sheet.idx], wk = weekChecks(d.preview);
       wk[d.key + ':swim'] = !swimDone(d); write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk);
     }
-    else if (a === 'sheet') { S.sheet = { kind: el.dataset.sheet, idx: +el.dataset.idx, topic: el.dataset.topic, gi: +el.dataset.gi, preview: S.view === 'today' ? false : S.preview }; S.sheetFrom = keyOf(el); }
+    else if (a === 'sheet') { S.sheet = { kind: el.dataset.sheet, idx: +el.dataset.idx, preview: S.view === 'today' ? false : S.preview }; S.sheetFrom = keyOf(el); }
     else if (a === 'partner') { S.sheet = { kind: 'cardio', idx: +el.dataset.idx, preview: S.view === 'today' ? false : S.preview }; S.sheetFrom = '[data-act="sheet"][data-sheet="cardio"][data-idx="' + el.dataset.idx + '"]'; }
     else if (a === 'closesheet') { S.sheet = null; }
-    else if (a === 'nav') { S.sheet = null; if (S.view === el.dataset.view) { S.day = null; S.topic = null; } S.view = el.dataset.view; if (S.view === 'today') { S.preview = false; S.day = null; } }
+    else if (a === 'nav') { S.sheet = null; if (S.view === el.dataset.view) S.day = null; S.view = el.dataset.view; if (S.view === 'today') { S.preview = false; S.day = null; } }
     else if (a === 'skiprest') { startRest(0); }
     else if (a === 'set') {
       const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], i = +el.dataset.i, p = +el.dataset.p, rx = splitRx(d.ex[i][2]), had = setsDone(d, i);
@@ -860,8 +788,7 @@ function mount(root, opts) {
     else if (a === 'check') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], arr = done(d).slice(), i = +el.dataset.i, at = arr.indexOf(i); if (at >= 0) arr.splice(at, 1); else arr.push(i); setDone(d, arr); setSets(d, i, 0); }
     else if (a === 'reset') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx]; setDone(d, []); const wk = weekChecks(d.preview); delete wk[d.key + ':sets']; write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk); startRest(0); }
     else if (a === 'openday') { if (S.view === 'today') S.view = 'week'; S.day = +el.dataset.idx; }
-    else if (a === 'back') { S.day = null; S.topic = null; }
-    else if (a === 'opentopic') { S.topic = el.dataset.topic; }
+    else if (a === 'back') { S.day = null; }
     else if (a === 'seg') { S.view='week'; S.preview = el.dataset.preview === '1'; S.day = null; }
     render();
     if (a === 'set' && finished == null && ev.detail > 0 && !reduceMotion) {
@@ -886,20 +813,74 @@ function mount(root, opts) {
   /* tap the art: next scene, or the fighter flares when the day has a single one */
   elMain.addEventListener('click', ev => {
     if (S.view === 'coach' || S.sheet || ev.target.closest('button,a,li,p,h1,.fs-prog,.fs-links')) return;
-    const col = elMain.querySelector('.fs-ex,.fs-week,.fs-topics,.fs-rest'), edge = col && col.getBoundingClientRect().right;
+    const col = elMain.querySelector('.fs-ex,.fs-week,.fs-rest'), edge = col && col.getBoundingClientRect().right;
     if (!edge || ev.clientX < edge) return;
     if (sceneList.length > 1) { clearInterval(sceneTick); nextScene(true); sceneTick = setInterval(nextScene, 5000); }
     else if (!reduceMotion) impact();
   });
+  /* the dial */
+  let dial = null;
+  root.addEventListener('pointerdown', ev => {
+    const el = ev.target.closest('.fs-dial'); if (!el || dial || ev.button) return;
+    dial = { el: el, id: ev.pointerId, x: ev.clientX, from: +el.getAttribute('aria-valuenow'), v: 0, px: ev.clientX, t: ev.timeStamp };
+    try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+    el.classList.add('is-held');
+  });
+  root.addEventListener('pointermove', ev => {
+    if (!dial || ev.pointerId !== dial.id) return;
+    dial.v = dial.v * .6 + (ev.clientX - dial.px) / Math.max(1, ev.timeStamp - dial.t) * .4; dial.px = ev.clientX; dial.t = ev.timeStamp;
+    const raw = Math.max(-10, Math.min(TOP * 5 + 10, dial.from - (ev.clientX - dial.x) / NOTCH * 5));
+    dial.el.querySelector('.fs-ruler').style.transform = 'translateX(' + -raw / 5 * NOTCH + 'px)'; setDial(dial.el, raw);
+  });
+  const dropDial = ev => {
+    if (!dial || ev.pointerId !== dial.id) return;
+    const s = dial, dx = ev.clientX - s.x; dial = null; s.el.classList.remove('is-held');
+    if (ev.type === 'pointercancel') { setDial(s.el, s.from); s.el.querySelector('.fs-ruler').style.transform = 'translateX(' + -s.from / 5 * NOTCH + 'px)'; return; }
+    setDial(s.el, s.from - (dx + (ev.timeStamp - s.t > 80 ? 0 : s.v * 120)) / NOTCH * 5, true);
+  };
+  root.addEventListener('pointerup', dropDial); root.addEventListener('pointercancel', dropDial);
+  /* hold a day in the list, drag it onto another, let go: the two sessions trade places. Move session does the same without dragging. */
+  let lift = null, eatClick = false;
+  elMain.addEventListener('pointerdown', ev => {
+    const row = ev.target.closest('.fs-wrow'); eatClick = false; if (!row || lift || ev.button) return;
+    lift = { row: row, id: ev.pointerId, y: ev.clientY, x: ev.clientX, on: false, over: null };
+    lift.t = setTimeout(() => {
+      lift.on = true; sw = null; row.classList.add('is-lifted'); row.closest('.fs-week').classList.add('is-sorting');
+      try { row.setPointerCapture(lift.id); if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+    }, 280);
+  });
+  elMain.addEventListener('pointermove', ev => {
+    if (!lift || ev.pointerId !== lift.id) return;
+    if (!lift.on) { if (Math.abs(ev.clientY - lift.y) > 8 || Math.abs(ev.clientX - lift.x) > 8) { clearTimeout(lift.t); lift = null; } return; }
+    lift.row.style.transform = 'translateY(' + (ev.clientY - lift.y) + 'px) scale(1.03)';
+    const over = [...elMain.querySelectorAll('.fs-wrow')].find(r => { if (r === lift.row) return false; const b = r.getBoundingClientRect(); return ev.clientY >= b.top && ev.clientY < b.bottom; }) || null;
+    if (over !== lift.over) { if (lift.over) lift.over.classList.remove('is-target'); if (over) over.classList.add('is-target'); lift.over = over; }
+  });
+  const dropDay = ev => {
+    if (!lift || ev.pointerId !== lift.id) return;
+    clearTimeout(lift.t); const s = lift; lift = null;
+    if (!s.on) return;
+    eatClick = true; setTimeout(() => { eatClick = false; }, 60);
+    s.row.style.transform = ''; s.row.classList.remove('is-lifted'); s.row.closest('.fs-week').classList.remove('is-sorting');
+    if (s.over) s.over.classList.remove('is-target');
+    if (ev.type !== 'pointerup' || !s.over) return;
+    const from = +s.row.dataset.idx, to = +s.over.dataset.idx;
+    swapSessions(S.preview, from, to); render(); elMain.classList.remove('is-enter');
+    if (!reduceMotion) [from, to].forEach(i => { const r = root.querySelector('.fs-wrow[data-idx="' + i + '"]'); if (r) r.animate([{ transform: 'scale(.96)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' }); });
+  };
+  elMain.addEventListener('pointerup', dropDay); elMain.addEventListener('pointercancel', dropDay);
+  elMain.addEventListener('touchmove', ev => { if (lift && lift.on) ev.preventDefault(); }, { passive: false });
+  elMain.addEventListener('contextmenu', ev => { if (ev.target.closest('.fs-wrow')) ev.preventDefault(); });
+  root.addEventListener('click', ev => { if (eatClick) { eatClick = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   /* swipe: days on Today and a day page, this and next week on the list. The page follows the finger, then the next one comes from that side. */
   let sw = null;
   const steps = dir => S.view === 'week' && S.day == null ? S.preview === (dir < 0) : S.view === 'today' || S.view === 'week' ? shownDay().idx + dir >= 0 && shownDay().idx + dir <= 6 : false;
   elMain.addEventListener('touchstart', ev => {
     const t = ev.touches[0];
-    sw = ev.touches.length > 1 || S.sheet || S.view === 'coach' || S.view === 'guide' || t.clientX < 24 || elMain.clientWidth > 899 ? null : { x: t.clientX, y: t.clientY, t: ev.timeStamp, dx: 0, on: false };
+    sw = ev.touches.length > 1 || S.sheet || S.view === 'coach' || t.clientX < 24 || ev.target.closest('.fs-dial') || elMain.clientWidth > 899 ? null : { x: t.clientX, y: t.clientY, t: ev.timeStamp, dx: 0, on: false };
   }, { passive: true });
   elMain.addEventListener('touchmove', ev => {
-    if (!sw) return;
+    if (!sw || lift && lift.on) return;
     const t = ev.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, page = elMain.firstElementChild;
     if (!sw.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 12) return; sw.on = true; }
     sw.dx = dx;
@@ -926,6 +907,8 @@ function mount(root, opts) {
   elMain.addEventListener('touchend', endSwipe, { passive: true });
   elMain.addEventListener('touchcancel', endSwipe, { passive: true });
   root.addEventListener('keydown', ev => {
+    const knob = ev.target.closest && ev.target.closest('.fs-dial'), step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[ev.key];
+    if (knob && step) { ev.preventDefault(); setDial(knob, +knob.getAttribute('aria-valuenow') + step, true); return; }
     if(ev.key==='Tab'&&S.sheet){const all=[...elSheet.querySelectorAll('button,a[href]')];const first=all[0],last=all[all.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}}
     if (ev.key === 'Escape' && S.sheet) { S.sheet = null; render(); const f = S.sheetFrom && root.querySelector(S.sheetFrom); if (f) f.focus({ preventScroll: true }); } });
 

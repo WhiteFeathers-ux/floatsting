@@ -1,4 +1,4 @@
-@container fs (max-width:899px){.fs-app .fs-nav{grid-template-columns:repeat(4,1fr)}}
+@container fs (max-width:899px){.fs-app .fs-nav{grid-template-columns:repeat(3,1fr)}}
 .fs-app .fs-shell[data-view=coach] .fs-main{display:flex;padding:0;overflow:hidden;background:var(--paper)}
 .coach{--out:cubic-bezier(.23,1,.32,1);--raise:#1b1526;--rule:#392e47;--soft-ink:#cbc4da;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 .coach ::selection{background:var(--el);color:var(--on-accent)}
@@ -42,6 +42,32 @@
 .coach .page .ticks button[aria-pressed=true]::before{background:var(--el);border-color:var(--el)}
 .coach ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--soft-ink)}
 .coach ol ::marker{color:var(--el);font-weight:700}
+/* cooking */
+.dish-acts{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.how{display:grid;gap:8px}
+.coach .page .how button{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;text-align:left;padding:7px 14px 7px 8px}
+.how .dish{width:56px;height:56px}
+.coach .how small{font-variant-numeric:tabular-nums}
+.coach.is-cooking .coach-stage h1{display:none}
+.coach.is-cooking.has-wheel .coach-stage{height:clamp(210px,41cqh,380px)}
+.cook-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:44px}
+.cook-top span{font-size:15px;font-weight:600;color:var(--soft-ink);min-width:0}
+.coach .cook-top button{min-height:44px;padding:0 4px 0 16px;color:var(--ink)}
+.cook-bar{flex:none;display:flex;gap:5px}
+.cook-bar i{flex:1;height:4px;border-radius:2px;background:var(--rule);transition:background-color .2s ease}
+.cook-bar .is-on{background:var(--el)}
+.cook-step{display:grid;gap:12px}
+.coach .cook-title{font-size:25px;line-height:1.15;margin:4px 0 0;outline:none;text-wrap:balance}
+.coach .cook-text{font-size:18px;line-height:1.5;color:var(--ink)}
+.cook-timer{display:flex;align-items:center;gap:8px}
+.cook-timer strong{flex:1;font:400 34px/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--el)}
+.coach .cook-timer .primary{flex:1;font-variant-numeric:tabular-nums}
+.coach .page .cook-other{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.cook-other strong{color:var(--el)}
+.cook-nav{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:8px;padding-bottom:12px}
+.coach .cook-nav button{min-height:52px;background:var(--soft);text-align:center;transition:transform .14s var(--out)}
+.coach .cook-nav button.primary{background:var(--el);color:var(--on-accent);font-weight:700}
+.coach .cook-nav button:active{transform:scale(.98)}
 .portions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .coach .page .portions button{padding:9px 4px}
 .coach .page .entry.has-dish{padding-left:72px;position:relative;min-height:64px}
@@ -112,7 +138,7 @@
 @container fs (min-width:900px){
   .coach{flex-direction:row}
   .coach .coach-stage{flex:0 0 200px;height:auto}
-  .coach.has-wheel .coach-stage{flex:1 1 58%;height:auto}
+  .coach.has-wheel .coach-stage,.coach.is-cooking.has-wheel .coach-stage{flex:1 1 58%;height:auto}
   .coach-stage h1{left:40px;top:36px;font-size:34px}
   .coach-deck{flex:1 1 42%;max-width:520px;margin:0;padding:36px 40px 20px 20px}
 }
