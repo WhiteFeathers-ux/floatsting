@@ -1,0 +1,28 @@
+@container fs (max-width:899px){.fs-app .fs-nav{grid-template-columns:repeat(4,1fr)}}
+.fs-shell[data-view=coach] .fs-main{display:flex;background:radial-gradient(ellipse at top right,#302039,transparent 62%),var(--paper)}
+.coach{max-width:620px;flex:1;min-height:0;width:100%;margin:auto;display:flex;flex-direction:column;gap:14px;--accent:#f4b6ce}
+.coach header,.coach .line,.coach .tabs{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.coach h1{font:25px var(--display)}
+.coach h2{font:17px var(--display);margin-top:4px}
+.coach .page{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:2px}
+.coach .page>*{flex:none}
+.coach .tabs{background:var(--surface);border-radius:12px;padding:3px;gap:2px}
+.coach button,.coach .file{border-radius:10px;min-height:44px;background:var(--soft);padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.coach .tabs button{flex:1;background:none;color:var(--muted);padding:6px}
+.coach button[aria-pressed=true],.coach button.primary{background:var(--accent);color:#180f1b}
+.coach button:disabled{opacity:.55}
+.coach p,.coach small,.coach label{font-size:14px;line-height:1.45;color:#cbc4da;overflow-wrap:anywhere;white-space:pre-wrap}
+.coach .panel{padding:14px;border-radius:14px;background:#1b1526;border:1px solid #392e47;display:grid;gap:9px;overflow-wrap:anywhere}
+.coach .meter{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.coach .meter b{display:block;font:23px var(--display);color:var(--accent)}
+.coach .meter div{min-width:0}
+.coach input,.coach textarea{font:16px var(--font,sans-serif);display:block;width:100%;padding:11px;border:1px solid #514264;border-radius:10px;background:#100d18;color:var(--ink);margin-top:3px;min-width:0}
+.coach textarea{resize:vertical;min-height:76px}
+.coach .file{display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.coach .file:focus-within{outline:2px solid var(--accent)}
+.coach input[type=file]{width:1px;height:1px;position:absolute;opacity:0;padding:0}
+.coach .msg{color:var(--ink);border-left:2px solid var(--accent);padding-left:12px}
+.coach .notice{color:#ffd199}
+.coach .entry{text-align:left;width:100%;overflow-wrap:anywhere}
+.coach .entry small{display:block}
+.coach img{max-width:100%;max-height:124px;border-radius:9px}

@@ -319,6 +319,7 @@ const isSwim = d => !!d.cardio && /swim/i.test(d.cardio.short) && !/optional/i.t
 
 const svg = (d, extra) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>';
 const ICON = {
+  coach: svg('<path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/>'),
   today: svg('<path d="M4 8v8m4-11v14m8-14v14m4-11v8M8 12h8M2 12h2m16 0h2"/>'),
   week: svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>'),
   guide: svg('<path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM13 7a3 3 0 0 1 3-3h4v15h-3a4 4 0 0 0-4 2"/>'),
@@ -609,7 +610,23 @@ function mount(root, opts) {
     if (S.view !== 'week') return planFor(false)[todayIdx];
     return planFor(S.preview)[S.day == null ? (S.preview ? 0 : todayIdx) : S.day];
   }
+  const coach = global.createCoach?.(NS, () => {
+    const week = planFor(false).map(d => ({
+      day: dateKey(d.date), session: d.name, checked: done(d).length, total: d.ex.length,
+      back: backDone(d), exercises: d.idx === todayIdx ? d.ex.map(e => e.slice(1)) : undefined
+    }));
+    const history = [-1,-2,-3].flatMap(offset => {
+      const start = dateKey(weekOf(offset));
+      const saved = read('checks:swim-core-v5:'+start,null);
+      if (!saved) return [];
+      const counts = KEYS.map(k => Array.isArray(saved[k]) ? new Set(saved[k].filter(i => Number.isInteger(i) && i>=0)).size : 0);
+      return [{start, sessionsWithChecks:counts.filter(Boolean).length, exercisesChecked:counts.reduce((a,b)=>a+b,0)}];
+    });
+    return { today: week[todayIdx].day, week, history };
+  });
   function mainHTML() {
+    if (S.view === 'coach') return '<section class="coach"></section>';
+
     if (S.view === 'guide') return guideHTML();
     const d = shownDay();
     if (S.view === 'today') return '<div class="fs-md has-detail">' + weekListHTML() + dayHTML(d, '') + stageHTML(d) + '</div>';
@@ -618,7 +635,7 @@ function mount(root, opts) {
 
   /* ---------- paint ---------- */
   root.innerHTML = '<div class="fs-shell"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
-    [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
+    [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide'], ['coach', 'Coach']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
   const elMain = root.querySelector('[data-main]'), elSheet = root.querySelector('[data-sheethost]'), elBack = root.querySelector('[data-backdrop]');
   let lastScreen = '', lastEnter = '';
   const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -682,7 +699,13 @@ function mount(root, opts) {
     elMain.innerHTML = mainHTML();
     root.firstElementChild.dataset.view = S.view;
     root.firstElementChild.style.setProperty('--el', fighterOf(shownDay()).color);
-    paintBackdrop();
+    if (S.view === 'coach') {
+      clearInterval(sceneTick);
+      lastBack = '';
+      elBack.innerHTML = '';
+      if (coach) coach(elMain.firstElementChild);
+      else elMain.textContent = 'Reopen the app online to load Coach.';
+    } else paintBackdrop();
     elSheet.innerHTML = sheetHTML();
     elMain.inert=!!S.sheet; root.querySelector('.fs-nav').inert=!!S.sheet;
     root.querySelectorAll('.fs-nav button').forEach(b => { if (b.dataset.view === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
