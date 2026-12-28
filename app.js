@@ -40,7 +40,7 @@ const WORKOUTS = {
         "2×6–10 · 90s"
       ]
     ],
-    "note": "16 working sets. Lat pulldown: pull elbows down toward the hips and let the arms rise to a full stretch at the top. Lateral raise: lead with the elbow and stop just above shoulder height. Complete each exercise before moving on. Rollouts: brace ribs over pelvis and move only as far as possible without the lower back arching. Start with a short kneeling range or a stability-ball rollout. Stop before losing trunk position; add range before load. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "16 working sets. Lat pulldown: pull elbows down toward the hips and let the arms rise to a full stretch at the top. Lateral raise: lead with the elbow and stop just above shoulder height. Complete each exercise before moving on. Rollouts: brace ribs over pelvis and move only as far as possible without the lower back arching. Start with a short kneeling range or a stability-ball rollout. Stop before losing trunk position; add range before load. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "lower": {
     "type": "lo",
@@ -85,7 +85,7 @@ const WORKOUTS = {
         "2×12–20 · 60s"
       ]
     ],
-    "note": "18 working sets. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Back squat is an alternative if a hack squat is unavailable; keep the choice consistent. Warm up separately for the hinge. Curl ribs toward pelvis during crunches. Add the smallest load once all sets reach 15 clean reps with 1–2 reps left. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "18 working sets. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Back squat is an alternative if a hack squat is unavailable; keep the choice consistent. Warm up separately for the hinge. Curl ribs toward pelvis during crunches. Add the smallest load once all sets reach 15 clean reps with 1–2 reps left. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "push": {
     "type": "up",
@@ -125,7 +125,7 @@ const WORKOUTS = {
         "2×12–20/side · 60s"
       ]
     ],
-    "note": "14 working sets. External rotation: use light resistance, keep elbow near the side and rotate without moving the torso. This is shoulder-control practice, not a heavy lift or an injury-prevention guarantee. Use a comfortable shoulder range. Keep compounds about two clean reps from failure. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "14 working sets. External rotation: use light resistance, keep elbow near the side and rotate without moving the torso. This is shoulder-control practice, not a heavy lift or an injury-prevention guarantee. Use a comfortable shoulder range. Keep compounds about two clean reps from failure. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "pull": {
     "type": "lo",
@@ -170,7 +170,7 @@ const WORKOUTS = {
         "3×10–15 · 90s"
       ]
     ],
-    "note": "17 working sets. Straight-arm pulldown: arms long with a soft elbow, sweep the bar to the thighs by driving with the lats, not the triceps. Pallof press: stand side-on to a cable at chest height, press straight out and pause 2 seconds without twisting. Train both sides. Cable crunch: curl ribs toward pelvis without pulling with the arms; build load gradually. Chest support limits lower-back fatigue before Saturday legs. Avoid forced reps. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "17 working sets. Straight-arm pulldown: arms long with a soft elbow, sweep the bar to the thighs by driving with the lats, not the triceps. Pallof press: stand side-on to a cable at chest height, press straight out and pause 2 seconds without twisting. Train both sides. Cable crunch: curl ribs toward pelvis without pulling with the arms; build load gradually. Chest support limits lower-back fatigue before Saturday legs. Avoid forced reps. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "legs": {
     "type": "lo",
@@ -215,7 +215,7 @@ const WORKOUTS = {
         "2×12–20 · 60s"
       ]
     ],
-    "note": "18 working sets; split squats mean two sets per leg, counted as two sets for each leg. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Use hand support for balance. Suitcase carry: hold one dumbbell at the side and walk slowly without leaning or shrugging; repeat on the other side. Breathe normally. Add load after every set reaches 30 seconds with level shoulders. If grip limits the trunk work, use a side plank for the same time instead. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "18 working sets; split squats mean two sets per leg, counted as two sets for each leg. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Use hand support for balance. Suitcase carry: hold one dumbbell at the side and walk slowly without leaning or shrugging; repeat on the other side. Breathe normally. Add load after every set reaches 30 seconds with level shoulders. If grip limits the trunk work, use a side plank for the same time instead. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "flash": {
     "type": "lo",
@@ -270,7 +270,7 @@ const WORKOUTS = {
         "low back down"
       ]
     ],
-    "note": "About 55 minutes with a 5 minute warm-up. <b>First two weeks:</b> 15 minutes of cardio and 2 rounds of moves 2 to 4.<br><br><b>Cardio:</b> stay easy enough to talk in full sentences. Walk if sitting bothers your back.<br><br><b>Strength:</b> do moves 2, 3 and 4 as a circuit, 3 rounds. Keep the chop light and your trunk still.<br><br><b>Abs and back:</b> hold each rep 10 seconds and keep breathing. Curl-Up: one knee bent, hands under your lower back.<br><br><b>No gym:</b> brisk walk or easy jog, step-ups 8 per leg, carry two loaded bags, and a band chop.<br><br>Stop anything that makes back pain worse. If Friday Pull numbers drop, run this day every other week."
+    "note": "About 55 minutes with a 5 minute warm-up.<br><br><b>Cardio:</b> stay easy enough to talk in full sentences. Walk if sitting bothers your back.<br><br><b>Strength:</b> do moves 2, 3 and 4 as a circuit, 3 rounds. Keep the chop light and your trunk still.<br><br><b>Abs and back:</b> hold each rep 10 seconds and keep breathing. Curl-Up: one knee bent, hands under your lower back.<br><br><b>No gym:</b> brisk walk or easy jog, step-ups 8 per leg, carry two loaded bags, and a band chop.<br><br>Stop anything that makes back pain worse. If Friday Pull numbers drop, run this day every other week."
   },
   "rest": {
     "type": "rest",
@@ -298,7 +298,7 @@ const CARDIO = [
   null,
   {
     "short": "Swim B",
-    "note": "<b>60-minute pool block: repeatable pace and technique.</b>  Use a supervised 25-metre or 25-yard pool; each 25 below is one length in that pool. Choose a shorter teaching area with an instructor if a length is not yet comfortable. Rest 30–60 seconds after each length, longer until breathing is comfortable. The clock is a time budget, not a deadline. Stop a block when its repetitions or time budget are reached; spare time is for recovery or instructor feedback, not extra lengths.<br><br><b>0–5 min:</b> Check shoulder comfort and review the technique cue.<br><b>5–15 min:</b> 4 × 25 easy freestyle.<br><b>15–30 min:</b> 4 × 25 relaxed freestyle with consistent breathing and smooth strokes.<br><b>30–50 min:</b> 2 rounds of 3 × 25 freestyle. All easy in the first two weeks. Later, if the whole session stays controlled, make the middle length of each round moderate (5/10), with the others easy. Rest 30–60 seconds after each length and 2 minutes between rounds. No sprints.<br><b>50–55 min:</b> 2 × 25 very easy.<br><b>55–60 min:</b> Recover and record distance, effort and whether the final length stayed as smooth as the first.<br><br><b>Starting dose:</b> The full outline is 400 metres/yards, including rests within the hour. For the first two visits, use half the repeats in every block if needed (200 total). A one-hour lesson can replace either session. End early if control fades; filling an hour is not the goal.<br><br><b>Progress only after two comfortable sessions:</b> Add 2 × 25 to the main set (50 total), or replace a pair of 25s with one 50 at the same total distance. Change one thing at a time; do not also reduce rest or increase speed. The hour remains the cap.<br><br><b>Pool safety:</b> No breath-holding, hyperventilation, underwater-distance challenges, paddles or butterfly sets in this beginner block. Stop for shoulder pain, dizziness or loss of breathing control. Use an instructor for skill development."
+    "note": "<b>60-minute pool block: repeatable pace and technique.</b>  Use a supervised 25-metre or 25-yard pool; each 25 below is one length in that pool. Choose a shorter teaching area with an instructor if a length is not yet comfortable. Rest 30–60 seconds after each length, longer until breathing is comfortable. The clock is a time budget, not a deadline. Stop a block when its repetitions or time budget are reached; spare time is for recovery or instructor feedback, not extra lengths.<br><br><b>0–5 min:</b> Check shoulder comfort and review the technique cue.<br><b>5–15 min:</b> 4 × 25 easy freestyle.<br><b>15–30 min:</b> 4 × 25 relaxed freestyle with consistent breathing and smooth strokes.<br><b>30–50 min:</b> 2 rounds of 3 × 25 freestyle. If the whole session stays controlled, make the middle length of each round moderate (5/10), with the others easy. Rest 30–60 seconds after each length and 2 minutes between rounds. No sprints.<br><b>50–55 min:</b> 2 × 25 very easy.<br><b>55–60 min:</b> Recover and record distance, effort and whether the final length stayed as smooth as the first.<br><br><b>Starting dose:</b> The full outline is 400 metres/yards, including rests within the hour. For the first two visits, use half the repeats in every block if needed (200 total). A one-hour lesson can replace either session. End early if control fades; filling an hour is not the goal.<br><br><b>Progress only after two comfortable sessions:</b> Add 2 × 25 to the main set (50 total), or replace a pair of 25s with one 50 at the same total distance. Change one thing at a time; do not also reduce rest or increase speed. The hour remains the cap.<br><br><b>Pool safety:</b> No breath-holding, hyperventilation, underwater-distance challenges, paddles or butterfly sets in this beginner block. Stop for shoulder pain, dizziness or loss of breathing control. Use an instructor for skill development."
   },
   null
 ];
@@ -312,20 +312,20 @@ const GUIDE = [
   {
     "id": "sets",
     "title": "Sets, effort & progress",
-    "summary": "Transition, rep targets and saved checks",
-    "html": "<p class=\"lead\">The displayed sets are the full target. Coming back after a break, use 2 sets wherever 3 are listed for two weeks.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. The revised routine starts unchecked; previous-plan records remain stored. The back routine has its own check in its sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
+    "summary": "Rep targets and saved checks",
+    "html": "<p class=\"lead\">The displayed sets are the full target.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. The revised routine starts unchecked; previous-plan records remain stored. The back routine has its own check in its sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
   },
   {
     "id": "progress",
     "title": "Growth & recovery",
     "summary": "Weekly volume and adjustment rules",
-    "html": "<p class=\"lead\">Full target: 10 direct weekly sets each for chest, quads and hamstrings; 14 for back (8 of them lat-focused pulldowns), 10 lateral-delt, 2 rear-delt, 2 shoulder-press, 2 direct biceps, 2 direct triceps and 6 calves. Core work comprises 6 cable-crunch sets, 2 rollout sets, 2 Pallof sets per side and 3 carry sets per side; these train different trunk functions and should not be treated as 13 equivalent hypertrophy sets. There are also 2 light external-rotation sets per side. Compound presses and pulls add indirect arm/shoulder work. Glutes work during squats, presses, split squats and hinges.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> Full sessions have 14–18 working sets across six or seven exercises. Aim for 45–60 minutes including warm-ups and abs; some days may take 60–65. On lower days, fit the lateral raises into calf-raise rests. If time runs out, drop a calf set first; keep the lateral raises, pulldowns and core work. Do not make it up on rest days.</li><li><b>Width block.</b> Lats and side delts are the priority: pulldowns on Upper and Pull, straight-arm pulldowns on Pull, and lateral raises on four days. Lower days get only light lateral raises, no added back work. Judge it at 4–6 weeks by more pulldown and raise reps at similar effort.</li><li><b>Transition.</b> First two weeks: cap all 3-set exercises at 2. Then move toward the displayed volume if technique, sleep and performance are stable.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
+    "html": "<p class=\"lead\">Full target: 10 direct weekly sets each for chest, quads and hamstrings; 14 for back (8 of them lat-focused pulldowns), 10 lateral-delt, 2 rear-delt, 2 shoulder-press, 2 direct biceps, 2 direct triceps and 6 calves. Core work comprises 6 cable-crunch sets, 2 rollout sets, 2 Pallof sets per side and 3 carry sets per side; these train different trunk functions and should not be treated as 13 equivalent hypertrophy sets. There are also 2 light external-rotation sets per side. Compound presses and pulls add indirect arm/shoulder work. Glutes work during squats, presses, split squats and hinges.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> Full sessions have 14–18 working sets across six or seven exercises. Aim for 45–60 minutes including warm-ups and abs; some days may take 60–65. On lower days, fit the lateral raises into calf-raise rests. If time runs out, drop a calf set first; keep the lateral raises, pulldowns and core work. Do not make it up on rest days.</li><li><b>Width block.</b> Lats and side delts are the priority: pulldowns on Upper and Pull, straight-arm pulldowns on Pull, and lateral raises on four days. Lower days get only light lateral raises, no added back work. Judge it at 4–6 weeks by more pulldown and raise reps at similar effort.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
   },
   {
     "id": "core",
     "title": "Strong core",
     "summary": "Loaded abs, bracing and trunk control",
-    "html": "<p class=\"lead\">Core is a main training goal. Strengthen the trunk while arms and legs move.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower A and Pull: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Pull: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Lower B: resist leaning.</b> Suitcase carry, 3 × 20–30 seconds per side. Walk slowly, shoulders level, breathing normally. Add load after all sets reach 30 seconds without leaning. Use side planks if grip is the limiting factor.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and carry load/time. Finish before technique breaks down. First two weeks: 2 sets wherever 3 are listed. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">The exercises and exact doses are coaching choices.</p>"
+    "html": "<p class=\"lead\">Core is a main training goal. Strengthen the trunk while arms and legs move.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower A and Pull: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Pull: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Lower B: resist leaning.</b> Suitcase carry, 3 × 20–30 seconds per side. Walk slowly, shoulders level, breathing normally. Add load after all sets reach 30 seconds without leaning. Use side planks if grip is the limiting factor.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and carry load/time. Finish before technique breaks down. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">The exercises and exact doses are coaching choices.</p>"
   },
   {
     "id": "cardio",
@@ -392,9 +392,9 @@ const FIGHTERS = {
 const fighterOf = d => FIGHTERS[d.id] || FIGHTERS.rest;
 /* scene art shown on each fighter's own day: art/scenes/<key>-<n>.webp */
 /* face x (0..1) for scenes whose subject is off center, so every face lands in the same spot */
-const SCENE_FX = {"flash-7": 0.55, "flash-8": 0.45, "fang-13": 0.46, "ember-13": 0.53, "volt-13": 0.53, "granite-14": 0.58, "tide-7": 0.45, "still-12": 0.45, "ember-11": 0.52, "volt-11": 0.48, "still-10": 0.52, "granite-8": 0.46, "ember-10": 0.39, "fang-1": 0.43, "fang-3": 0.64, "fang-6": 0.45, "fang-7": 0.38, "fang-8": 0.42, "gale-3": 0.41, "still-5": 0.37, "still-8": 0.59, "volt-4": 0.65, "volt-6": 0.42, "volt-7": 0.3};
-/* peaceful set, a different place and light for each fighter; earlier scenes stay in art/scenes */
-const SCENES = { gale: [7], fang: [13], ember: [13], volt: [13], granite: [14], tide: [7], still: [12], flash: [9] };
+const SCENE_FX = {"flash-7":0.55,"flash-8":0.45,"fang-13":0.46,"ember-13":0.53,"volt-13":0.53,"granite-14":0.58,"tide-7":0.45,"still-12":0.45,"ember-11":0.52,"volt-11":0.48,"still-10":0.52,"granite-8":0.46,"ember-10":0.39,"fang-1":0.43,"fang-3":0.64,"fang-6":0.45,"fang-7":0.38,"fang-8":0.42,"gale-3":0.41,"still-5":0.37,"still-8":0.59,"volt-4":0.65,"volt-6":0.42,"volt-7":0.3,"fang-14":0.56,"fang-15":0.53,"fang-16":0.55,"ember-14":0.49,"ember-15":0.5,"ember-16":0.52,"volt-14":0.55,"volt-15":0.54,"volt-16":0.54,"still-14":0.49,"still-13":0.44,"still-15":0.45};
+/* Rotating portraits share the same setting per fighter; earlier scenes stay in art/scenes */
+const SCENES = { gale: [7], fang: [14,15,16], ember: [14,15,16], volt: [14,15,16], granite: [14], tide: [7], still: [13,14,15], flash: [9] };
 /* Guide pages each borrow one fighter. Presentation only. */
 const TOPIC_CAST = { week: 'upper', sets: 'push', progress: 'pull', core: 'legs', cardio: 'flash', fuel: 'lower', care: 'rest' };
 const fid = f => Object.keys(FIGHTERS).find(k => FIGHTERS[k] === f);
@@ -452,16 +452,16 @@ function mount(root, opts) {
     const cw = w / 2, ch = extra ? h : f.key === 'tide' ? (pose < 2 ? 670 : 728) : h / 2;
     const x = (pose % 2) * cw, y = extra ? 0 : f.key === 'tide' ? (pose < 2 ? 0 : 674) : Math.floor(pose / 2) * ch;
     const faces = {
-      gale: [[50,44],[43,46],[52,23],[46,39]],
-      fang: [[55,18],[47,23],[47,18],[50,21]],
-      ember: [[47,33],[43,34],[49,24],[46,35]],
-      volt: [[50,27],[49,28],[50,17],[50,21]],
-      still: [[52,21],[52,36],[51,22],[50,24]],
-      tide: [[57,40],[46,39],[55,36],[51,45]],
-      granite: [[55,23],[55,22],[52,22],[53,23]],
-      flash: [[47,21],[46,31],[48,21],[58,32]]
+      gale: [[50,22],[50,22],[48,23],[49,23]],
+      fang: [[51,25],[48,25],[52,26],[58,23]],
+      ember: [[47,28],[42,29],[51,29],[42,29]],
+      volt: [[49,30],[46,28],[56,31],[54,32]],
+      still: [[49,27],[44,20],[49,29],[40,26]],
+      tide: [[59,36],[58,25],[54,23],[59,24]],
+      granite: [[49,22],[52,20],[51,23],[46,20]],
+      flash: [[58,22],[53,28],[56,27],[54,29]]
     };
-    const face = extra ? [[57,34],[48,35]][pose] : faces[f.key][pose];
+    const face = extra ? [[53,26],[57,26]][pose] : faces[f.key][pose];
     const src = global.FS_ART ? global.FS_ART[file] : 'art/' + file;
     const phase = ['gale','fang','ember','volt','still','tide','granite','flash'].indexOf(f.key) * .7 + pose * .4;
     return '<svg class="fs-art fs-art-' + f.key + '" data-pose="' + f.key + '-' + (extra ? pose + 4 : pose) + '" style="--art-phase:-' + phase + 's;--zoom:270%;--fx:-' + face[0] + '%;--fy:-' + face[1] + '%" width="' + cw + '" height="' + ch + '" viewBox="0 0 ' + cw + ' ' + ch + '" preserveAspectRatio="xMidYMin slice" overflow="hidden" aria-hidden="true">' +
@@ -576,7 +576,7 @@ function mount(root, opts) {
       '<span class="fs-count' + (full ? ' is-done' : '') + '">' + (full ? 'Complete' : dn.length + ' of ' + n) + '</span>' +
       (dn.length ? '<button class="fs-reset" data-act="reset" data-idx="' + d.idx + '">Reset</button>' : '') + '</div>';
     const up = d.ex.findIndex((e, i) => dn.indexOf(i) < 0);
-    h += '<ul class="fs-ex' + (d.ex.length > 7 ? ' is-long is-xl' : d.ex.length > 6 ? ' is-long' : '') + '" style="--kj:\'' + f.kanji + '\'">' + d.ex.map((e, i) => {
+    h += '<ul class="fs-ex">' + d.ex.map((e, i) => {
       const rx = splitRx(e[2]), on = dn.indexOf(i) >= 0;
       return '<li><button class="fs-row' + (opts.focusDemo === i ? ' is-focus' : '') + (i === up ? ' is-next' : '') + '" style="--i:' + i + '" data-act="check" data-idx="' + d.idx + '" data-i="' + i + '" aria-pressed="' + on + '">' +
         '<span class="fs-box"><span>' + e[0] + '</span>' + ICON.check + '</span><span class="fs-name">' + e[1] + '</span>' +
@@ -745,7 +745,7 @@ function mount(root, opts) {
   }
 
   /* ---------- paint ---------- */
-  root.innerHTML = '<div class="fs-shell" data-rows="' + (opts.rows || 'b') + '"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
+  root.innerHTML = '<div class="fs-shell"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
     [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide'], ['timer', 'Timer']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span data-navlabel>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
   const elMain = root.querySelector('[data-main]'), elTimerTab = root.querySelector('.fs-nav [data-view="timer"]'), elSheet = root.querySelector('[data-sheethost]'), elBack = root.querySelector('[data-backdrop]');
   let lastScreen = '', lastEnter = '';

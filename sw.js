@@ -1,4 +1,6 @@
-const CACHE = 'floatsting-v32-peaceful';
+const CACHE = 'floatsting-v33-cast';
+// Bump only when replacing artwork at an existing URL.
+const ART = 'floatsting-art-v1';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +12,15 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
+  './fonts/fonts.css',
+  './fonts/dela.woff2',
+  './fonts/hanken-400.woff2',
+  './fonts/hanken-500.woff2',
+  './fonts/hanken-600.woff2',
+  './fonts/hanken-700.woff2'
+];
+
+const ART_FILES = [
   './art/gale-poses.webp',
   './art/fang-poses.webp',
   './art/ember-poses.webp',
@@ -19,17 +30,34 @@ const ASSETS = [
   './art/still-poses.webp',
   './art/flash-poses.webp',
   './art/tide-pair-poses.webp',
-  './fonts/fonts.css',
-  './fonts/dela.woff2',
-  './fonts/hanken-400.woff2',
-  './fonts/hanken-500.woff2',
-  './fonts/hanken-600.woff2',
-  './fonts/hanken-700.woff2'
+  './art/scenes/gale-7.webp',
+  './art/scenes/fang-14.webp',
+  './art/scenes/fang-15.webp',
+  './art/scenes/fang-16.webp',
+  './art/scenes/ember-14.webp',
+  './art/scenes/ember-15.webp',
+  './art/scenes/ember-16.webp',
+  './art/scenes/volt-14.webp',
+  './art/scenes/volt-15.webp',
+  './art/scenes/volt-16.webp',
+  './art/scenes/flash-9.webp',
+  './art/scenes/granite-14.webp',
+  './art/scenes/still-13.webp',
+  './art/scenes/still-14.webp',
+  './art/scenes/still-15.webp',
+  './art/scenes/tide-7.webp',
 ];
+
+async function cacheArt() {
+  const cache = await caches.open(ART);
+  const hits = await Promise.all(ART_FILES.map(file => cache.match(file)));
+  const missing = ART_FILES.filter((file, i) => !hits[i]);
+  if (missing.length) await cache.addAll(missing);
+}
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })
+    Promise.all([caches.open(CACHE).then(c => c.addAll(ASSETS)), cacheArt()])
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -37,7 +65,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k.startsWith('floatsting-') && k !== CACHE; })
+      return Promise.all(keys.filter(function (k) { return k.startsWith('floatsting-') && k !== CACHE && k !== ART; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -65,16 +93,13 @@ self.addEventListener('fetch', function (e) {
     );
     return;
   }
-  e.respondWith(
-    caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) {
-          try { c.put(req, copy); } catch (err) {}
-        });
-        return res;
-      }).catch(function () { return cached; });
-    })
-  );
+  if (url.origin !== location.origin) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(url.pathname.includes('/art/') ? ART : CACHE);
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    const res = await fetch(req);
+    if (res.ok) await cache.put(req, res.clone()).catch(() => {});
+    return res;
+  })());
 });
