@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v39-cook';
+const CACHE = 'floatsting-v40-clear';
 // Bump only when replacing artwork at an existing URL.
 const ART = 'floatsting-art-v1';
 const ASSETS = [

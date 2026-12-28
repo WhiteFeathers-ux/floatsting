@@ -554,7 +554,8 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app .fs-backdrop{inset:0 0 0 40%;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(#000 80%,transparent 96%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(#000 80%,transparent 96%);mask-composite:intersect}
   .fs-app .fs-backdrop .fs-art{left:54%;top:20%;width:max(132cqw,58cqh)}
   .fs-app .fs-backdrop .fs-kanji{display:none}
-  .fs-app .fs-main{background:radial-gradient(70% 60% at 86% 34%,color-mix(in srgb,var(--el) 30%,transparent),transparent 72%)}
+  /* the page sits above the art: any tint here would wash over the character */
+  .fs-app .fs-main{background:none}
   .fs-app :is(.fs-hero,.fs-band){flex:0 0 auto;margin:0 -20px 0;padding:6px 0 0;background:none;overflow:visible}
   .fs-app :is(.fs-hero,.fs-band)::after,.fs-app :is(.fs-hero,.fs-band) .fs-hero-art{display:none}
   .fs-app :is(.fs-hero,.fs-band) .fs-hero-text{flex:0 0 60%;max-width:60%;padding:0 0 2px 20px}
@@ -727,7 +728,6 @@ html,body{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%
   .fs-app .fs-scene{position:absolute;top:0;left:72%;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .9s ease;
     -webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
   .fs-app .fs-scene.is-on{opacity:1}
-  .fs-app .fs-scenes::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,18,.55),transparent 45%)}
 }
 
 /* ============ workout rows: each exercise is its own card in the day's fighter color ============ */
