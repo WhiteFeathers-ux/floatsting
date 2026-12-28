@@ -1,8 +1,8 @@
-window.createCoach = function (ns, workout) {
-  const endpoint = location.origin === 'http://127.0.0.1:8735' ? '/coach/ask' : null;
+window.createCoach = function (ns, workout, look) {
+  const endpoint = location.origin === 'http://127.0.0.1:18735' ? '/coach/ask' : null;
   const key = ns + 'coach-1';
   const empty = {profile:{goal:160,protein:130},log:{},chat:[]};
-  let data, box, tab = 'Food', selected, draft, question = '', photo, token = '', busy = false, error = '', result;
+  let data, box, tab = 'Food', selected, draft, question = '', photo, token = '', busy = false, error = '', result, status = '', spot = '', rig, rigState = '';
   try { data = JSON.parse(localStorage.getItem(key)) || empty; }
   catch { data = empty; error = 'Saved data could not be read.'; }
   function save(next) {
@@ -34,7 +34,51 @@ window.createCoach = function (ns, workout) {
   function totals(rows) {
     return rows.reduce((a,m)=>({calories:a.calories+m.calories,protein:a.protein+m.protein}),{calories:0,protein:0});
   }
+  /* ---------- stage: the 3D code loads only when Coach first opens ---------- */
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !look().motion;
+  function stage() {
+    if (rigState) return;
+    const start = () => {
+      try { rig = window.createRig({still, onSpot:id=>{spot=spot===id?'':id;render();}}); rigState='on'; }
+      catch { rigState='off'; }
+      render();
+    };
+    if (window.createRig) { rigState='on'; start(); return; }
+    rigState='loading';
+    const tag=document.createElement('script');
+    tag.src='coach-rig.js'; tag.onload=start; tag.onerror=()=>{rigState='off';render();};
+    document.head.append(tag);
+  }
+  const num = n => Math.round(n).toLocaleString('en-US');
+  function facts(total,p) {
+    const c=workout(), t=c.week.find(d=>d.day===c.today), goal=+p.protein, n=goal?Math.max(0,Math.min(4,Math.floor(total.protein*4/goal+1e-6))):0;
+    return {
+      session:t, loaded:n,
+      plates:!goal?'Set a protein goal in Profile and every quarter of it loads a pair of plates.'
+        :n===4?'Protein goal met. All four pairs loaded.'
+        :n+' of 4 pairs loaded. '+num(goal*(n+1)/4-total.protein)+' g more protein loads the next one.',
+      grip:t.total?t.session+' today, '+t.checked+' of '+t.total+' exercises done.':t.session+' today. Nothing to lift.'
+    };
+  }
+  function drawStage(total,p) {
+    const f=facts(total,p);
+    let el=box.querySelector('.coach-stage');
+    if(!el){
+      el=document.createElement('div');el.className='coach-stage';box.prepend(el);
+      node(el,'h1','Coach');node(el,'p',null,'coach-callout').setAttribute('aria-live','polite');node(el,'span','Drag to spin','coach-hint');
+    }
+    if(rig&&rig.el.parentNode!==el){el.prepend(rig.el);rig.attach();}
+    el.classList.toggle('is-flat',rigState==='off');
+    const line=el.querySelector('.coach-callout');
+    line.textContent=spot?f[spot]:'';line.classList.toggle('is-on',!!spot);
+    el.querySelectorAll('.rig-spot').forEach(b=>b.setAttribute('aria-pressed',b.dataset.spot===spot));
+    if(!rig)return;
+    rig.set({color:look().color,protein:+p.protein?total.protein/+p.protein:0,calories:+p.calories?total.calories/+p.calories:0,goal:p.goal,
+      label:'Dumbbell. '+f.plates+' Use the left and right arrow keys to turn it.',names:{plates:'Protein plates',grip:'Today’s session'}});
+    rig.pose(tab);
+  }
   function switchTo(name) {
+    spot='';
     tab=name; selected=null; draft=null; photo=null; result=null; question=''; render();
   }
   function edit(m,i) {
@@ -87,14 +131,14 @@ window.createCoach = function (ns, workout) {
         return;
       }
       const terms=[...new Set(question.toLowerCase().split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean))];
-      const ranked=recipes[occasion].map(recipe=>({recipe,hits:terms.filter(t=>recipe[4].toLowerCase().includes(t))})).sort((a,b)=>b.hits.length-a.hits.length);
+      const ranked=recipes[occasion].map(recipe=>({recipe,hits:terms.filter(t=>{const list=recipe[4].toLowerCase(),one=t.replace(/(?<=o)es$|s$/,'');return list.includes(t)||one.length>2&&list.includes(one);})})).sort((a,b)=>b.hits.length-a.hits.length);
       node(list,'h2','5 '+occasion.toLowerCase()+' choices');
       node(list,'small',terms.length?(ranked[0].hits.length?'Best ingredient matches first. Check each list for extras.':'No exact matches. Try a shorter ingredient name.'):'List ingredients separated by commas to rank these recipes.');
       node(list,'small','One serving each. Times assume cooked grains, beans, meat and seafood. Offline recipes don’t apply profile preferences.');
       for(const {recipe:[name,time,calories,protein,ingredients,steps],hits} of ranked){
         const card=node(list,'details',null,'panel');
         const title=node(card,'summary',name);
-        node(title,'small',time+' min · ~'+calories+' kcal · '+protein+' g protein');
+        node(title,'small',time+' min, about '+calories+' kcal, '+protein+' g protein');
         if(hits.length)node(title,'small','Uses '+hits.join(', '),'matches');
         node(card,'strong','Ingredients');node(card,'p',ingredients);
         node(card,'strong','Method');node(card,'p',steps);
@@ -105,59 +149,76 @@ window.createCoach = function (ns, workout) {
     input.oninput=()=>{question=input.value;result=null;custom.replaceChildren();show();};
     if(token){
       btn(page,busy?'Working…':'Ask Claude for '+occasion.toLowerCase()+' ideas',()=>ask('ideas'),'primary').disabled=busy;
+      review(page,'ideas');
       if(result){
         node(custom,'p',result.answer,'msg');
         for(const m of result.meals){
           const card=node(custom,'div',null,'panel');node(card,'strong',m.name);
-          node(card,'p',m.detail);node(card,'small','Estimate · '+m.calories+' kcal · '+m.protein+' g protein');
+          node(card,'p',m.detail);node(card,'small','Estimate: '+num(m.calories)+' kcal, '+num(m.protein)+' g protein');
           btn(card,'Review and log',()=>edit(m,null));
         }
       }
-    } else node(page,'small','Offline cookbook · Claude is disconnected');
+    }
     page.append(list);
     show();
   }
-  async function ask(task) {
-    if (busy) return;
+  function payload(task) {
     const context=workout(), day=context.today;
-    if (!endpoint) { error='Offline preview. Claude is locked.'; render(); return; }
-    if (!token) { error='Connect Claude in Profile first. You can still log meals manually.'; render(); return; }
-    if (task!=='ideas' && !question.trim() && !photo) { error='Add a question, ingredients or a meal first.'; render(); return; }
-    busy=true; result=null;
-    const payload={task,occasion:task==="ideas"?occasion:undefined,question,profile:data.profile,workout:context,
+    return {task,occasion:task==='ideas'?occasion:undefined,question,profile:data.profile,workout:context,
       foodToday:(data.log[day]||[]).map(({name,calories,protein})=>({name,calories,protein})),
       recent:Object.keys(data.log).sort().filter(k=>k<day).slice(-7).map(date=>({date,...totals(data.log[date])})),
-      chat:task==='chat'?data.chat.slice(-3):[],image:photo?.split(',')[1]};
+      chat:task==='chat'?data.chat.slice(-3):[],image:task==='estimate'?photo?.split(',')[1]:undefined};
+  }
+  function review(parent,task) {
+    const d=node(parent,'details',null,'sent'); node(d,'summary','See exactly what gets sent');
+    const pre=node(d,'pre'); pre.tabIndex=0;
+    d.ontoggle=()=>{
+      if(!d.open)return;
+      const {task:_,image,...rest}=payload(task);
+      pre.textContent=JSON.stringify(rest,null,1).replace(/[{}[\]"]/g,'').replace(/,$/gm,'').replace(/^\s*\n/gm,'')+(image?'\n photo: attached, '+num(image.length*.75/1024)+' KB':'');
+    };
+  }
+  async function ask(task) {
+    if (busy) return;
+    if (!endpoint) { error='Claude isn’t available in this copy. You can still log meals.'; render(); return; }
+    if (!token) { error='Connect Claude in Profile first. You can still log meals.'; render(); return; }
+    if (task!=='ideas' && !question.trim() && !photo) { error=task==='chat'?'Type a question first.':'Describe the meal or add a photo first.'; render(); return; }
+    busy=true; result=null;
+    const sent=payload(task);
     render();
     try {
       const response=await fetch(endpoint,{method:'POST',cache:'no-store',redirect:'error',
         headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
-        body:JSON.stringify(payload),signal:AbortSignal.timeout(48000)});
-      if (response.status===401) { token=''; throw Error('Check your access code in Profile.'); }
+        body:JSON.stringify(sent),signal:AbortSignal.timeout(100000)});
+      if (response.status===401) { token=status=''; throw Error('That access code was not accepted. Enter it again in Profile.'); }
+      if (response.status===503) token=status='';
       const answer=await response.json();
       if (!response.ok) throw Error(answer.error||'Claude is unavailable.');
+      status='ok';
       if (task==='chat') {
         const chat=[...data.chat,{question,answer:answer.answer}].slice(-25);
         if (!save({...data,chat})) result=answer;
         question='';
       } else result=answer;
       photo=null;
-    } catch(e) { error=e instanceof SyntaxError || e instanceof TypeError?'Coach is offline. Your log is still available.':e.message; }
+    } catch(e) { error=e.name==='TimeoutError'?'Claude took too long. That request may still count toward today’s limit.':e instanceof SyntaxError||e instanceof TypeError?'Couldn’t reach the coach server. Your log still works.':e.message; }
     finally { busy=false; render(); }
   }
   function render() {
     if (!box?.isConnected) return;
     const day=workout().today, rows=data.log[day]||[], p=data.profile;
-    box.replaceChildren();
-    const head=node(box,'header');
-    node(head,'h1','Coach'); node(head,'small',day);
-    const tabs=node(box,'div',null,'tabs');
+    const total=totals(rows);
+    [...box.children].forEach(c=>{if(!c.matches('.coach-stage'))c.remove();});
+    box.dataset.tab=draft?'Edit':tab;
+    drawStage(total,p); stage();
+    const deck=node(box,'div',null,'coach-deck');
+    const tabs=node(deck,'div',null,'tabs');
     for(const t of ['Food','Ideas','Chat','Profile']){
       const b=btn(tabs,t,()=>switchTo(t));
       b.setAttribute('aria-pressed',t===tab); b.disabled=busy;
     }
-    if(error) node(box,'p',error,'notice').role='alert';
-    const page=node(box,'div',null,'page');
+    if(error) node(deck,'p',error,'notice').role='alert';
+    const page=node(deck,'div',null,'page');
     if (draft) {
       node(page,'h2',selected==null?'Review meal':'Edit meal');
       if(draft.detail) node(page,'p',draft.detail);
@@ -194,37 +255,43 @@ window.createCoach = function (ns, workout) {
         if(save({...data,profile:Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value.trim()]))}))switchTo('Food');
         else node(form,'p',error,'notice');
       };
-      node(page,'h2','Private connection');
-      if (!endpoint) node(page,'p','Offline preview. Claude is locked until included credits are verified.');
+      node(page,'h2','Claude');
+      if (!endpoint) node(page,'p','Not available in this copy. Logging, recipes and the plates all work without it.');
       else {
-      node(page,'p','Use your coach access code. Never enter an API key or Claude password.');
-      const code=field(page,'Access code','','password');code.autocomplete='off';
-      btn(page,token?'Disconnect':'Use code this session',()=>{
-        if(token)token='';
-        else if(/^(?!sk-)[A-Za-z0-9_-]{32,128}$/i.test(code.value))token=code.value;
-        else error='Use the private coach code from setup.';
-        render();
-      });
+        node(page,'p',!token?'Not connected.':status==='ok'?'Connected. Claude answered this session.':'Code entered, not tested yet. The first question you send will check it.','state').dataset.state=token?status||'entered':'off';
+        if(token)btn(page,'Disconnect',()=>{token=status='';render();});
+        else {
+          const code=field(page,'Coach access code','','password');code.autocomplete='off';
+          btn(page,'Use code this session',()=>{
+            if(/^(?!sk-)[A-Za-z0-9_-]{32,128}$/i.test(code.value.trim())){token=code.value.trim();status='';}
+            else error='That isn’t a coach access code. Use the one setup printed, not an API key or password.';
+            render();
+          });
+        }
+        node(page,'p','Every request goes through your Mac mini to Claude. It includes your profile, this week’s workouts, counts for the last three weeks, today’s meals and totals for the last seven logged days. Chat adds the last three exchanges. A photo is sent only if you attach one, and this app doesn’t keep it.');
       }
-      node(page,'p','Your entries stay in this browser. Each request shares your profile, current week, three prior weeks of workout counts, today’s meals, seven logged days of totals and any attached photo with the coach server and Claude. Chat includes the last three exchanges. This app does not save photos.');
-      btn(page,'Clear coach data',()=>{if(confirm('Delete all meals, profile and chats on this device? Workout checks will stay.')){if(save(empty)){token='';switchTo('Food');}else render();}});
+      node(page,'p','Your profile, meals and chats are saved only in this browser.');
+      btn(page,'Clear coach data',()=>{if(confirm('Delete all meals, profile and chats on this device? Workout checks will stay.')){if(save(empty)){token=status='';switchTo('Food');}else render();}});
       return;
     }
     if(tab==='Food'){
-      const total=totals(rows),meter=node(page,'div',null,'meter');
-      for(const [k,title] of [['calories','Calories'],['protein','Protein (g)']]){
-        const cell=node(meter,'div',null,'panel');
-        node(cell,'small',title);node(cell,'b',total[k]);node(cell,'small',p[k]?'Goal '+p[k]:'Set goal in Profile');
+      const meter=node(page,'dl',null,'fuel');
+      for(const [k,title,unit] of [['protein','Protein','g'],['calories','Calories','']]){
+        const goal=+p[k], cell=node(meter,'div'), gap=goal-total[k];
+        node(cell,'dt',title);
+        const v=node(cell,'dd');node(v,'b',num(total[k]));if(goal)node(v,'span','of '+num(goal)+(unit&&' '+unit));else if(unit)node(v,'span',unit);
+        node(cell,'dd',goal?gap>0?num(gap)+(unit&&' '+unit)+' to go':'Goal met':'No goal set','left');
       }
-      btn(page,'+ Log manually',()=>edit({},null)).disabled=busy;
+      btn(page,'Log a meal',()=>edit({},null),'primary').disabled=busy;
     }
     if(tab==='Ideas') return ideas(page,p);
     const task=tab==='Food'?'estimate':'chat';
     if(task==='chat'){
-      node(page,'h2','Ask about your plan');
+      node(page,'h2','Ask about your plan');page.classList.add('is-chat');
       for(const c of data.chat){node(page,'p',c.question);node(page,'p',c.answer,'msg');}
     }
-    const input=field(page,task==='estimate'?'What did you eat?':'Your question',question,'area');
+    if(token){
+    const input=field(page,task==='estimate'?'Or describe it and let Claude estimate':'Your question',question,'area');
     input.oninput=()=>{question=input.value;};input.disabled=busy;
     if(task==='estimate'&&!busy){
       if(photo){node(page,'img').src=photo;btn(page,'Remove photo',()=>{photo=null;render();});}
@@ -234,24 +301,28 @@ window.createCoach = function (ns, workout) {
         file.onchange=async()=>{if(!file.files.length)return;busy=true;render();try{photo=await resize(file.files[0]);}catch{error='Could not read the photo. Try a smaller JPEG.';}finally{busy=false;render();}};
       }
     }
-    if(!token)node(page,'small','Claude is disconnected. See Profile for setup.');
-    btn(page,busy?'Working…':task==='estimate'?'Estimate with Claude':'Send to Claude',()=>ask(task),'primary').disabled=busy;
+    btn(page,busy?'Working…':task==='estimate'?'Estimate with Claude':'Send to Claude',()=>ask(task),task==='chat'?'primary':'').disabled=busy;
+    review(page,task);
+    } else if(task==='chat'){
+      node(page,'p',endpoint?'Chat needs Claude. Enter your coach access code in Profile to start.':'Chat needs Claude, which isn’t available in this copy.');
+      if(endpoint)btn(page,'Open Profile',()=>switchTo('Profile'),'primary');
+    }
     if(result){
       node(page,'p',result.answer,'msg');
       for(const m of result.meals){
         const card=node(page,'div',null,'panel');node(card,'strong',m.name);
-        node(card,'p',m.detail);node(card,'small','Estimate · '+m.calories+' kcal · '+m.protein+' g protein');
+        node(card,'p',m.detail);node(card,'small','Estimate: '+num(m.calories)+' kcal, '+num(m.protein)+' g protein');
         btn(card,'Review and log',()=>edit(m,null));
       }
-      if(task!=='chat')page.querySelector('.msg').scrollIntoView({block:'nearest'});
+      if(task!=='chat')page.querySelector('.msg')?.scrollIntoView({block:'nearest'});
     }
     if(tab==='Food'){
       node(page,'h2','Today’s meals');
-      if(!rows.length)node(page,'p','No meals logged yet.');
+      if(!rows.length)node(page,'p','Nothing logged yet. Each quarter of your protein goal loads a pair of plates.');
       rows.forEach((m,i)=>{
         const entry=btn(page,m.name,()=>edit(m,i),'entry');
         entry.disabled=busy;
-        node(entry,'small',m.calories+' kcal · '+m.protein+' g protein');
+        node(entry,'small',num(m.calories)+' kcal, '+num(m.protein)+' g protein');
       });
     }
     if(task==='chat')page.scrollTop=page.scrollHeight;

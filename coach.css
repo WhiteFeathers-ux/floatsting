@@ -1,37 +1,104 @@
 @container fs (max-width:899px){.fs-app .fs-nav{grid-template-columns:repeat(4,1fr)}}
-.fs-shell[data-view=coach] .fs-main{display:flex;background:radial-gradient(ellipse at top right,#302039,transparent 62%),var(--paper)}
-.coach{max-width:620px;flex:1;min-height:0;width:100%;margin:auto;display:flex;flex-direction:column;gap:14px;--accent:#f4b6ce}
-.coach header,.coach .line,.coach .tabs{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.coach h1{font:25px var(--display)}
-.coach h2{font:17px var(--display);margin-top:4px}
-.coach .page{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:2px}
+.fs-app .fs-shell[data-view=coach] .fs-main{display:flex;padding:0;overflow:hidden;background:var(--paper)}
+.coach{--out:cubic-bezier(.23,1,.32,1);--raise:#1b1526;--rule:#392e47;--soft-ink:#cbc4da;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.coach ::selection{background:var(--el);color:var(--on-accent)}
+
+/* stage */
+.coach-stage{position:relative;flex:none;height:clamp(210px,42cqh,380px);overflow:hidden;background:var(--paper)}
+.coach:not([data-tab=Food]) .coach-stage{height:clamp(128px,23cqh,210px)}
+.coach-stage::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--paper) 96%);pointer-events:none}
+.coach-callout,.coach-hint{z-index:1}
+.coach-stage h1{position:absolute;left:20px;top:calc(var(--sat) + 12px);font:400 27px/1.1 var(--display);pointer-events:none}
+.rig{position:absolute;inset:0;animation:rig-in .5s var(--out)}
+.rig canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px;-webkit-user-select:none;user-select:none}
+.rig.is-held canvas{cursor:grabbing}
+.rig.is-lost{visibility:hidden}
+.rig-spot{position:absolute;left:-22px;top:-22px;width:44px;height:44px;transition:opacity .2s ease}
+.rig-spot::before{content:"";position:absolute;inset:14px;border-radius:50%;background:rgba(12,10,18,.72);border:2px solid var(--ink);transition:transform .16s var(--out),background-color .16s ease,border-color .16s ease}
+.rig-spot::after{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--ink)}
+.rig-spot:active::before{transform:scale(.88)}
+.rig-spot[aria-pressed=true]::before{background:var(--el);border-color:var(--el)}
+.rig-spot[aria-pressed=true]::after{background:var(--on-accent)}
+.rig-spot.is-far{opacity:0;pointer-events:none}
+.coach:not([data-tab=Food]) .rig-spot{display:none}
+.coach-callout,.coach-hint{position:absolute;left:20px;right:20px;bottom:10px;text-align:center;pointer-events:none;transition:opacity .18s ease,transform .22s var(--out)}
+.coach .coach-callout{opacity:0;transform:translateY(6px);font-size:14px;line-height:1.4;color:var(--ink);text-wrap:balance;text-shadow:0 1px 8px var(--paper)}
+.coach .coach-callout.is-on{opacity:1;transform:none}
+.coach-hint{font-size:13px;color:var(--muted)}
+.rig.is-known~.coach-hint,.coach-callout.is-on~.coach-hint,.is-flat .coach-hint,.coach:not([data-tab=Food]) .coach-hint{opacity:0}
+.coach .coach-stage.is-flat{height:calc(var(--sat) + 58px)}
+@keyframes rig-in{from{opacity:0}}
+
+/* deck */
+.coach-deck{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 20px;width:100%;max-width:660px;margin:0 auto}
+.coach .page{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:3px 3px 18px;margin:0 -3px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
 .coach .page>*{flex:none}
-.coach .tabs{background:var(--surface);border-radius:12px;padding:3px;gap:2px}
-.coach button,.coach .file{border-radius:10px;min-height:44px;background:var(--soft);padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer}
-.coach .tabs button{flex:1;background:none;color:var(--muted);padding:6px}
-.coach button[aria-pressed=true],.coach button.primary{background:var(--accent);color:#180f1b}
-.coach button:disabled{opacity:.55}
-.coach p,.coach small,.coach label{font-size:14px;line-height:1.45;color:#cbc4da;overflow-wrap:anywhere;white-space:pre-wrap}
-.coach .panel{padding:14px;border-radius:14px;background:#1b1526;border:1px solid #392e47;display:grid;gap:9px;overflow-wrap:anywhere}
+.coach h2{font:400 17px/1.25 var(--display);margin-top:10px}
+.coach .page>h2:first-child{margin-top:2px}
+.coach .tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:14px;padding:3px}
+.coach button,.coach .file{border-radius:12px;font-size:15px;font-weight:600}
+.coach .page button,.coach .file{min-height:46px;padding:9px 14px;background:var(--soft);text-align:center;transition:transform .14s var(--out),background-color .14s ease}
+.coach .tabs button{min-height:44px;border-radius:11px;text-align:center;color:var(--muted);transition:color .14s ease,background-color .14s ease}
+.coach .tabs button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.coach .page button:active{transform:scale(.98)}
+.coach .page button[aria-pressed=true]{background:var(--ink);color:var(--on-accent)}
+.coach .page button.primary{background:var(--el);color:var(--on-accent);font-weight:700}
+.coach button:disabled{opacity:.5;cursor:default}
+.coach p,.coach small,.coach label{font-size:14px;line-height:1.45;color:var(--soft-ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.coach .panel{padding:14px;border-radius:14px;background:var(--raise);display:grid;gap:10px;overflow-wrap:anywhere}
+
+.coach .fuel{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.coach .fuel>div{padding:0 0 0 16px}
+.coach .fuel>div:first-child{padding:0;border-right:1px solid var(--line)}
+.coach .fuel dt{font-size:14px;font-weight:600;color:var(--soft-ink)}
+.coach .fuel dd{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;font-size:14px;color:var(--soft-ink);font-variant-numeric:tabular-nums}
+.coach .fuel b{font:400 clamp(26px,7.2cqw,32px)/1.15 var(--display);color:var(--ink)}
+.coach .fuel .left{color:var(--muted)}
 .coach .meter{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.coach .meter b{display:block;font:23px var(--display);color:var(--accent)}
-.coach .meter div{min-width:0}
-.coach input,.coach textarea{font:16px var(--font,sans-serif);display:block;width:100%;padding:11px;border:1px solid #514264;border-radius:10px;background:#100d18;color:var(--ink);margin-top:3px;min-width:0}
+
+.coach input,.coach textarea{font-family:inherit;font-size:16px;line-height:1.4;display:block;width:100%;padding:11px 12px;border:1px solid #6a5c80;border-radius:12px;background:#100d18;color:var(--ink);caret-color:var(--el);margin-top:4px;min-width:0}
+.coach ::placeholder{color:#9a92ad;opacity:1}
 .coach textarea{resize:vertical;min-height:76px}
-.coach .file{display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.coach .file:focus-within{outline:2px solid var(--accent)}
+.coach .file{display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;position:relative}
+.coach .file:focus-within{outline:3px solid var(--el);outline-offset:2px}
 .coach input[type=file]{width:1px;height:1px;position:absolute;opacity:0;padding:0}
-.coach .msg{color:var(--ink);border-left:2px solid var(--accent);padding-left:12px}
+.coach form.panel{grid-template-columns:1fr 1fr}
+.coach form.panel>:nth-child(n+7){grid-column:1/-1}
+.coach .panel .primary{width:100%}
+.coach .msg{color:var(--ink);background:var(--raise);border-radius:14px;padding:12px 14px}
 .coach .notice{color:#ffd199}
-.coach .entry{text-align:left;width:100%;overflow-wrap:anywhere}
-.coach .entry small{display:block}
-.coach img{max-width:100%;max-height:124px;border-radius:9px}
+.coach .state{color:var(--ink);font-weight:600}
+.coach .state[data-state=entered]{color:#ffd199}
+.coach .state[data-state=ok]{color:var(--el)}
+.coach .page .entry{text-align:left;width:100%;overflow-wrap:anywhere}
+.coach .entry small{display:block;font-weight:400;font-variant-numeric:tabular-nums}
+.coach img{max-width:100%;max-height:124px;border-radius:12px;align-self:flex-start}
 .coach .recipes{display:grid;gap:10px;min-width:0}
 .coach .recipes:empty{display:none}
 .coach details.panel{display:block}
-.coach details summary{cursor:pointer;font-weight:700;line-height:1.5}
-.coach details summary small{display:block;font-weight:500;margin-top:3px}
-.coach details .matches{color:var(--accent)}
+.coach details summary{list-style:none;cursor:pointer;position:relative;padding-right:26px;font-weight:600;line-height:1.5}
+.coach details summary small{display:block;font-weight:400;margin-top:2px}
+.coach summary::-webkit-details-marker{display:none}
+.coach details summary::after{content:"";position:absolute;right:4px;top:7px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s var(--out)}
+.coach details[open] summary::after{transform:translateY(4px) rotate(225deg)}
+.coach details .matches{color:var(--el)}
 .coach details strong,.coach details button{display:block;margin-top:12px}
+.coach details button{width:100%}
 .coach details p{margin-top:4px}
-.coach .meter button{text-align:center}
+.coach .sent summary{display:inline-block;font-size:14px;color:var(--soft-ink);min-height:32px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#6a5c80}
+.coach .sent pre{margin:6px 0 0;max-height:190px;overflow:auto;padding:12px;border-radius:12px;background:#100d18;color:var(--soft-ink);font-family:inherit;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+
+@media(hover:hover) and (pointer:fine){
+  .coach .tabs button:not([aria-pressed=true]):not(:disabled):hover{color:var(--ink)}
+  .rig-spot:hover::before{transform:scale(1.12)}
+}
+@container fs (min-width:900px){
+  .coach{flex-direction:row}
+  .coach .coach-stage,.coach:not([data-tab=Food]) .coach-stage{flex:1 1 58%;height:auto}
+  .coach .coach-stage.is-flat{flex:0 0 200px;height:auto}
+  .coach-stage::after{inset:0 0 0 auto;width:22%;height:auto;background:linear-gradient(90deg,transparent,var(--paper))}
+  .coach-stage h1{left:40px;top:36px;font-size:34px}
+  .coach-callout,.coach-hint{bottom:36px}
+  .coach-deck{flex:1 1 42%;max-width:520px;margin:0;padding:36px 40px 20px 20px}
+}
+@media(prefers-reduced-motion:reduce){.rig{animation:none}.coach .coach-callout{transform:none}.coach .page button:active{transform:none}}

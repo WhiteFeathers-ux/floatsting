@@ -623,7 +623,7 @@ function mount(root, opts) {
       return [{start, sessionsWithChecks:counts.filter(Boolean).length, exercisesChecked:counts.reduce((a,b)=>a+b,0)}];
     });
     return { today: week[todayIdx].day, week, history };
-  });
+  }, () => ({ color: fighterOf(planFor(false)[todayIdx]).color, motion: S.artMotion }));
   function mainHTML() {
     if (S.view === 'coach') return '<section class="coach"></section>';
 

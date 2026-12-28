@@ -141,3 +141,9 @@ Character art has slow breathing or water-drift motion with a soft elemental pul
 ## 2026-10-14: scene rotation and Flash
 - Today tab on phones: the day's fighter cycles their five scene illustrations (art/scenes/<key>-<n>.webp) every 5 seconds with a crossfade, in the same right-side slot as the standing figure. Swim days alternate the lift fighter with Tide. Holds still while art is paused, the page is hidden, or reduced motion is on. Scenes load one at a time and are runtime-cached, not precached.
 - Flash (Jiraiya + Minato, kanji 閃, #5b8cff) owns Thursday rest; Still keeps Sunday. Keyed to the session's original day (origin 3), so it follows a moved session. Guide cast is eight.
+
+## Coach stage
+
+Coach opens on a dumbbell you can turn by hand. It is the page's one authored moment and it carries real numbers: every quarter of the protein goal loads one pair of plates in the day's color, the lit ring on the floor is calories against the calorie goal, and the end cap shows the goal weight. Nothing on it is invented; with no goal set it stays plain iron. Each tab moves it to its own pose. It turns on its own only on Food, stops with Pause art or reduced motion, and stops drawing when it is at rest or hidden. The hotspots explain the part they sit on. Without WebGL the stage folds to the page title and everything else still works.
+
+Source is `src/coach-rig.js` (three.js 0.188.0). `coach-rig.js` is the built file, loaded only when Coach first opens. Rebuild with esbuild: `esbuild src/coach-rig.js --bundle --minify --format=iife --target=safari16 --outfile=coach-rig.js`, then bump the cache name in `sw.js`.
