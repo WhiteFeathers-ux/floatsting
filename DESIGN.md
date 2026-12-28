@@ -146,11 +146,11 @@ Character art has slow breathing or water-drift motion with a soft elemental pul
 
 Three tabs: Food, Ideas, Profile. Food leads with the numbers left today and the one dish that fits them best, then one-tap repeats, today's meals and seven days of protein as bars. Ideas rolls the recipe dishes past. A meal without a photo gets a plain plate, never a borrowed picture. Profile is drag rulers and allergy tags that save on release; a tag hides only the dishes that contain it. There is no chat and nothing is sent anywhere.
 
-Dish photos are generated, square, shot straight down, cropped to the rim and masked to a circle: `art/meals/*.webp`, 680px. A new recipe needs its own photo and an entry in `sw.js`.
+Dish photos are generated, square, shot straight down, cropped to the rim and masked to a circle: `art/plates/*.webp`, 840px. The look is clean: plain ivory dishes, even golden cooking, true colors. No char spots, herb flecks, seeds, oil spatter or speckled glaze (Black read those as blemishes), and never so smooth that food looks plastic or underdone. New art goes under a new path, because phones keep artwork forever. A new recipe needs its own photo and an entry in `sw.js`.
 
 ## Cooking
 
-Every recipe opens into one step at a time: a photo of what the pan should look like, one instruction at 18px, and a timer that runs as a ring around the photo. Steps roll on the same wheel but do not loop. A timer keeps running while other steps are read, chimes at zero, and the screen stays awake where the browser allows it. Raw meat, fish and eggs always carry their safe finish. Step photos: `art/meals/steps/<dish>-<step>.webp`, 600px, cached when first seen.
+Every recipe opens into one step at a time: a photo of what the pan should look like, one instruction at 18px, and a timer that runs as a ring around the photo. Steps roll on the same wheel but do not loop. A timer keeps running while other steps are read, chimes at zero, and the screen stays awake where the browser allows it. Raw meat, fish and eggs always carry their safe finish. Step photos: `art/plates/steps/<dish>-<step>.webp`, 720px, cached when first seen.
 
 ## Sets and rest
 

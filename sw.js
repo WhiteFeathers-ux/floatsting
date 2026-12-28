@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v41-body';
+const CACHE = 'floatsting-v42-plates';
 // Bump only when replacing artwork at an existing URL.
 const ART = 'floatsting-art-v1';
 const ASSETS = [
@@ -61,16 +61,16 @@ const ART_FILES = [
   './art/scenes/flash-9.webp',
   './art/scenes/granite-15.webp',
   './art/scenes/tide-7.webp',
-  './art/meals/tabbouleh.webp',
-  './art/meals/tacos.webp',
-  './art/meals/tuna-bowl.webp',
-  './art/meals/lentils.webp',
-  './art/meals/wrap.webp',
-  './art/meals/salmon.webp',
-  './art/meals/harissa.webp',
-  './art/meals/tofu.webp',
-  './art/meals/shrimp.webp',
-  './art/meals/steak.webp',
+  './art/plates/tabbouleh.webp',
+  './art/plates/tacos.webp',
+  './art/plates/tuna-bowl.webp',
+  './art/plates/lentils.webp',
+  './art/plates/wrap.webp',
+  './art/plates/salmon.webp',
+  './art/plates/harissa.webp',
+  './art/plates/tofu.webp',
+  './art/plates/shrimp.webp',
+  './art/plates/steak.webp',
   './art/body/figure.glb',
   './art/body/figure.json',
   './art/body/t/bike-or-incline-walk-flash.webp',
@@ -130,6 +130,11 @@ self.addEventListener('activate', function (e) {
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) { return k.startsWith('floatsting-') && k !== CACHE && k !== ART; })
         .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return caches.open(ART); }).then(function (c) {
+      // Dish photos moved to art/plates; drop the replaced set so it stops taking space.
+      return c.keys().then(function (reqs) {
+        return Promise.all(reqs.filter(function (r) { return r.url.includes('/art/meals/'); }).map(function (r) { return c.delete(r); }));
+      });
     }).then(function () { return self.clients.claim(); })
   );
 });

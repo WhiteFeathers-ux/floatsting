@@ -33,7 +33,7 @@ window.createCoach = function (ns, workout, look) {
   function totals(rows) {
     return rows.reduce((a,m)=>({calories:a.calories+m.calories,protein:a.protein+m.protein}),{calories:0,protein:0});
   }
-  const dishSrc = pic => window.FS_ART?.['meals/'+pic+'.webp'] || 'art/meals/'+pic+'.webp';
+  const dishSrc = pic => window.FS_ART?.['plates/'+pic+'.webp'] || 'art/plates/'+pic+'.webp';
   function plate(parent,pic,m) {
     if(!pic){const d=node(parent,'div',null,'dish is-plain');if(m?.mark)node(d,'b',m.mark);else if(m){node(d,'b',m.empty?'Log your first meal':num(m.protein)+' g',m.empty?'is-empty':'');if(!m.empty)node(d,'span',m.name);}return d;}
     const img=node(parent,'img',null,'dish');img.src=dishSrc(pic);img.alt='';img.draggable=false;img.decoding='async';
