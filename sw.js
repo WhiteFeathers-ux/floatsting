@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v37-stage';
+const CACHE = 'floatsting-v38-plates';
 // Bump only when replacing artwork at an existing URL.
 const ART = 'floatsting-art-v1';
 const ASSETS = [
@@ -7,7 +7,6 @@ const ASSETS = [
   './app.css',
   './app.js',
   './coach.js',
-  './coach-rig.js',
   './coach.css',
   './icon.svg',
   './manifest.json',
@@ -61,6 +60,16 @@ const ART_FILES = [
   './art/scenes/flash-9.webp',
   './art/scenes/granite-15.webp',
   './art/scenes/tide-7.webp',
+  './art/meals/tabbouleh.webp',
+  './art/meals/tacos.webp',
+  './art/meals/tuna-bowl.webp',
+  './art/meals/lentils.webp',
+  './art/meals/wrap.webp',
+  './art/meals/salmon.webp',
+  './art/meals/harissa.webp',
+  './art/meals/tofu.webp',
+  './art/meals/shrimp.webp',
+  './art/meals/steak.webp',
 ];
 
 async function cacheArt() {

@@ -808,3 +808,19 @@ html,body{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%
   .fs-app .fs-trow b{line-height:1.2}
   .fs-app .fs-guidehero .fs-art-toggle,.fs-app .fs-md-list>.fs-art-toggle{margin:0}
 }
+
+/* set plates on the exercise in play */
+.fs-sets{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 0 3px}
+.fs-app .fs-disc{flex:none;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 var(--display);color:var(--ink);background:radial-gradient(circle,transparent 0 5px,#0c0a12 5.5px 7px,transparent 7.5px),#241d31;border:2px solid #5d5072;transition:background-color .16s ease,border-color .16s ease,transform .14s cubic-bezier(.23,1,.32,1)}
+.fs-disc:active{transform:scale(.92)}
+.fs-disc.is-now{border-color:var(--el)}
+.fs-disc[aria-pressed="true"]{background-color:var(--el);border-color:var(--el);color:var(--on-accent)}
+.fs-disc span{grid-area:1/1;background:inherit;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;background-image:none}
+.fs-rest-run{position:relative;flex:1 0 74px;min-width:0;min-height:44px;margin:0;padding:2px 4px 2px 8px;display:flex;flex-direction:column;justify-content:center;text-align:left;border-radius:12px;overflow:hidden;color:var(--ink);background:rgba(23,18,31,.86)}
+.fs-rest-run b{font:400 17px/1.15 var(--display);font-variant-numeric:tabular-nums}
+.fs-rest-run small{font-size:12px;line-height:1.2;color:#cbc4da}
+.fs-rest-run i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--el);transform-origin:0 50%;animation:fs-rest-run linear both}
+.fs-rest-run.is-go b{color:var(--el)}
+@keyframes fs-rest-run{to{transform:scaleX(0)}}
+@container fs (max-width:899px){.fs-app .fs-disc{width:40px;height:40px}.fs-rest-run b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fs-disc:active{transform:none}}

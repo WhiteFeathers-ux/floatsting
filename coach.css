@@ -4,30 +4,48 @@
 .coach ::selection{background:var(--el);color:var(--on-accent)}
 
 /* stage */
-.coach-stage{position:relative;flex:none;height:clamp(210px,42cqh,380px);overflow:hidden;background:var(--paper)}
-.coach:not([data-tab=Food]) .coach-stage{height:clamp(128px,23cqh,210px)}
-.coach-stage::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--paper) 96%);pointer-events:none}
-.coach-callout,.coach-hint{z-index:1}
-.coach-stage h1{position:absolute;left:20px;top:calc(var(--sat) + 12px);font:400 27px/1.1 var(--display);pointer-events:none}
-.rig{position:absolute;inset:0;animation:rig-in .5s var(--out)}
-.rig canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px;-webkit-user-select:none;user-select:none}
-.rig.is-held canvas{cursor:grabbing}
-.rig.is-lost{visibility:hidden}
-.rig-spot{position:absolute;left:-22px;top:-22px;width:44px;height:44px;transition:opacity .2s ease}
-.rig-spot::before{content:"";position:absolute;inset:14px;border-radius:50%;background:rgba(12,10,18,.72);border:2px solid var(--ink);transition:transform .16s var(--out),background-color .16s ease,border-color .16s ease}
-.rig-spot::after{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--ink)}
-.rig-spot:active::before{transform:scale(.88)}
-.rig-spot[aria-pressed=true]::before{background:var(--el);border-color:var(--el)}
-.rig-spot[aria-pressed=true]::after{background:var(--on-accent)}
-.rig-spot.is-far{opacity:0;pointer-events:none}
-.coach:not([data-tab=Food]) .rig-spot{display:none}
-.coach-callout,.coach-hint{position:absolute;left:20px;right:20px;bottom:10px;text-align:center;pointer-events:none;transition:opacity .18s ease,transform .22s var(--out)}
-.coach .coach-callout{opacity:0;transform:translateY(6px);font-size:14px;line-height:1.4;color:var(--ink);text-wrap:balance;text-shadow:0 1px 8px var(--paper)}
-.coach .coach-callout.is-on{opacity:1;transform:none}
-.coach-hint{font-size:13px;color:var(--muted)}
-.rig.is-known~.coach-hint,.coach-callout.is-on~.coach-hint,.is-flat .coach-hint,.coach:not([data-tab=Food]) .coach-hint{opacity:0}
-.coach .coach-stage.is-flat{height:calc(var(--sat) + 58px)}
+.coach-stage{position:relative;flex:none;height:calc(var(--sat) + 58px);overflow:hidden;background:var(--paper)}
+.coach-stage h1{position:absolute;left:20px;top:calc(var(--sat) + 12px);font:400 27px/1.1 var(--display);pointer-events:none;z-index:20;text-shadow:0 2px 12px var(--paper)}
 @keyframes rig-in{from{opacity:0}}
+
+/* plate wheel */
+.wheel{position:absolute;inset:0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;outline-offset:-4px;animation:rig-in .3s var(--out)}
+.fs-app .wheel,.fs-app .wheel *{touch-action:none}
+.wheel:active{cursor:grabbing}
+.coach .dish{border-radius:50%;max-width:none;max-height:none;object-fit:cover;aspect-ratio:1}
+.wheel .dish{position:absolute;left:50%;top:50%;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.55);will-change:transform}
+.wheel .dish.is-plain{display:grid;place-items:center;background:radial-gradient(circle,#211a2e 0 58%,#2f2640 59% 61%,#1a1425 62%);border:1px solid #4b3f5f}
+.wheel .is-plain{align-content:center;gap:4px;text-align:center}
+.wheel .is-plain>*{max-width:62%}
+.wheel .is-plain b{font:400 32px/1.1 var(--display);color:var(--ink)}
+.wheel .is-plain b:not(.is-empty){white-space:nowrap;max-width:none}
+.wheel .is-plain b.is-empty{font-size:17px;line-height:1.3}
+.wheel .is-plain span{font-size:14px;line-height:1.3;color:var(--soft-ink);max-height:2.6em;overflow:hidden;overflow-wrap:anywhere}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:12}
+.ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:#4b3f5f;stroke-width:2}
+.ring .on{stroke:var(--el);stroke-width:3;stroke-linecap:round}
+.coach.has-wheel .coach-stage{height:clamp(200px,36cqh,330px)}
+@container fs (max-width:899px){.coach.has-wheel .coach-stage h1{font-size:21px}}
+.coach.has-wheel .wheel{top:calc(var(--sat) + 8px)}
+.dishcard{display:grid;gap:12px}
+.coach .dishcard h2{font-size:22px;line-height:1.15;margin:0;text-wrap:balance}
+.coach h3{font-size:14px;font-weight:700;margin-top:8px}
+.macros{display:flex;gap:22px;margin:0}
+.macros>div{display:flex;align-items:baseline;gap:5px}
+.macros dd{margin:0;font:400 20px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.macros dt{order:1;font-size:14px;color:var(--soft-ink)}
+.ticks{display:grid;border-top:1px solid var(--line)}
+.coach .page .ticks button{position:relative;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 4px 10px 36px;font-weight:500;color:var(--ink)}
+.coach .page .ticks button::before{content:"";position:absolute;left:4px;top:50%;width:18px;height:18px;margin-top:-10px;border-radius:50%;border:2px solid #7d6f94;transition:background-color .14s ease,border-color .14s ease}
+.coach .page .ticks button[aria-pressed=true]{background:none;color:var(--muted);text-decoration:line-through}
+.coach .page .ticks button[aria-pressed=true]::before{background:var(--el);border-color:var(--el)}
+.coach ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--soft-ink)}
+.coach ol ::marker{color:var(--el);font-weight:700}
+.portions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.coach .page .portions button{padding:9px 4px}
+.coach .page .entry.has-dish{padding-left:72px;position:relative;min-height:64px}
+.entry .dish{position:absolute;left:8px;top:50%;width:52px;height:52px;margin-top:-26px}
 
 /* deck */
 .coach-deck{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 20px;width:100%;max-width:660px;margin:0 auto}
@@ -90,15 +108,12 @@
 
 @media(hover:hover) and (pointer:fine){
   .coach .tabs button:not([aria-pressed=true]):not(:disabled):hover{color:var(--ink)}
-  .rig-spot:hover::before{transform:scale(1.12)}
 }
 @container fs (min-width:900px){
   .coach{flex-direction:row}
-  .coach .coach-stage,.coach:not([data-tab=Food]) .coach-stage{flex:1 1 58%;height:auto}
-  .coach .coach-stage.is-flat{flex:0 0 200px;height:auto}
-  .coach-stage::after{inset:0 0 0 auto;width:22%;height:auto;background:linear-gradient(90deg,transparent,var(--paper))}
+  .coach .coach-stage{flex:0 0 200px;height:auto}
+  .coach.has-wheel .coach-stage{flex:1 1 58%;height:auto}
   .coach-stage h1{left:40px;top:36px;font-size:34px}
-  .coach-callout,.coach-hint{bottom:36px}
   .coach-deck{flex:1 1 42%;max-width:520px;margin:0;padding:36px 40px 20px 20px}
 }
-@media(prefers-reduced-motion:reduce){.rig{animation:none}.coach .coach-callout{transform:none}.coach .page button:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.wheel{animation:none}.coach .page button:active{transform:none}}

@@ -144,6 +144,12 @@ Character art has slow breathing or water-drift motion with a soft elemental pul
 
 ## Coach stage
 
-Coach opens on a dumbbell you can turn by hand. It is the page's one authored moment and it carries real numbers: every quarter of the protein goal loads one pair of plates in the day's color, the lit ring on the floor is calories against the calorie goal, and the end cap shows the goal weight. Nothing on it is invented; with no goal set it stays plain iron. Each tab moves it to its own pose. It turns on its own only on Food, stops with Pause art or reduced motion, and stops drawing when it is at rest or hidden. The hotspots explain the part they sit on. Without WebGL the stage folds to the page title and everything else still works.
+The stage is always food. Food shows today's meals as plates with one ring for the protein goal; Ideas rolls the recipe dishes past; a review screen holds the dish being logged. Chat and Profile only keep the title. A meal without a photo gets a plain plate with its name and protein, never a borrowed picture. Drag, flick, arrows or a tap on a neighbor moves the wheel; a tap on the center plate of Food opens that meal. Dishes roll only with the hand and stay upright with Pause art or reduced motion.
 
-Source is `src/coach-rig.js` (three.js 0.188.0). `coach-rig.js` is the built file, loaded only when Coach first opens. Rebuild with esbuild: `esbuild src/coach-rig.js --bundle --minify --format=iife --target=safari16 --outfile=coach-rig.js`, then bump the cache name in `sw.js`.
+Dish photos are generated, square, shot straight down, cropped to the rim and masked to a circle: `art/meals/*.webp`, 680px. A new recipe needs its own photo and an entry in `sw.js`.
+
+## Sets and rest
+
+The exercise in play carries one plate per set. A tap loads it and starts the rest from the plan, using the shorter end of a range. The last plate checks the exercise off. Tapping a loaded plate takes it back.
+
+Swiping sideways changes the day, or the week on the list. Tapping the art moves to the next scene.

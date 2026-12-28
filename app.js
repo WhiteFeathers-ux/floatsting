@@ -458,6 +458,39 @@ function mount(root, opts) {
   function backDone(d) { return weekChecks(d.preview)[d.key + ':back'] === true; }
   function swimDone(d) { return isSwim(d) && weekChecks(d.preview)[d.key + ':swim'] === true; }
 
+  /* sets on the exercise in play: load one plate per finished set, rest runs on its own, the last plate checks the exercise */
+  let rest = null;
+  const setCount = rx => { const m = /^(\d+)×/.exec(rx[0]); return m ? +m[1] : 0; };
+  const restSecs = t => { const m = /^(\d+)(?:–\d+)?(m|s)/.exec(t); return m ? +m[1] * (m[2] === 'm' ? 60 : 1) : 0; };
+  const setsDone = (d, i) => { const v = (weekChecks(d.preview)[d.key + ':sets'] || {})[i]; return Number.isInteger(v) && v > 0 ? v : 0; };
+  function setSets(d, i, n) {
+    const wk = weekChecks(d.preview), all = Object.assign({}, wk[d.key + ':sets']);
+    if (n) all[i] = n; else delete all[i];
+    wk[d.key + ':sets'] = all; write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk);
+  }
+  const clock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const restLeft = () => rest ? Math.max(0, Math.ceil((rest.end - Date.now()) / 1000)) : 0;
+  function setsHTML(d, i, rx) {
+    const n = setCount(rx); if (!n) return '';
+    const k = Math.min(setsDone(d, i), n - 1), left = restLeft();
+    let h = '<div class="fs-sets" role="group" aria-label="Sets">';
+    for (let s = 0; s < n; s++) h += '<button class="fs-disc' + (s === k ? ' is-now' : '') + '" data-act="set" data-idx="' + d.idx + '" data-i="' + i + '" data-p="' + (s + 1) + '" aria-pressed="' + (s < k) + '" aria-label="Set ' + (s + 1) + '"><span>' + (s + 1) + '</span></button>';
+    return h + (left ? '<button class="fs-rest-run" data-act="skiprest" aria-label="Skip rest"><b data-rest>' + clock(left) + '</b><small>Skip rest</small><i style="animation-duration:' + rest.secs + 's;animation-delay:-' + (rest.secs - left) + 's"></i></button>'
+      : '<p class="fs-rest-run">' + (rest && k ? '<b>Go</b><small>Rest is up</small>' : '<small>Tap after each set</small>') + '</p>') + '</div>';
+  }
+  function startRest(secs) {
+    clearInterval(startRest.t); rest = secs ? { secs: secs, end: Date.now() + secs * 1000 } : null;
+    if (rest) startRest.t = setInterval(() => {
+      const left = restLeft(), el = root.querySelector('[data-rest]');
+      if (el && left) el.textContent = clock(left);
+      if (!left) {
+        clearInterval(startRest.t);
+        if (el) { const box = el.closest('.fs-rest-run'); const p = document.createElement('p'); p.className = 'fs-rest-run is-go'; p.setAttribute('role', 'status'); p.innerHTML = '<b>Go</b><small>Rest is up</small>'; box.replaceWith(p); }
+        try { if (navigator.vibrate) navigator.vibrate([60, 60, 60]); } catch (e) {}
+      }
+    }, 250);
+  }
+
   /* ---------- views ---------- */
   function dayHTML(d, back) {
     const n = d.ex.length, dn = done(d), isRest = !n, f = fighterOf(d);
@@ -487,7 +520,7 @@ function mount(root, opts) {
       const rx = splitRx(e[2]), on = dn.indexOf(i) >= 0;
       return '<li><button class="fs-row' + (opts.focusDemo === i ? ' is-focus' : '') + (i === up ? ' is-next' : '') + '" style="--i:' + i + '" data-act="check" data-idx="' + d.idx + '" data-i="' + i + '" aria-pressed="' + on + '">' +
         '<span class="fs-box"><span>' + e[0] + '</span>' + ICON.check + '</span><span class="fs-name">' + e[1] + '</span>' +
-        '<span class="fs-rx"><b>' + rx[0] + '</b><small>' + (e[3] || 'rest ' + rx[1]) + '</small></span></button></li>';
+        '<span class="fs-rx"><b>' + rx[0] + '</b><small>' + (e[3] || 'rest ' + rx[1]) + '</small></span></button>' + (i === up ? setsHTML(d, i, rx) : '') + '</li>';
     }).join('') + '</ul>';
     h += '<div class="fs-links">';
     if (d.cardio) {
@@ -675,10 +708,10 @@ function mount(root, opts) {
   let sceneTick = null, sceneList = [];
   const sceneFx = kn => SCENE_FX[kn[0] + '-' + kn[1]] || 0.5;
   const sceneSrc = kn => { const file = 'scenes/' + kn[0] + '-' + kn[1] + '.webp'; return global.FS_ART && global.FS_ART[file] || 'art/' + file; };
-  function nextScene() {
+  function nextScene(tapped) {
     if (!root.isConnected) { clearInterval(sceneTick); return; }
     const box = elBack.querySelector('.fs-scenes');
-    if (!box || !S.artMotion || document.hidden || reduceMotion || box.dataset.busy) return;
+    if (!box || box.dataset.busy || tapped !== true && (!S.artMotion || document.hidden || reduceMotion)) return;
     const n = (+box.dataset.n + 1) % sceneList.length, img = new Image();
     img.className = 'fs-scene'; img.alt = ''; img.decoding = 'async'; img.style.setProperty('--fx', sceneFx(sceneList[n])); box.dataset.busy = '1';
     img.onload = () => {
@@ -792,7 +825,7 @@ function mount(root, opts) {
   /* ---------- events ---------- */
   root.addEventListener('click', ev => {
     const el = ev.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
-    const a = el.dataset.act;
+    const a = el.dataset.act; let finished = null;
     if (a === 'closesheet' && el.classList.contains('fs-sheetwrap') && ev.target !== el) return;
     if (a === 'artmotion') { S.artMotion = !S.artMotion; write('character-motion', S.artMotion); }
     else if (a === 'cast') { S.cast = el.dataset.k; }
@@ -816,16 +849,28 @@ function mount(root, opts) {
     else if (a === 'partner') { S.sheet = { kind: 'cardio', idx: +el.dataset.idx, preview: S.view === 'today' ? false : S.preview }; S.sheetFrom = '[data-act="sheet"][data-sheet="cardio"][data-idx="' + el.dataset.idx + '"]'; }
     else if (a === 'closesheet') { S.sheet = null; }
     else if (a === 'nav') { S.sheet = null; if (S.view === el.dataset.view) { S.day = null; S.topic = null; } S.view = el.dataset.view; if (S.view === 'today') { S.preview = false; S.day = null; } }
-    else if (a === 'check') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], arr = done(d).slice(), i = +el.dataset.i, at = arr.indexOf(i); if (at >= 0) arr.splice(at, 1); else arr.push(i); setDone(d, arr); }
-    else if (a === 'reset') { setDone(planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], []); }
+    else if (a === 'skiprest') { startRest(0); }
+    else if (a === 'set') {
+      const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], i = +el.dataset.i, p = +el.dataset.p, rx = splitRx(d.ex[i][2]), had = setsDone(d, i);
+      const n = p <= had ? p - 1 : p;
+      if (n >= setCount(rx)) { setSets(d, i, 0); const arr = done(d).slice(); if (arr.indexOf(i) < 0) arr.push(i); setDone(d, arr); finished = i; }
+      else setSets(d, i, n);
+      startRest(n > had && !(finished != null && done(d).length === d.ex.length) ? restSecs(rx[1]) : 0);
+    }
+    else if (a === 'check') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], arr = done(d).slice(), i = +el.dataset.i, at = arr.indexOf(i); if (at >= 0) arr.splice(at, 1); else arr.push(i); setDone(d, arr); setSets(d, i, 0); }
+    else if (a === 'reset') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx]; setDone(d, []); const wk = weekChecks(d.preview); delete wk[d.key + ':sets']; write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk); startRest(0); }
     else if (a === 'openday') { if (S.view === 'today') S.view = 'week'; S.day = +el.dataset.idx; }
     else if (a === 'back') { S.day = null; S.topic = null; }
     else if (a === 'opentopic') { S.topic = el.dataset.topic; }
     else if (a === 'seg') { S.view='week'; S.preview = el.dataset.preview === '1'; S.day = null; }
     render();
-    if (a === 'check' && ev.detail > 0) {
+    if (a === 'set' && finished == null && ev.detail > 0 && !reduceMotion) {
+      const b = root.querySelector(keyOf(el));
+      if (b && b.getAttribute('aria-pressed') === 'true') b.animate([{ transform: 'translateX(26px) scale(1.12)' }, { transform: 'translateX(-3px)', offset: .7 }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
+    if ((a === 'check' || finished != null) && ev.detail > 0) {
       /* detail is 0 for keyboard activation: state still changes, the moving effect is skipped */
-      const row = root.querySelector(keyOf(el));
+      const row = root.querySelector(finished != null ? '[data-act="check"][data-idx="' + el.dataset.idx + '"][data-i="' + finished + '"]' : keyOf(el));
       if (row && row.getAttribute('aria-pressed') === 'true') {
         const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx];
         playCheck(row, CAST_BY_ORIGIN[d.origin]);
@@ -838,6 +883,48 @@ function mount(root, opts) {
     }
     if (a === 'closesheet' && S.sheetFrom) { const f = root.querySelector(S.sheetFrom); if (f) f.focus({ preventScroll: true }); }
   });
+  /* tap the art: next scene, or the fighter flares when the day has a single one */
+  elMain.addEventListener('click', ev => {
+    if (S.view === 'coach' || S.sheet || ev.target.closest('button,a,li,p,h1,.fs-prog,.fs-links')) return;
+    const col = elMain.querySelector('.fs-ex,.fs-week,.fs-topics,.fs-rest'), edge = col && col.getBoundingClientRect().right;
+    if (!edge || ev.clientX < edge) return;
+    if (sceneList.length > 1) { clearInterval(sceneTick); nextScene(true); sceneTick = setInterval(nextScene, 5000); }
+    else if (!reduceMotion) impact();
+  });
+  /* swipe: days on Today and a day page, this and next week on the list. The page follows the finger, then the next one comes from that side. */
+  let sw = null;
+  const steps = dir => S.view === 'week' && S.day == null ? S.preview === (dir < 0) : S.view === 'today' || S.view === 'week' ? shownDay().idx + dir >= 0 && shownDay().idx + dir <= 6 : false;
+  elMain.addEventListener('touchstart', ev => {
+    const t = ev.touches[0];
+    sw = ev.touches.length > 1 || S.sheet || S.view === 'coach' || S.view === 'guide' || t.clientX < 24 || elMain.clientWidth > 899 ? null : { x: t.clientX, y: t.clientY, t: ev.timeStamp, dx: 0, on: false };
+  }, { passive: true });
+  elMain.addEventListener('touchmove', ev => {
+    if (!sw) return;
+    const t = ev.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, page = elMain.firstElementChild;
+    if (!sw.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 12) return; sw.on = true; }
+    sw.dx = dx;
+    if (page && !reduceMotion) page.style.transform = 'translateX(' + dx * (steps(-Math.sign(dx)) ? .5 : .12) + 'px)';
+  }, { passive: true });
+  function endSwipe(ev) {
+    const s = sw, page = elMain.firstElementChild; sw = null;
+    if (!s || !s.on) return;
+    const dir = -Math.sign(s.dx), go = ev.type === 'touchend' && (Math.abs(s.dx) > 70 || Math.abs(s.dx) / Math.max(1, ev.timeStamp - s.t) > .45) && steps(dir);
+    if (go) {
+      if (S.view === 'week' && S.day == null) S.preview = !S.preview;
+      else {
+        const to = shownDay().idx + dir;
+        if (S.view === 'today') S.preview = false;
+        S.day = to; S.view = !S.preview && to === todayIdx ? 'today' : 'week'; if (S.view === 'today') S.day = null;
+      }
+      render(); elMain.classList.remove('is-enter');
+    }
+    const el = elMain.firstElementChild;
+    if (!el) return;
+    el.style.transform = '';
+    if (!reduceMotion) el.animate([{ transform: 'translateX(' + (go ? dir * 56 : s.dx * .5) + 'px)', opacity: go ? 0 : 1 }, { transform: 'none', opacity: 1 }], { duration: go ? 260 : 200, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+  elMain.addEventListener('touchend', endSwipe, { passive: true });
+  elMain.addEventListener('touchcancel', endSwipe, { passive: true });
   root.addEventListener('keydown', ev => {
     if(ev.key==='Tab'&&S.sheet){const all=[...elSheet.querySelectorAll('button,a[href]')];const first=all[0],last=all[all.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}}
     if (ev.key === 'Escape' && S.sheet) { S.sheet = null; render(); const f = S.sheetFrom && root.querySelector(S.sheetFrom); if (f) f.focus({ preventScroll: true }); } });
