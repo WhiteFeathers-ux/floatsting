@@ -868,3 +868,63 @@ html,body{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%
 }
 /* seven-exercise days (width block) tighten rows so the day still fits without scrolling */
 .fs-ex.is-long .fs-row,.fs-app .fs-ex.is-long .fs-row{min-height:42px;padding-top:3px;padding-bottom:3px}
+
+/* ============ cleaner rows (Black, 2026-12-28): name on top, sets below, only the current exercise in full color ============ */
+.fs-app .fs-ex .fs-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:1px 11px;align-items:center;padding:8px 12px 8px 10px;border-color:var(--line);background:#17121f;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.fs-app .fs-ex .fs-row::before{content:none}
+.fs-app .fs-ex .fs-box{grid-row:1 / span 2;border-color:var(--box);color:var(--muted);box-shadow:none}
+.fs-app .fs-ex .fs-name{line-height:1.22}
+.fs-app .fs-ex .fs-rx{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;text-align:left}
+.fs-app .fs-ex .fs-rx b{font-size:14px;font-weight:700;color:var(--ink);text-shadow:none}
+.fs-app .fs-ex .fs-rx small{font-size:12px}
+.fs-app .fs-ex .fs-row.is-next{background:linear-gradient(100deg,color-mix(in srgb,var(--el) 34%,#17121f),color-mix(in srgb,var(--el) 9%,#17121f))}
+.fs-app .fs-ex .fs-row.is-next .fs-box{border-color:var(--el);background:var(--el);color:var(--on-accent)}
+.fs-app .fs-ex .fs-row.is-next .fs-rx b{color:var(--el)}
+.fs-app .fs-ex .fs-row[aria-pressed="true"]{background:#130f1b;border-color:transparent;box-shadow:none}
+.fs-app .fs-ex .fs-row[aria-pressed="true"] .fs-box{border-color:var(--el);background:var(--el)}
+/* version B: the current exercise opens into a big card, the rest stay slim */
+.fs-shell[data-rows="b"] .fs-ex{gap:5px}
+.fs-shell[data-rows="b"] .fs-ex .fs-row:not(.is-next){min-height:40px;padding:5px 10px 5px 8px}
+.fs-shell[data-rows="b"] .fs-ex .fs-row:not(.is-next) .fs-name{font-size:14px}
+.fs-shell[data-rows="b"] .fs-ex .fs-row:not(.is-next) .fs-rx b{font-size:12px;font-weight:600;color:var(--muted)}
+.fs-shell[data-rows="b"] .fs-ex .fs-row:not(.is-next) .fs-rx small{display:none}
+.fs-shell[data-rows="b"] .fs-ex .fs-row.is-next{display:block;padding:12px 14px 13px 16px}
+.fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-box{display:none}
+.fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-name{display:block;font-size:18px;font-weight:700}
+.fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-rx{margin-top:5px;gap:0 10px}
+.fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-rx b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.2}
+.fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-rx small{font-size:13px;color:var(--ink)}
+/* back routine row and sheet */
+.fs-app .fs-backlink{padding:4px 10px;border:1px solid var(--line);border-radius:12px;background:#17121f;margin-bottom:6px;min-height:46px}
+.fs-app .fs-backlink.is-done .fs-ico,.fs-app .fs-backlink.is-done>svg:first-child{width:20px;height:20px;color:var(--el)}
+.fs-moves{list-style:none;margin:0;padding:0}
+.fs-moves li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fs-moves b{font-weight:700}
+.fs-moves span{font-weight:700;color:var(--el)}
+.fs-moves small{grid-column:1 / -1;font-size:14px;line-height:1.35;color:var(--muted)}
+@container fs (max-width:899px) and (max-height:720px){
+  .fs-app .fs-ex .fs-row{min-height:0;padding:4px 9px 4px 8px}
+  .fs-app .fs-ex .fs-rx b{font-size:13px}
+  .fs-app .fs-backlink{min-height:44px;padding:2px 10px;margin-bottom:2px}
+  .fs-app .fs-backlink small{display:none}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row:not(.is-next){min-height:0;padding:3px 8px}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row.is-next{padding:7px 11px 8px 13px}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-name{font-size:16px}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-rx{margin-top:2px}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row.is-next .fs-rx b{font-size:18px}
+}
+.fs-sheet .fs-moves li{padding:7px 0}
+.fs-sheet .fs-moves~p{font-size:14px;line-height:1.4}
+/* mid-height phones: tighten so no day or the Guide scrolls */
+@container fs (max-width:899px) and (min-height:721px) and (max-height:810px){
+  .fs-app .fs-ex{gap:4px}
+  .fs-app .fs-ex .fs-row{min-height:0;padding:4px 10px 4px 8px}
+  .fs-app .fs-ex .fs-name{line-height:1.18}
+  .fs-app .fs-backlink{min-height:44px;padding:2px 10px;margin-bottom:2px}
+  .fs-app .fs-col{gap:9px}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row:not(.is-next){min-height:0;padding:3px 9px 3px 8px}
+  .fs-shell[data-rows="b"] .fs-ex .fs-row.is-next{padding:8px 13px 9px 15px}
+  .fs-app .fs-trow{min-height:44px;padding-top:3px;padding-bottom:3px}
+  .fs-app .fs-trow b{line-height:1.2}
+  .fs-app .fs-guidehero .fs-art-toggle,.fs-app .fs-md-list>.fs-art-toggle{margin:0}
+}

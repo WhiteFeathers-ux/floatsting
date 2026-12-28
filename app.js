@@ -5,7 +5,7 @@ const WORKOUTS = {
   "upper": {
     "type": "up",
     "name": "Upper",
-    "tag": "Chest + Back + Delts + Core",
+    "tag": "Chest + Back + Core",
     "freq": "Upper",
     "short": "Upper",
     "ex": [
@@ -40,12 +40,12 @@ const WORKOUTS = {
         "2×6–10 · 90s"
       ]
     ],
-    "note": "16 working sets. Lat pulldown: pull elbows down toward the hips and let the arms rise to a full stretch at the top. Lateral raise: lead with the elbow and stop just above shoulder height. Complete each exercise before moving on. Rollouts: brace ribs over pelvis and move only as far as possible without the lower back arching. Start with a short kneeling range or a stability-ball rollout. Stop before losing trunk position; add range before load. First two weeks of this plan: do 2 sets wherever 3 are listed. Then use the listed sets only if lifting performance and swimming technique remain stable. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "16 working sets. Lat pulldown: pull elbows down toward the hips and let the arms rise to a full stretch at the top. Lateral raise: lead with the elbow and stop just above shoulder height. Complete each exercise before moving on. Rollouts: brace ribs over pelvis and move only as far as possible without the lower back arching. Start with a short kneeling range or a stability-ball rollout. Stop before losing trunk position; add range before load. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "lower": {
     "type": "lo",
     "name": "Lower A",
-    "tag": "Quads + Hamstrings + Calves + Abs",
+    "tag": "Legs + Abs",
     "freq": "Lower A",
     "short": "Lower A",
     "ex": [
@@ -85,12 +85,12 @@ const WORKOUTS = {
         "2×12–20 · 60s"
       ]
     ],
-    "note": "18 working sets. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch; go lighter if shoulders feel tired before the swim. Back squat is an alternative if a hack squat is unavailable; keep the choice consistent. Warm up separately for the hinge. Curl ribs toward pelvis during crunches. Add the smallest load once all sets reach 15 clean reps with 1–2 reps left. Swim A is a separate pool block, ideally at least 3 hours apart. First two weeks of this plan: do 2 sets wherever 3 are listed. Then use the listed sets only if lifting performance and swimming technique remain stable. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "18 working sets. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Back squat is an alternative if a hack squat is unavailable; keep the choice consistent. Warm up separately for the hinge. Curl ribs toward pelvis during crunches. Add the smallest load once all sets reach 15 clean reps with 1–2 reps left. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "push": {
     "type": "up",
     "name": "Push",
-    "tag": "Chest + Delts + Triceps + Shoulder Control",
+    "tag": "Chest + Delts + Arms",
     "freq": "Push",
     "short": "Push",
     "ex": [
@@ -125,12 +125,12 @@ const WORKOUTS = {
         "2×12–20/side · 60s"
       ]
     ],
-    "note": "14 working sets. External rotation: use light resistance, keep elbow near the side and rotate without moving the torso. This is shoulder-control practice, not a heavy lift or an injury-prevention guarantee. Use a comfortable shoulder range. Keep compounds about two clean reps from failure. Swimming is additional shoulder work, not a replacement for chest or back sets. First two weeks of this plan: do 2 sets wherever 3 are listed. Then use the listed sets only if lifting performance and swimming technique remain stable. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "14 working sets. External rotation: use light resistance, keep elbow near the side and rotate without moving the torso. This is shoulder-control practice, not a heavy lift or an injury-prevention guarantee. Use a comfortable shoulder range. Keep compounds about two clean reps from failure. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "pull": {
     "type": "lo",
     "name": "Pull",
-    "tag": "Back + Rear Delts + Biceps + Core",
+    "tag": "Back + Biceps + Core",
     "freq": "Pull",
     "short": "Pull",
     "ex": [
@@ -170,12 +170,12 @@ const WORKOUTS = {
         "3×10–15 · 90s"
       ]
     ],
-    "note": "17 working sets. Straight-arm pulldown: arms long with a soft elbow, sweep the bar to the thighs by driving with the lats, not the triceps. Pallof press: stand side-on to a cable at chest height, press straight out and pause 2 seconds without twisting. Train both sides. Cable crunch: curl ribs toward pelvis without pulling with the arms; build load gradually. Chest support limits lower-back fatigue before Saturday legs. Avoid forced reps. If shoulder or lat fatigue affects Saturday swimming, keep the pool session easy and shorten it. First two weeks of this plan: do 2 sets wherever 3 are listed. Then use the listed sets only if lifting performance and swimming technique remain stable. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "17 working sets. Straight-arm pulldown: arms long with a soft elbow, sweep the bar to the thighs by driving with the lats, not the triceps. Pallof press: stand side-on to a cable at chest height, press straight out and pause 2 seconds without twisting. Train both sides. Cable crunch: curl ribs toward pelvis without pulling with the arms; build load gradually. Chest support limits lower-back fatigue before Saturday legs. Avoid forced reps. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
   "legs": {
     "type": "lo",
     "name": "Lower B",
-    "tag": "Quads + Hamstrings + Calves + Core",
+    "tag": "Legs + Core",
     "freq": "Lower B",
     "short": "Lower B",
     "ex": [
@@ -215,7 +215,62 @@ const WORKOUTS = {
         "2×12–20 · 60s"
       ]
     ],
-    "note": "18 working sets; split squats mean two sets per leg, counted as two sets for each leg. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch; go lighter if shoulders feel tired before the swim. Use hand support for balance. Suitcase carry: hold one dumbbell at the side and walk slowly without leaning or shrugging; repeat on the other side. Breathe normally. Add load after every set reaches 30 seconds with level shoulders. If grip limits the trunk work, use a side plank for the same time instead. Swim B is a separate pool block, ideally at least 3 hours apart. First two weeks of this plan: do 2 sets wherever 3 are listed. Then use the listed sets only if lifting performance and swimming technique remain stable. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "18 working sets; split squats mean two sets per leg, counted as two sets for each leg. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Use hand support for balance. Suitcase carry: hold one dumbbell at the side and walk slowly without leaning or shrugging; repeat on the other side. Breathe normally. Add load after every set reaches 30 seconds with level shoulders. If grip limits the trunk work, use a side plank for the same time instead. Coming back after a break: do 2 sets wherever 3 are listed for two weeks, then the listed sets if performance holds. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+  },
+  "flash": {
+    "type": "lo",
+    "name": "Cardio Day",
+    "tag": "Cardio + Strength + Abs",
+    "freq": "Cardio Day",
+    "short": "Cardio Day",
+    "ex": [
+      [
+        "1",
+        "Bike or Incline Walk",
+        "25 min",
+        "easy, can talk"
+      ],
+      [
+        "2",
+        "Sled Push",
+        "3×20 m · 60s"
+      ],
+      [
+        "3",
+        "Farmer Carry",
+        "3×30s · 60s"
+      ],
+      [
+        "4",
+        "Half-Kneeling Cable Chop",
+        "3×10/side · 60s"
+      ],
+      [
+        "5",
+        "Side Plank",
+        "5×10s/side",
+        "bent knees"
+      ],
+      [
+        "6",
+        "Bird Dog",
+        "5×10s/side",
+        "back flat"
+      ],
+      [
+        "7",
+        "Curl-Up",
+        "5×10s",
+        "small lift"
+      ],
+      [
+        "8",
+        "Dead Bug",
+        "2×8/side",
+        "low back down"
+      ]
+    ],
+    "note": "About 55 minutes with a 5 minute warm-up. <b>First two weeks:</b> 15 minutes of cardio and 2 rounds of moves 2 to 4.<br><br><b>Cardio:</b> stay easy enough to talk in full sentences. Walk if sitting bothers your back.<br><br><b>Strength:</b> do moves 2, 3 and 4 as a circuit, 3 rounds. Keep the chop light and your trunk still.<br><br><b>Abs and back:</b> hold each rep 10 seconds and keep breathing. Curl-Up: one knee bent, hands under your lower back.<br><br><b>No gym:</b> brisk walk or easy jog, step-ups 8 per leg, carry two loaded bags, and a band chop.<br><br>Stop anything that makes back pain worse. If Friday Pull numbers drop, run this day every other week."
   },
   "rest": {
     "type": "rest",
@@ -224,12 +279,14 @@ const WORKOUTS = {
     "freq": "Rest",
     "short": "Full rest",
     "ex": [],
-    "note": "No scheduled lifting or swimming. Easy walking or gentle mobility is optional. Keep meals, protein and sleep consistent."
+    "note": "Nothing scheduled. Easy walking or gentle mobility is optional. Keep meals, protein and sleep consistent."
   }
 };
 const ROTATION = [
-  ['upper','lower','push','rest','pull','legs','rest']
+  ['upper','lower','push','flash','pull','legs','rest']
 ];
+/* Swimming is paused (Black, 2026-12-28). Set true to bring both swims back on their old days. */
+const SWIMMING = false;
 const CARDIO = [
   null,
   {
@@ -249,46 +306,73 @@ const GUIDE = [
   {
     "id": "week",
     "title": "The weekly plan",
-    "summary": "Five lifts, two swims, two rest days",
-    "html": "<p class=\"lead\">Dry-land strength that supports swimming, while keeping muscle growth and progressive core work. The default schedule below repeats each week. Use Move session to swap days for the selected week; lift and swim checks stay with each session. Paired swims move with their lower-body session. Runs are replaced by two pool sessions.</p><ul><li><b>Monday.</b> Upper: chest, back, delts and anti-extension core.</li><li><b>Tuesday.</b> Lower A + Swim A. Separate sessions when practical.</li><li><b>Wednesday.</b> Push: chest, delts and triceps.</li><li><b>Thursday.</b> Full rest.</li><li><b>Friday.</b> Pull: back, rear delts, biceps, loaded abs and anti-rotation core.</li><li><b>Saturday.</b> Lower B + Swim B. Separate sessions when practical.</li><li><b>Sunday.</b> Full rest.</li></ul>"
+    "summary": "Five lifts, one cardio day, one rest day",
+    "html": "<p class=\"lead\">The schedule repeats each week. Use Move session to swap days for the selected week; checks stay with each session. Swimming is paused.</p><ul><li><b>Monday.</b> Upper: chest, back, delts and anti-extension core.</li><li><b>Tuesday.</b> Lower A.</li><li><b>Wednesday.</b> Push: chest, delts and triceps.</li><li><b>Thursday.</b> Cardio Day: easy cardio, functional strength and abs.</li><li><b>Friday.</b> Pull: back, rear delts, biceps, loaded abs and anti-rotation core.</li><li><b>Saturday.</b> Lower B.</li><li><b>Sunday.</b> Full rest.</li></ul>"
   },
   {
     "id": "sets",
     "title": "Sets, effort & progress",
     "summary": "Transition, rep targets and saved checks",
-    "html": "<p class=\"lead\">The displayed sets are the full target. For the first two weeks after starting this plan, use 2 sets wherever 3 are listed while adapting to swimming.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. The revised routine starts unchecked; previous-plan records remain stored. Swims have a separate completion check in the swim sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
+    "html": "<p class=\"lead\">The displayed sets are the full target. Coming back after a break, use 2 sets wherever 3 are listed for two weeks.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. The revised routine starts unchecked; previous-plan records remain stored. The back routine has its own check in its sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
   },
   {
     "id": "progress",
     "title": "Growth & recovery",
     "summary": "Weekly volume and adjustment rules",
-    "html": "<p class=\"lead\">Full target: 10 direct weekly sets each for chest, quads and hamstrings; 14 for back (8 of them lat-focused pulldowns), 10 lateral-delt, 2 rear-delt, 2 shoulder-press, 2 direct biceps, 2 direct triceps and 6 calves. Core work comprises 6 cable-crunch sets, 2 rollout sets, 2 Pallof sets per side and 3 carry sets per side; these train different trunk functions and should not be treated as 13 equivalent hypertrophy sets. There are also 2 light external-rotation sets per side. Compound presses and pulls add indirect arm/shoulder work. Glutes work during squats, presses, split squats and hinges; swimming is not counted as lifting sets.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> Full sessions have 14–18 working sets across six or seven exercises. Aim for 45–60 minutes including warm-ups and abs; some days may take 60–65. On lower days, fit the lateral raises into calf-raise rests. If time runs out, drop a calf set first; keep the lateral raises, pulldowns and core work. Do not make it up on rest days.</li><li><b>Width block.</b> Lats and side delts are the priority: pulldowns on Upper and Pull, straight-arm pulldowns on Pull, and lateral raises on four days. Swim days get only light lateral raises, no added back work. Judge it at 4–6 weeks by more pulldown and raise reps at similar effort.</li><li><b>Transition.</b> First two weeks: cap all 3-set exercises at 2. Then move toward the displayed volume if technique, sleep and performance are stable. Keep swimming easy while lifting volume rises.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, stable swimming technique and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week and shorten swims. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
+    "html": "<p class=\"lead\">Full target: 10 direct weekly sets each for chest, quads and hamstrings; 14 for back (8 of them lat-focused pulldowns), 10 lateral-delt, 2 rear-delt, 2 shoulder-press, 2 direct biceps, 2 direct triceps and 6 calves. Core work comprises 6 cable-crunch sets, 2 rollout sets, 2 Pallof sets per side and 3 carry sets per side; these train different trunk functions and should not be treated as 13 equivalent hypertrophy sets. There are also 2 light external-rotation sets per side. Compound presses and pulls add indirect arm/shoulder work. Glutes work during squats, presses, split squats and hinges.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> Full sessions have 14–18 working sets across six or seven exercises. Aim for 45–60 minutes including warm-ups and abs; some days may take 60–65. On lower days, fit the lateral raises into calf-raise rests. If time runs out, drop a calf set first; keep the lateral raises, pulldowns and core work. Do not make it up on rest days.</li><li><b>Width block.</b> Lats and side delts are the priority: pulldowns on Upper and Pull, straight-arm pulldowns on Pull, and lateral raises on four days. Lower days get only light lateral raises, no added back work. Judge it at 4–6 weeks by more pulldown and raise reps at similar effort.</li><li><b>Transition.</b> First two weeks: cap all 3-set exercises at 2. Then move toward the displayed volume if technique, sleep and performance are stable.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
   },
   {
     "id": "core",
-    "title": "Strong core for swimming",
+    "title": "Strong core",
     "summary": "Loaded abs, bracing and trunk control",
-    "html": "<p class=\"lead\">Core is a main dry-land training goal. Strengthen the trunk while arms and legs move, without trying to eliminate the normal rotation of freestyle. Lifting can support swimming; breathing and stroke technique still require pool practice.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower A and Pull: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Pull: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Lower B: resist leaning.</b> Suitcase carry, 3 × 20–30 seconds per side. Walk slowly, shoulders level, breathing normally. Add load after all sets reach 30 seconds without leaning. Use side planks if grip is the limiting factor.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and carry load/time. Finish before technique breaks down. First two weeks: 2 sets wherever 3 are listed. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">A <a href=\"https://pubmed.ncbi.nlm.nih.gov/35683586/\" target=\"_blank\" rel=\"noopener\">small randomized trial in 18 young male swimmers</a> found improved 50-m freestyle performance after core training alongside swimming. A <a href=\"https://pubmed.ncbi.nlm.nih.gov/41219810/\" target=\"_blank\" rel=\"noopener\">2025 systematic review in youth swimmers</a> also examined this question. These populations differ from an adult beginner. The four exercises and exact doses here are coaching choices; there is no guarantee of a particular speed gain. Broader <a href=\"https://pubmed.ncbi.nlm.nih.gov/39129754/\" target=\"_blank\" rel=\"noopener\">swimmer resistance-training research</a> supports strength work, but dry-land training does not replace skill practice.</p>"
+    "html": "<p class=\"lead\">Core is a main training goal. Strengthen the trunk while arms and legs move.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower A and Pull: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Pull: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Lower B: resist leaning.</b> Suitcase carry, 3 × 20–30 seconds per side. Walk slowly, shoulders level, breathing normally. Add load after all sets reach 30 seconds without leaning. Use side planks if grip is the limiting factor.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and carry load/time. Finish before technique breaks down. First two weeks: 2 sets wherever 3 are listed. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">The exercises and exact doses are coaching choices.</p>"
   },
   {
     "id": "cardio",
-    "title": "Swimming progression",
-    "summary": "Two one-hour practice windows",
-    "html": "<p class=\"lead\">Swim A with Lower A and Swim B with Lower B each reserve 60 minutes, including instruction, rests and notes. Open the Swim row on that day for the complete session. A beginner lesson can replace either practice.</p><ul><li><b>Start at current ability.</b> Use comfortable 25s and generous rest in a supervised pool. Full starting outlines total 400 metres/yards; half repeats total 200. Use the lower amount if needed. Finish early when technique or breathing control declines.</li><li><b>Build skill first.</b> Book instruction for breathing and body position. Two comfortable sessions come before adding 50 total distance or combining two 25s into a 50. Keep the other variables unchanged. Distance increases are a practical starting rule, not a scientific guarantee.</li><li><b>Phelps-inspired structure.</b> Warm-up, technique work, a purposeful main set and cooldown borrow the structure of competitive practice. This is not Michael Phelps's actual workload, and two beginner sessions do not replicate elite training. Butterfly, paddles and hard race sets wait for appropriate technique and coaching.</li><li><b>Combine with lifting.</b> Pair swimming with lower-body days to avoid a same-day upper-body lift. Ideally separate sessions by at least 3 hours, with a meal and fluids between. This is fatigue management, not a proven muscle-growth requirement. If back-to-back, lift first only if still alert and controlled for swimming; otherwise shorten or reschedule the pool work.</li><li><b>Protect shoulders.</b> Swimming adds work for shoulders and back. No fatigue on the old plan does not guarantee recovery from the new one. Begin with easy swimming; Swim B moderate lengths are optional only after the first two weeks and stable technique.</li></ul><p class=\"lead\">The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/\" target=\"_blank\" rel=\"noopener\">43-study concurrent-training meta-analysis</a> found no average reduction in whole-muscle growth or maximal strength, but explosive strength could be affected. Most evidence was running/cycling, so this exact swimming/bodybuilding combination is an extrapolation. <a href=\"https://www.usms.org/fitness-and-training/guides/swimming-101/adult-swim-training\" target=\"_blank\" rel=\"noopener\">U.S. Masters Swimming</a> informs practice structure and terminology; it is coaching guidance, not a clinical trial.</p>"
+    "title": "Cardio Day and your back",
+    "summary": "Thursday session and back routine",
+    "html": "<p class=\"lead\">Thursday pairs easy cardio with functional strength and low-load core work. It replaced one rest day, so keep it easy.</p><ul><li><b>Cardio.</b> 25 minutes at a pace where you can talk. A bike or incline walk is easiest to recover from.</li><li><b>Strength.</b> Sled push, farmer carry and half-kneeling chop as a circuit, 3 rounds.</li><li><b>Abs.</b> Side plank, bird dog, curl-up and dead bug. These work the trunk with low load on the spine.</li><li><b>Back routine.</b> Open it from any lifting day. About 10 minutes, 3 to 5 days a week.</li><li><b>Back off.</b> If Friday Pull numbers drop, run Cardio Day every other week.</li></ul><p class=\"lead\">Sources: <a href=\"https://doi.org/10.1093/ptj/78.7.754\" target=\"_blank\" rel=\"noopener\">McGill 1998, low back exercises</a> and a <a href=\"https://link.springer.com/article/10.1007/s40279-021-01587-7\" target=\"_blank\" rel=\"noopener\">43-study review of cardio with lifting</a>. The exact sets and times are coaching choices.</p>"
   },
   {
     "id": "fuel",
     "title": "Nutrition & the 160 lb goal",
     "summary": "Surplus, protein, watching the trend",
-    "html": "<div class=\"guide-content\">\n    <p class=\"lead\">Aim for gradual weight gain while lifts improve. Reaching 160 lb does not guarantee a particular appearance or seven pounds of muscle.</p>\n    <div class=\"panel\">\n      <h3>Fuel the Build</h3>\n      <ul>\n        <li><b>Start with a small surplus.</b> Add roughly 150–250 calories to the intake that keeps body weight stable with this activity level. Longer swim practices may raise that baseline, so adjust from weight trends rather than a watch's calorie estimate.</li>\n        <li><b>Protein: 120–145 g daily.</b> A practical target near 1.6–2.0 g/kg around the goal weight. Spread it across 3–4 meals, using foods such as eggs, dairy, fish, meat, tofu or beans.</li>\n        <li><b>Watch the trend.</b> Weigh under similar morning conditions several times a week and compare weekly averages. A conservative starting target is about 0.25–0.5 lb per week. If the average is flat for 2–3 weeks, add about 100 calories daily; reduce slightly if gaining faster or waist size rises quickly.</li>\n        <li><b>Eat for performance.</b> Include carbohydrates, fruit, vegetables and dietary fats. Keep protein consistent on rest days. No supplement is required for this plan.</li>\n        <li><b>Protect the two rest days.</b> Easy walking or gentle mobility is optional. No scheduled lifting or swimming on the two rest days shown in Week (Thursday and Sunday by default).</li>\n        <li><b>Think in months.</b> At the suggested pace, a seven-pound scale increase may take roughly 14–28 weeks. Water and glycogen can move the scale sooner; muscle gain varies.</li>\n      </ul>\n    </div>\n    <p class=\"lead\">Research supports adequate protein and cautions against aggressive surpluses. The calorie adjustments and slower gain target above are practical starting choices, not guaranteed outcomes. Sources: <a href=\"https://link.springer.com/article/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">ISSN protein position stand</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/37914977/\" target=\"_blank\" rel=\"noopener\">Helms et al., energy-surplus trial (2023)</a>.</p>\n    </div>"
+    "html": "<div class=\"guide-content\">\n    <p class=\"lead\">Aim for gradual weight gain while lifts improve. Reaching 160 lb does not guarantee a particular appearance or seven pounds of muscle.</p>\n    <div class=\"panel\">\n      <h3>Fuel the Build</h3>\n      <ul>\n        <li><b>Start with a small surplus.</b> Add roughly 150–250 calories to the intake that keeps body weight stable with this activity level. Adjust from weight trends rather than a watch's calorie estimate.</li>\n        <li><b>Protein: 120–145 g daily.</b> A practical target near 1.6–2.0 g/kg around the goal weight. Spread it across 3–4 meals, using foods such as eggs, dairy, fish, meat, tofu or beans.</li>\n        <li><b>Watch the trend.</b> Weigh under similar morning conditions several times a week and compare weekly averages. A conservative starting target is about 0.25–0.5 lb per week. If the average is flat for 2–3 weeks, add about 100 calories daily; reduce slightly if gaining faster or waist size rises quickly.</li>\n        <li><b>Eat for performance.</b> Include carbohydrates, fruit, vegetables and dietary fats. Keep protein consistent on rest days. No supplement is required for this plan.</li>\n        <li><b>Protect the rest day.</b> Easy walking or gentle mobility is optional. Nothing is scheduled on Sunday by default.</li>\n        <li><b>Think in months.</b> At the suggested pace, a seven-pound scale increase may take roughly 14–28 weeks. Water and glycogen can move the scale sooner; muscle gain varies.</li>\n      </ul>\n    </div>\n    <p class=\"lead\">Research supports adequate protein and cautions against aggressive surpluses. The calorie adjustments and slower gain target above are practical starting choices, not guaranteed outcomes. Sources: <a href=\"https://link.springer.com/article/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">ISSN protein position stand</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/37914977/\" target=\"_blank\" rel=\"noopener\">Helms et al., energy-surplus trial (2023)</a>.</p>\n    </div>"
   },
   {
     "id": "care",
-    "title": "Pool & lifting safety",
-    "summary": "Technique, breathing and supervision",
-    "html": "<p class=\"lead\">Swim in a lifeguarded pool and use an instructor while developing breathing and stroke skills.</p><ul><li><b>Breathe normally.</b> No breath-hold sets, hyperventilation or underwater-distance contests. Breathe as often as needed; no fixed every-third-or-fifth-stroke rule.</li><li><b>Stay in control.</b> Stop the set if breathing or technique becomes uncontrolled. Leave the pool if dizzy or unwell; do not push through to fill the hour.</li><li><b>Joint comfort.</b> Stop exercises that cause sharp or joint pain. Use a comfortable range and seek assessment for persistent symptoms.</li><li><b>Rest days.</b> Thursday and Sunday are the default rest days. Moving sessions swaps days within that week and retains two full rest days. Easy walking or mobility is optional.</li></ul>"
+    "title": "Lifting and back safety",
+    "summary": "Technique, pain and when to get help",
+    "html": "<p class=\"lead\">Train through effort, not through pain.</p><ul><li><b>Joint comfort.</b> Stop exercises that cause sharp or joint pain. Use a comfortable range and seek assessment for persistent symptoms.</li><li><b>Back pain.</b> Go lighter on Romanian deadlifts and skip cable crunches while it hurts.</li><li><b>Emergency.</b> Weakness or numbness in both legs, numbness around the groin, bladder or bowel changes, chest pain, or pain after a serious accident.</li><li><b>Call a doctor the same day.</b> Fever with back pain, or severe pain that starts suddenly or gets worse quickly.</li><li><b>Rest day.</b> Sunday by default. Easy walking or mobility is optional.</li></ul>"
   }
 ];
+const BACK = {
+  "lead": "About 10 minutes, 3 to 5 days a week. Hold each rep 10 seconds and keep breathing.",
+  "moves": [
+    [
+      "Side Plank",
+      "5 per side",
+      "Elbow under shoulder, knees bent to start, hips in one line."
+    ],
+    [
+      "Bird Dog",
+      "5 per side",
+      "Reach opposite arm and leg. Keep your back flat."
+    ],
+    [
+      "Curl-Up",
+      "5",
+      "One knee bent, hands under your lower back. Lift only head and shoulders."
+    ],
+    [
+      "Glute Bridge",
+      "2×10",
+      "Drive through the heels and squeeze at the top."
+    ]
+  ],
+  "care": "While your back hurts, go lighter on Romanian deadlifts and skip cable crunches. Stop any move that makes it worse.",
+  "flags": "Get emergency care for weakness or numbness in both legs, numbness around the groin, or bladder or bowel changes."
+};
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const LONG = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const KEYS = ['mon','tue','wed','thu','fri','sat','sun'];
@@ -300,18 +384,19 @@ const FIGHTERS = {
   push: { key: 'ember', name: 'Ember', kanji: '炎', color: '#ff7a3d', label: 'Push', title: 'Raven flame' },
   pull: { key: 'volt', name: 'Volt', kanji: '雷', color: '#ffe14a', label: 'Pull', title: 'Storm dancer' },
   legs: { key: 'granite', name: 'Granite', kanji: '岩', color: '#b48cff', label: 'Lower B', title: 'Sand guardian' },
-  pool: { key: 'tide', name: 'Tide', kanji: '水', color: '#22d3ee', label: 'Pool', title: 'Sea turtle sage' },
+  pool: { key: 'tide', name: 'Tide', kanji: '水', color: '#22d3ee', label: 'On break', title: 'Sea turtle sage' },
   rest: { key: 'still', name: 'Still', kanji: '静', color: '#bcd6ff', label: 'Rest', title: 'Twin lion guardian' },
-  flash: { key: 'flash', name: 'Flash', kanji: '閃', color: '#5b8cff', label: 'Rest', title: 'Toad sage' }
+  flash: { key: 'flash', name: 'Flash', kanji: '閃', color: '#5b8cff', label: 'Cardio', title: 'Toad sage' }
 };
-/* Thursday's rest belongs to Flash, Sunday's to Still; keyed to the session's original day so it follows a moved session */
-const fighterOf = d => d.id === 'rest' && d.origin === 3 ? FIGHTERS.flash : FIGHTERS[d.id] || FIGHTERS.rest;
+/* Cardio Day belongs to Flash, Sunday's rest to Still */
+const fighterOf = d => FIGHTERS[d.id] || FIGHTERS.rest;
 /* scene art shown on each fighter's own day: art/scenes/<key>-<n>.webp */
 /* face x (0..1) for scenes whose subject is off center, so every face lands in the same spot */
-const SCENE_FX = {"ember-10": 0.39, "fang-1": 0.43, "fang-3": 0.64, "fang-6": 0.45, "fang-7": 0.38, "fang-8": 0.42, "gale-3": 0.41, "still-5": 0.37, "still-8": 0.59, "volt-4": 0.65, "volt-6": 0.42, "volt-7": 0.3};
-const SCENES = { gale: [1,2,3,4,5], fang: [1,2,3,4,5,6,7,8,9,10], ember: [1,2,3,4,5,6,7,8,9,10], volt: [1,2,3,4,5,6,7,8,9,10], granite: [1,2,3,4,5], tide: [1,2,3,4,5], still: [1,2,3,4,5,6,7,8,9], flash: [1,2,3,4,5] };
+const SCENE_FX = {"flash-7": 0.55, "flash-8": 0.45, "fang-13": 0.46, "ember-13": 0.53, "volt-13": 0.53, "granite-14": 0.58, "tide-7": 0.45, "still-12": 0.45, "ember-11": 0.52, "volt-11": 0.48, "still-10": 0.52, "granite-8": 0.46, "ember-10": 0.39, "fang-1": 0.43, "fang-3": 0.64, "fang-6": 0.45, "fang-7": 0.38, "fang-8": 0.42, "gale-3": 0.41, "still-5": 0.37, "still-8": 0.59, "volt-4": 0.65, "volt-6": 0.42, "volt-7": 0.3};
+/* peaceful set, a different place and light for each fighter; earlier scenes stay in art/scenes */
+const SCENES = { gale: [7], fang: [13], ember: [13], volt: [13], granite: [14], tide: [7], still: [12], flash: [9] };
 /* Guide pages each borrow one fighter. Presentation only. */
-const TOPIC_CAST = { week: 'upper', sets: 'push', progress: 'pull', core: 'legs', cardio: 'pool', fuel: 'lower', care: 'rest' };
+const TOPIC_CAST = { week: 'upper', sets: 'push', progress: 'pull', core: 'legs', cardio: 'flash', fuel: 'lower', care: 'rest' };
 const fid = f => Object.keys(FIGHTERS).find(k => FIGHTERS[k] === f);
 const heroArt = (f, inner) => '<div class="fs-hero-art" aria-hidden="true"><span class="fs-kanji">' + f.kanji + '</span>' + inner + '</div><button class="fs-hero-name" data-act="castsheet" data-k="' + fid(f) + '" aria-label="View ' + f.name + '"><span>' + f.name + '</span></button>';
 const POSE_VIEWS = ['today', 'week', 'guide', 'timer'];
@@ -346,6 +431,7 @@ function splitCardio(note) {
 
 function mount(root, opts) {
   opts = opts || {};
+  const NS = opts.ns || 'floatsting:';
   const now = opts.now ? new Date(opts.now) : new Date();
   let todayIdx = (now.getDay() + 6) % 7;
   let monday = weekStart(now);
@@ -386,17 +472,17 @@ function mount(root, opts) {
   const av = (f, cls, d, view) => '<span class="fs-av' + (cls ? ' ' + cls : '') + '" style="--el:' + f.color + '" aria-hidden="true">' + art(f, d, view) + '</span>';
 
   function read(key, fallback) {
-    try { const v=localStorage.getItem('floatsting:'+key); return v===null?fallback:JSON.parse(v); }
+    try { const v=localStorage.getItem(NS+key); return v===null?fallback:JSON.parse(v); }
     catch(e) { return fallback; }
   }
   function write(key, value) {
-    try { localStorage.setItem('floatsting:'+key,JSON.stringify(value)); S.storageError=false; }
+    try { localStorage.setItem(NS+key,JSON.stringify(value)); S.storageError=false; }
     catch(e) { S.storageError=true; }
   }
   /* width block inserted Straight-Arm Pulldown at Pull row 2; shift saved Pull checks once so they stay on the same exercise */
   if (!read('width-v1', false)) {
     try {
-      Object.keys(localStorage).filter(k => k.indexOf('floatsting:checks:swim-core-v5:') === 0).forEach(k => {
+      Object.keys(localStorage).filter(k => k.indexOf(NS + 'checks:swim-core-v5:') === 0).forEach(k => {
         const wk = JSON.parse(localStorage.getItem(k));
         if (wk && Array.isArray(wk.fri)) { wk.fri = wk.fri.map(i => Number.isInteger(i) && i >= 2 ? i + 1 : i); localStorage.setItem(k, JSON.stringify(wk)); }
       });
@@ -434,7 +520,7 @@ function mount(root, opts) {
     return weekOrder(preview).map((origin, i) => {
       const id = ROTATION[rotation][origin];
       const date = new Date(week); date.setDate(date.getDate() + i);
-      return Object.assign({}, WORKOUTS[id], { id: id, cardio: CARDIO[origin], key: KEYS[origin], origin: origin, idx: i, date: date, rotation: rotation, preview: preview });
+      return Object.assign({}, WORKOUTS[id], { id: id, cardio: SWIMMING ? CARDIO[origin] : null, key: KEYS[origin], origin: origin, idx: i, date: date, rotation: rotation, preview: preview });
     });
   }
   function weekChecks(preview) {
@@ -462,6 +548,7 @@ function mount(root, opts) {
     const wk=weekChecks(d.preview); wk[d.key]=arr;
     write('checks:swim-core-v5:'+dateKey(weekOf(d.preview)),wk);
   }
+  function backDone(d) { return weekChecks(d.preview)[d.key + ':back'] === true; }
   function swimDone(d) { return isSwim(d) && weekChecks(d.preview)[d.key + ':swim'] === true; }
 
   /* ---------- views ---------- */
@@ -471,7 +558,7 @@ function mount(root, opts) {
     const stamp = ', ' + shortDate(d.date) + (d.preview ? ' · Next week' : '');
     if (back) h += '<div class="fs-backrow"><button class="fs-back" data-act="back">' + ICON.back + back + '</button></div>';
     h += '<header class="fs-head fs-hero"><div class="fs-hero-text">' +
-      '<h1 class="fs-h1">' + d.name + '</h1><p class="fs-sub">' + (isRest ? 'No lifting, swimming or running today' : d.tag.replace(/ \+ /g, ', ')) + '</p>' +
+      '<h1 class="fs-h1">' + d.name + '</h1><p class="fs-sub">' + (isRest ? 'Nothing scheduled today' : d.tag.replace(/ \+ /g, ', ')) + '</p>' +
       '<p class="fs-eyebrow fs-meta">' + LONG[d.idx] + stamp + '</p></div>' +
       heroArt(f, art(f, d)) + '</header>';
     if (S.storageError) h += '<p class="fs-notice" role="status">Progress could not be saved on this device. Keep this page open to retain these checks for now.</p>';
@@ -489,11 +576,11 @@ function mount(root, opts) {
       '<span class="fs-count' + (full ? ' is-done' : '') + '">' + (full ? 'Complete' : dn.length + ' of ' + n) + '</span>' +
       (dn.length ? '<button class="fs-reset" data-act="reset" data-idx="' + d.idx + '">Reset</button>' : '') + '</div>';
     const up = d.ex.findIndex((e, i) => dn.indexOf(i) < 0);
-    h += '<ul class="fs-ex' + (d.ex.length > 6 ? ' is-long' : '') + '" style="--kj:\'' + f.kanji + '\'">' + d.ex.map((e, i) => {
+    h += '<ul class="fs-ex' + (d.ex.length > 7 ? ' is-long is-xl' : d.ex.length > 6 ? ' is-long' : '') + '" style="--kj:\'' + f.kanji + '\'">' + d.ex.map((e, i) => {
       const rx = splitRx(e[2]), on = dn.indexOf(i) >= 0;
       return '<li><button class="fs-row' + (opts.focusDemo === i ? ' is-focus' : '') + (i === up ? ' is-next' : '') + '" style="--i:' + i + '" data-act="check" data-idx="' + d.idx + '" data-i="' + i + '" aria-pressed="' + on + '">' +
         '<span class="fs-box"><span>' + e[0] + '</span>' + ICON.check + '</span><span class="fs-name">' + e[1] + '</span>' +
-        '<span class="fs-rx"><b>' + rx[0] + '</b><small>rest ' + rx[1] + '</small></span></button></li>';
+        '<span class="fs-rx"><b>' + rx[0] + '</b><small>' + (e[3] || 'rest ' + rx[1]) + '</small></span></button></li>';
     }).join('') + '</ul>';
     h += '<div class="fs-links">';
     if (d.cardio) {
@@ -501,6 +588,7 @@ function mount(root, opts) {
       h += '<button class="fs-link' + (sw ? ' is-pool" style="--el:' + FIGHTERS.pool.color : '') + '" data-act="sheet" data-sheet="cardio" data-idx="' + d.idx + '">' + (sw ? '<span class="fs-wart" aria-hidden="true">' + art(FIGHTERS.pool, d) + '</span>' + av(FIGHTERS.pool, '', d) : ICON.run) +
         '<span class="fs-sumtext"><b>' + d.cardio.short + '</b><small>' + c[0].replace(/^[^:]*:\s*/, '') + '</small></span>' + ICON.chev + '</button>';
     }
+    if (d.id !== 'flash') h += '<button class="fs-link fs-backlink' + (backDone(d) ? ' is-done' : '') + '" data-act="sheet" data-sheet="back" data-idx="' + d.idx + '">' + (backDone(d) ? ICON.check : ICON.run) + '<span class="fs-sumtext"><b>Back routine</b><small>' + (backDone(d) ? 'Done today' : '10 minutes') + '</small></span>' + ICON.chev + '</button>';
     h += '<div class="fs-noteactions"><button class="fs-link" data-act="sheet" data-sheet="note" data-idx="' + d.idx + '">' + ICON.note +
       '<span class="fs-sumtext"><b>Session notes</b></span></button><button class="fs-move" data-act="move" data-idx="' + d.idx + '">Move session</button></div></div>';
     /* swim days: Tide stands with the day's fighter. Same action as the swim row, so it stays out of the tab order. */
@@ -515,7 +603,7 @@ function mount(root, opts) {
     return '<div class="fs-col fs-md-list"><header class="fs-weekhead"><div class="fs-head fs-band fs-weekhero" style="--el:' + hf.color + '"><div class="fs-hero-text"><h1 class="fs-h1">' + (S.preview ? 'Next week' : 'This week') + '</h1>' +
       '<p class="fs-sub">' + shortDate(a) + ' to ' + shortDate(b) + '</p><p class="fs-eyebrow fs-meta">' + (!S.preview && hd.idx === todayIdx ? 'Today' : DAYS[hd.idx]) + ' · ' + hd.name + '</p></div>' + heroArt(hf, art(hf, hd)) + '</div>' +
       '<div class="fs-seg" role="group" aria-label="Week"><button data-act="seg" data-preview="0" aria-pressed="' + !S.preview + '">This week</button><button data-act="seg" data-preview="1" aria-pressed="' + S.preview + '">Next week</button></div></header>' +
-      '<p class="fs-tally"><span><b>' + plan.filter(d => d.ex.length).length + '</b> lifts</span><span class="is-pool"><b>' + plan.filter(isSwim).length + '</b> swims</span><span class="is-rest"><b>' + plan.filter(d => !d.ex.length).length + '</b> rest<i> days</i></span></p>' +
+      '<p class="fs-tally"><span><b>' + plan.filter(d => d.ex.length && d.id !== 'flash').length + '</b> lifts</span>' + (SWIMMING ? '<span class="is-pool"><b>' + plan.filter(isSwim).length + '</b> swims</span>' : '') + '<span class="is-cardio"><b>' + plan.filter(d => d.id === 'flash').length + '</b> cardio</span><span class="is-rest"><b>' + plan.filter(d => !d.ex.length).length + '</b> rest</span></p>' +
       '<ul class="fs-week">' + plan.map(d => {
         const n = d.ex.length, dn = done(d).length, isToday = !S.preview && d.idx === todayIdx;
         const side = !n ? '<span class="fs-wside is-resttag">Rest</span>' : dn === n ? '<span class="fs-wside is-done">' + ICON.check + 'Done</span>' : dn ? '<span class="fs-wside">' + dn + ' of ' + n + '</span>' : '';
@@ -609,10 +697,15 @@ function mount(root, opts) {
     if (S.sheet.kind === 'move') {
       const plan = planFor(S.sheet.preview), d = plan[S.sheet.idx];
       eyebrow = shortDate(plan[0].date) + ' to ' + shortDate(plan[6].date); title = 'Move ' + d.name;
-      body = '<p class="fs-sheet-lead">Swap with another day. Saved lift and swim checks move with the session.</p>' +
+      body = '<p class="fs-sheet-lead">Swap with another day. Saved checks move with the session.</p>' +
         (!S.sheet.preview && d.idx !== todayIdx ? '<button class="fs-btn is-primary" data-act="swap" data-to="' + todayIdx + '">Train today · swap with ' + plan[todayIdx].name + '</button>' : '') +
         '<div class="fs-move-list">' + plan.filter(p => p.idx !== d.idx).map(p => '<button class="fs-link" data-act="swap" data-to="' + p.idx + '">' + av(fighterOf(p), '', p) + '<span class="fs-sumtext"><b>' + LONG[p.idx] + '</b><small>' + p.name + (p.cardio ? ' + ' + p.cardio.short : '') + '</small></span>' + ICON.chev + '</button>').join('') + '</div>' +
-        '<p class="fs-hint">This week only. Paired swims move too; five lifts, two swims and two full rest days stay in the plan.</p>';
+        '<p class="fs-hint">This week only. Five lifts, Cardio Day and one full rest day stay in the plan.</p>';
+    } else if (S.sheet.kind === 'back') {
+      const d = planFor(S.sheet.preview)[S.sheet.idx];
+      eyebrow = LONG[d.idx] + ' · ' + d.name; title = 'Back routine';
+      body = '<p class="fs-sheet-lead">' + BACK.lead + '</p><ol class="fs-moves">' + BACK.moves.map(m => '<li><b>' + m[0] + '</b><span>' + m[1] + '</span><small>' + m[2] + '</small></li>').join('') + '</ol><p>' + BACK.care + '</p><p class="fs-hint">' + BACK.flags + '</p>' +
+        '<button class="fs-btn is-primary" data-act="checkback" aria-pressed="' + backDone(d) + '">' + (backDone(d) ? 'Done ✓ · Undo' : 'Mark routine done') + '</button>';
     } else if (S.sheet.kind === 'guide') {
       const g = GUIDE.find(x => x.id === S.sheet.topic), it = topicItems(g.html)[S.sheet.gi];
       eyebrow = g.title; title = it.title; body = '<div class="fs-topic"><p>' + it.html + '</p></div>';
@@ -652,7 +745,7 @@ function mount(root, opts) {
   }
 
   /* ---------- paint ---------- */
-  root.innerHTML = '<div class="fs-shell"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
+  root.innerHTML = '<div class="fs-shell" data-rows="' + (opts.rows || 'b') + '"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
     [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide'], ['timer', 'Timer']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span data-navlabel>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
   const elMain = root.querySelector('[data-main]'), elTimerTab = root.querySelector('.fs-nav [data-view="timer"]'), elSheet = root.querySelector('[data-sheethost]'), elBack = root.querySelector('[data-backdrop]');
   let lastScreen = '', lastEnter = '';
@@ -676,7 +769,7 @@ function mount(root, opts) {
     const d = shownDay(), own = fighterOf(d);
     let f = own; const view = S.view;
     if (S.view === 'guide') { const cur = GUIDE.find(g => g.id === S.topic); f = (cur && FIGHTERS[TOPIC_CAST[cur.id]]) || FIGHTERS[S.cast] || own; }
-    const mine = view !== 'timer' && SCENES[f.key];
+    const mine = view !== 'timer' && ((opts.scenes || {})[f.key] || SCENES[f.key]);
     /* swim days share the stage with Tide, alternating scenes */
     const scenes = mine && (isSwim(d) && f === own ? [].concat.apply([], mine.map((n, i) => [[f.key, n], ['tide', SCENES.tide[i % SCENES.tide.length]]])) : mine.map(n => [f.key, n]));
     const key = f.key + '|' + view + '|' + d.origin + (scenes ? '|scenes' : '');
@@ -694,6 +787,7 @@ function mount(root, opts) {
   const sceneFx = kn => SCENE_FX[kn[0] + '-' + kn[1]] || 0.5;
   const sceneSrc = kn => { const file = 'scenes/' + kn[0] + '-' + kn[1] + '.webp'; return global.FS_ART && global.FS_ART[file] || 'art/' + file; };
   function nextScene() {
+    if (!root.isConnected) { clearInterval(sceneTick); return; }
     const box = elBack.querySelector('.fs-scenes');
     if (!box || !S.artMotion || document.hidden || reduceMotion || box.dataset.busy) return;
     const n = (+box.dataset.n + 1) % sceneList.length, img = new Image();
@@ -733,6 +827,7 @@ function mount(root, opts) {
     lower: { w: 4, main: ['M32 -2 L20 22', 'M54 -2 L42 22', 'M76 -2 L64 22'], trail: ['M0 13 L100 8', 'M10 5 L90 3'] },
     push: { w: 3.5, main: ['M0 12 C15 2 22 18 36 9 S58 2 70 10 S90 14 100 6'], trail: ['M0 15 C15 5 22 21 36 12 S58 5 70 13 S90 17 100 9', 'M0 9 C15 -1 22 15 36 6 S58 -1 70 7 S90 11 100 3'] },
     pull: { w: 3, main: ['M0 12 L22 6 L30 14 L52 5 L60 13 L82 6 L100 10'], trail: ['M30 14 L41 20', 'M60 13 L73 19'] },
+    flash: { w: 3.5, main: ['M0 13 L30 8 L26 15 L64 6 L60 13 L100 4'], trail: ['M0 8 L70 3', 'M10 18 L92 12'] },
     legs: { w: 5, main: ['M0 11 L100 9'], trail: ['M38 10 L44 2 L51 5', 'M62 10 L68 18 L77 15'] }
   };
   const EASE = 'cubic-bezier(.6,0,.2,1)';
@@ -864,6 +959,10 @@ function mount(root, opts) {
       swapSessions(preview, S.sheet.idx, to); S.sheet = null; S.preview = preview; S.day = to;
       S.view = !preview && to === todayIdx ? 'today' : 'week';
     }
+    else if (a === 'checkback' && S.sheet?.kind === 'back') {
+      const d = planFor(S.sheet.preview)[S.sheet.idx], wk = weekChecks(d.preview);
+      wk[d.key + ':back'] = !backDone(d); write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk);
+    }
     else if (a === 'checkswim' && S.sheet?.kind === 'cardio') {
       const d = planFor(S.sheet.preview)[S.sheet.idx], wk = weekChecks(d.preview);
       wk[d.key + ':swim'] = !swimDone(d); write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk);
@@ -915,6 +1014,7 @@ function mount(root, opts) {
   }, true);
 
   function refreshDate(){
+    if(opts.now)return;
     const next=new Date(),w=weekStart(next),idx=(next.getDay()+6)%7;
     if(dateKey(w)!==dateKey(monday)||idx!==todayIdx){monday=w;todayIdx=idx;S.day=null;S.sheet=null;render();}
   }
@@ -929,6 +1029,7 @@ function mount(root, opts) {
 global.FloatSting = { mount: mount };
 })(window);
 
+if(document.getElementById('app')){
 window.floatStingApp=FloatSting.mount(document.getElementById('app'));
 /* no pinch or double-tap zoom: iOS ignores user-scalable, so its gesture events are cancelled too */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -942,4 +1043,5 @@ if('serviceWorker' in navigator){
   let hadController=!!navigator.serviceWorker.controller,reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController){hadController=true;return;}if(!reloaded){reloaded=true;location.reload();}});
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 }
