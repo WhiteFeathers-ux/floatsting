@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v40-clear';
+const CACHE = 'floatsting-v41-body';
 // Bump only when replacing artwork at an existing URL.
 const ART = 'floatsting-art-v1';
 const ASSETS = [
@@ -8,6 +8,7 @@ const ASSETS = [
   './app.js',
   './coach.js',
   './coach.css',
+  './body.js',
   './icon.svg',
   './manifest.json',
   './icon-180.png',
@@ -70,6 +71,44 @@ const ART_FILES = [
   './art/meals/tofu.webp',
   './art/meals/shrimp.webp',
   './art/meals/steak.webp',
+  './art/body/figure.glb',
+  './art/body/figure.json',
+  './art/body/t/bike-or-incline-walk-flash.webp',
+  './art/body/t/bike-or-incline-walk-granite.webp',
+  './art/body/t/bird-dog-flash.webp',
+  './art/body/t/bird-dog-granite.webp',
+  './art/body/t/cable-crunch-fang.webp',
+  './art/body/t/chest-supported-row-gale.webp',
+  './art/body/t/chest-supported-row-volt.webp',
+  './art/body/t/curl-up-flash.webp',
+  './art/body/t/curl-up-granite.webp',
+  './art/body/t/dead-bug-flash.webp',
+  './art/body/t/dead-bug-granite.webp',
+  './art/body/t/farmer-carry-flash.webp',
+  './art/body/t/farmer-carry-granite.webp',
+  './art/body/t/hack-squat-fang.webp',
+  './art/body/t/half-kneeling-cable-chop-flash.webp',
+  './art/body/t/half-kneeling-cable-chop-granite.webp',
+  './art/body/t/incline-barbell-bench-press-gale.webp',
+  './art/body/t/incline-dumbbell-press-gale.webp',
+  './art/body/t/incline-dumbbell-press-volt.webp',
+  './art/body/t/kneeling-ab-wheel-rollout-gale.webp',
+  './art/body/t/lat-pulldown-gale.webp',
+  './art/body/t/lat-pulldown-volt.webp',
+  './art/body/t/lateral-raise-fang.webp',
+  './art/body/t/lateral-raise-gale.webp',
+  './art/body/t/lateral-raise-volt.webp',
+  './art/body/t/leg-extension-fang.webp',
+  './art/body/t/leg-press-volt.webp',
+  './art/body/t/pallof-press-volt.webp',
+  './art/body/t/romanian-deadlift-fang.webp',
+  './art/body/t/seated-leg-curl-fang.webp',
+  './art/body/t/seated-leg-curl-volt.webp',
+  './art/body/t/side-plank-flash.webp',
+  './art/body/t/side-plank-granite.webp',
+  './art/body/t/sled-push-flash.webp',
+  './art/body/t/sled-push-granite.webp',
+  './art/body/t/standing-calf-raise-fang.webp',
 ];
 
 async function cacheArt() {
@@ -96,7 +135,7 @@ self.addEventListener('activate', function (e) {
 });
 
 // Network-first for the app shell so a deploy shows up on the next open; cache is the offline fallback.
-var SHELL = /\/(index\.html|coach\.js|coach\.css|app\.js|app\.css|sw\.js|manifest\.json)?$/;
+var SHELL = /\/(index\.html|body\.js|coach\.js|coach\.css|app\.js|app\.css|sw\.js|manifest\.json)?$/;
 
 // Cache-first for the local artwork and fonts.
 self.addEventListener('fetch', function (e) {

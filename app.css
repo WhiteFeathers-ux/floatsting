@@ -1,5 +1,8 @@
 html,body{height:100%;margin:0;background:#0c0a12}
-#app{height:100%;height:100dvh}
+#app{height:100%;height:var(--full,100dvh)}
+/* on the iPhone home screen the page comes up short by the status bar, and iOS blurs whatever sits right under it */
+.is-pwa,.is-pwa body{height:var(--full,100%)}
+.is-pwa{--fs-sat:calc(env(safe-area-inset-top,0px) + 18px)}
 /* Float & Sting app component. Everything is scoped under .fs-app and sized by
    container queries, so the same markup works full screen and inside a preview frame.
    Night plum ground, bone type, one element color per fighter (--el) set by the day on screen. */
@@ -197,7 +200,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .fs-hint{font-size:13px;color:var(--night-muted);text-align:center;padding-top:4px}
 
 /* navigation */
-.fs-nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#100c19;border-top:1px solid var(--line);padding:4px 6px calc(var(--sab) + 4px)}
+.fs-nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#100c19;border-top:1px solid var(--line);padding:4px 6px calc(max(var(--sab) - 16px,0px) + 4px)}
 .fs-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;font-size:11px;font-weight:600;color:var(--muted);text-align:center}
 .fs-nav button svg{width:24px;height:24px}
 .fs-nav button[aria-current="page"]{color:var(--el)}
@@ -841,3 +844,58 @@ html,body{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%
 .fs-app .fs-wrow.is-lifted{background-color:#241d31;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 2px var(--el);border-radius:12px;cursor:grabbing;transform:scale(1.03)}
 .fs-app .fs-wrow.is-target{box-shadow:inset 0 0 0 2px var(--el)}
 .fs-app .fs-draghint{margin:0;font-size:13px;line-height:1.35;color:#cbc4da;text-shadow:0 1px 6px var(--paper)}
+
+/* ---------- 3D body: full screen, the figure fills what the controls leave ---------- */
+.fs-app .fs-show{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;margin:4px 0 6px;padding:0 10px 0 4px;border-radius:12px;text-align:left;color:var(--ink);background:rgba(23,18,31,.9);border:1px solid color-mix(in srgb,var(--el) 60%,var(--line));transition:transform .14s ease-out}
+.fs-show:active{transform:scale(.98)}
+.fs-show span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.fs-show b{font-size:15px;font-weight:700}
+.fs-show small{font-size:13px;color:var(--muted)}
+.fs-bthumb{flex:none;width:56px;height:56px;object-fit:contain}
+.fs-body{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;background:radial-gradient(90% 46% at 50% 40%,color-mix(in srgb,var(--el) 13%,#15111f),#0c0a12 78%);color:var(--ink)}
+.fs-body header{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:12px;padding:calc(var(--sat) + 10px) 12px 0 20px;pointer-events:none}
+.fs-body header>div{flex:1;min-width:0}
+.fs-body h2{margin:0;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.12;text-transform:uppercase;text-wrap:balance}
+.fs-body header p{margin:4px 0 0;font-size:14px;color:#c9c2d6}
+.fs-body header button,.fs-body-play button{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:rgba(36,29,49,.92);border:1px solid var(--line);pointer-events:auto}
+.fs-body button svg{width:22px;height:22px}
+.fs-body-stage{position:relative;flex:1;min-height:0;margin-top:calc(var(--sat) + 44px);overflow:hidden}
+.fs-body{outline:0}
+.fs-body-stage canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(0deg,transparent,#000 14%);mask-image:linear-gradient(0deg,transparent,#000 14%)}
+.fs-body-wait{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px;text-align:center;color:#c9c2d6}
+.fs-body-wait[hidden]{display:none}
+.fs-body-tag{position:absolute;z-index:1;left:50%;bottom:8px;margin:0;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:rgba(12,10,18,.92);border:1px solid var(--el);transform:translate(-50%,6px);opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out}
+.fs-body-tag.is-on{opacity:1;transform:translate(-50%,0)}
+.fs-body-foot{flex:none;display:flex;flex-direction:column;gap:10px;padding:8px 20px calc(max(var(--sab) - 10px,0px) + 10px)}
+.fs-body-cue{margin:0;font-size:16px;line-height:1.38;text-wrap:pretty;min-height:2.76em}
+.fs-body-chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.fs-body-chips::-webkit-scrollbar,.fs-body-strip::-webkit-scrollbar{display:none}
+.fs-body-chips button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);background:rgba(36,29,49,.92);border:1px solid var(--line)}
+.fs-body-chips b{margin-left:4px;color:var(--el);font-variant-numeric:tabular-nums}
+.fs-body-chips [aria-pressed="true"]{background:var(--el);border-color:var(--el);color:var(--on-accent)}
+.fs-body-chips [aria-pressed="true"] b{color:inherit}
+.fs-body-play{display:flex;align-items:center;gap:14px}
+.fs-body-play input{flex:1;min-width:0;height:44px;margin:0;touch-action:none;-webkit-appearance:none;appearance:none;background:linear-gradient(#4a4266,#4a4266) center/100% 4px no-repeat;cursor:pointer}
+.fs-body-play input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--el);border:4px solid #0c0a12}
+.fs-body-play input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--el);border:4px solid #0c0a12}
+.fs-body-strip{position:relative;display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.fs-body-strip button{flex:none;width:96px;min-height:52px;padding:4px 6px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;font-size:12px;line-height:1.2;font-weight:600;text-align:center;color:#c9c2d6;background:rgba(23,18,31,.9);border:1px solid var(--line)}
+.fs-body-strip span{min-height:2.4em;display:grid;place-items:center}
+.fs-body-strip [aria-current]{border-color:var(--el);color:var(--ink);background:color-mix(in srgb,var(--el) 16%,#17121f)}
+.fs-body details{font-size:12px;line-height:1.4;color:var(--muted)}
+.fs-body summary{cursor:pointer;padding:4px 0}
+.fs-body details p{margin:2px 0 4px}
+.fs-body details a{color:inherit;text-decoration:underline}
+.fs-body :focus-visible{outline:2px solid var(--el);outline-offset:2px}
+.fs-shell.has-body .fs-backdrop{visibility:hidden}
+@container fs (min-width:900px){
+  .fs-body-foot{width:min(100%,720px);margin:0 auto}
+  .fs-body-strip{justify-content:center}
+  .fs-body-cue{text-align:center;min-height:0}
+  .fs-body-chips{justify-content:center;flex-wrap:wrap}
+}
+@media (max-height:700px){
+  .fs-body-foot{gap:7px}
+  .fs-body-strip .fs-bthumb{display:none}
+  .fs-body-cue{font-size:15px}
+}

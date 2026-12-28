@@ -144,13 +144,13 @@ Character art has slow breathing or water-drift motion with a soft elemental pul
 
 ## Coach stage
 
-The stage is always food. Food shows today's meals as plates with one ring for the protein goal; Ideas rolls the recipe dishes past; a review screen holds the dish being logged. Chat and Profile only keep the title. A meal without a photo gets a plain plate with its name and protein, never a borrowed picture. Drag, flick, arrows or a tap on a neighbor moves the wheel; a tap on the center plate of Food opens that meal. Dishes roll only with the hand and stay upright with Pause art or reduced motion.
+Three tabs: Food, Ideas, Profile. Food leads with the numbers left today and the one dish that fits them best, then one-tap repeats, today's meals and seven days of protein as bars. Ideas rolls the recipe dishes past. A meal without a photo gets a plain plate, never a borrowed picture. Profile is drag rulers and allergy tags that save on release; a tag hides only the dishes that contain it. There is no chat and nothing is sent anywhere.
 
 Dish photos are generated, square, shot straight down, cropped to the rim and masked to a circle: `art/meals/*.webp`, 680px. A new recipe needs its own photo and an entry in `sw.js`.
 
 ## Cooking
 
-Every recipe opens into one step at a time: a photo of what the pan should look like, one instruction at 18px, and a timer that runs as a ring around the photo. Steps roll on the same wheel but do not loop. A timer keeps running while other steps are read, chimes at zero, and the screen stays awake where the browser allows it. Raw meat, fish and eggs always carry their safe finish. Recipes from Claude use the same screen with plain numbered plates. Step photos: `art/meals/steps/<dish>-<step>.webp`, 600px, cached when first seen.
+Every recipe opens into one step at a time: a photo of what the pan should look like, one instruction at 18px, and a timer that runs as a ring around the photo. Steps roll on the same wheel but do not loop. A timer keeps running while other steps are read, chimes at zero, and the screen stays awake where the browser allows it. Raw meat, fish and eggs always carry their safe finish. Step photos: `art/meals/steps/<dish>-<step>.webp`, 600px, cached when first seen.
 
 ## Sets and rest
 
@@ -159,3 +159,11 @@ The exercise in play carries one plate per set. A tap loads it and starts the re
 On the week list, holding a day lifts it and dropping it on another swaps the two. Move session does the same without dragging. Pause art lives under the list.
 
 Swiping sideways changes the day, or the week on the list. Tapping the art moves to the next scene.
+
+## 3D body
+
+`body.js` (built from `floatsting-tools/body/src`, bundle with `build/bundle-body.sh`) performs every exercise in the plan and lights the muscles it works. It opens from the exercise in play, from Muscle map on Week and from the Back routine. It loads on first use and works offline. 3D has to teach something: no decorative objects. The body is plum and bone, the working muscles take the day's color, equipment is dark steel with a thin ring of that color.
+
+Drag or flick turns, pinch comes closer, a tap on a muscle names it and isolates its group. It plays while open, stops when closed or hidden, and starts still with reduced motion or Pause art. The weekly map counts only sets where a muscle works hard, and a group of 10 second holds counts as one set.
+
+A new exercise needs an entry in `moves.js` under its exact name, a still from `build/thumbs.py` and that still in `sw.js`. The credits line under the controls is a license term of the model and must stay.

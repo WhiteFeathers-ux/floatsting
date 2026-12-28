@@ -281,7 +281,11 @@ const ICON = {
   back: svg('<path d="m15 6-6 6 6 6"/>'),
   note: svg('<path d="M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5"/>', ' class="fs-ico"'),
   swim: svg('<path d="M2 16c2-3 4 3 6 0s4 3 6 0 4 3 8 0M2 20c2-3 4 3 6 0s4 3 6 0 4 3 8 0M5 11l5-4 5 4m-5-4 3-4"/><circle cx="18" cy="6" r="2"/>', ' class="fs-ico"'),
-  run: svg('<path d="M3 12h4l2-6 4 12 2-6h6"/>', ' class="fs-ico"')
+  run: svg('<path d="M3 12h4l2-6 4 12 2-6h6"/>', ' class="fs-ico"'),
+  body: svg('<circle cx="12" cy="4.5" r="2.2"/><path d="M5 9h14M12 7v7M9 21l3-7 3 7"/>', ' class="fs-ico"'),
+  close: svg('<path d="m6 6 12 12M18 6 6 18"/>'),
+  play: svg('<path d="M8 5v14l11-7z" fill="currentColor"/>'),
+  pause: svg('<path d="M8 5v14M16 5v14"/>', ' stroke-width="3"')
 };
 
 function weekStart(date) {
@@ -425,11 +429,11 @@ function mount(root, opts) {
   const restLeft = () => rest ? Math.max(0, Math.ceil((rest.end - Date.now()) / 1000)) : 0;
   function setsHTML(d, i, rx) {
     const n = setCount(rx); if (!n) return '';
-    const k = Math.min(setsDone(d, i), n - 1), left = restLeft();
+    const k = Math.min(setsDone(d, i), n - 1), mine = rest && rest.day === dateKey(d.date), left = mine ? restLeft() : 0;
     let h = '<div class="fs-sets" role="group" aria-label="Sets">';
     for (let s = 0; s < n; s++) h += '<button class="fs-disc' + (s === k ? ' is-now' : '') + '" data-act="set" data-idx="' + d.idx + '" data-i="' + i + '" data-p="' + (s + 1) + '" aria-pressed="' + (s < k) + '" aria-label="Set ' + (s + 1) + '"><span>' + (s + 1) + '</span></button>';
     return h + (left ? '<button class="fs-rest-run" data-act="skiprest" aria-label="Skip rest"><b data-rest>' + clock(left) + '</b><small>Skip rest</small><i style="animation-duration:' + rest.secs + 's;animation-delay:-' + (rest.secs - left) + 's"></i></button>'
-      : '<p class="fs-rest-run">' + (rest && k ? '<b>Go</b><small>Rest is up</small>' : '<small>Tap after each set</small>') + '</p>') + '</div>' + dialHTML(d, i);
+      : '<p class="fs-rest-run">' + (mine && k ? '<b>Go</b><small>Rest is up</small>' : '<small>Tap after each set</small>') + '</p>') + '</div>' + dialHTML(d, i);
   }
   /* weight on the exercise in play: a ruler dragged under a fixed mark, 5 lb a notch. The last different day stays in view as the number to beat. */
   const LOADED = /Press|Row|Pulldown|Raise|Squat|Deadlift|Leg Curl|Extension|Crunch|Chop|Carry|Sled/, NOTCH = 14, TOP = 200;
@@ -450,8 +454,8 @@ function mount(root, opts) {
     if (save) { (weights[el.dataset.name] = weights[el.dataset.name] || {})[el.dataset.day] = v; write('weights-v1', weights); el.querySelector('.fs-ruler').style.transform = 'translateX(' + -v / 5 * NOTCH + 'px)'; }
     return v;
   }
-  function startRest(secs) {
-    clearInterval(startRest.t); rest = secs ? { secs: secs, end: Date.now() + secs * 1000 } : null;
+  function startRest(secs, d) {
+    clearInterval(startRest.t); rest = secs ? { day: dateKey(d.date), secs: secs, end: Date.now() + secs * 1000 } : null;
     if (rest) startRest.t = setInterval(() => {
       const left = restLeft(), el = root.querySelector('[data-rest]');
       if (el && left) el.textContent = clock(left);
@@ -492,7 +496,7 @@ function mount(root, opts) {
       const rx = splitRx(e[2]), on = dn.indexOf(i) >= 0;
       return '<li><button class="fs-row' + (opts.focusDemo === i ? ' is-focus' : '') + (i === up ? ' is-next' : '') + '" style="--i:' + i + '" data-act="check" data-idx="' + d.idx + '" data-i="' + i + '" aria-pressed="' + on + '">' +
         '<span class="fs-box"><span>' + e[0] + '</span>' + ICON.check + '</span><span class="fs-name">' + e[1] + '</span>' +
-        '<span class="fs-rx"><b>' + rx[0] + '</b><small>' + (e[3] || 'rest ' + rx[1]) + '</small></span></button>' + (i === up ? setsHTML(d, i, rx) : '') + '</li>';
+        '<span class="fs-rx"><b>' + rx[0] + '</b><small>' + (e[3] || 'rest ' + rx[1]) + '</small></span></button>' + (i === up ? setsHTML(d, i, rx) + '<button class="fs-show" data-act="body" data-idx="' + d.idx + '" data-i="' + i + '">' + bodyThumb(e[1], f) + '<span><b>See it in 3D</b><small>Form and muscles</small></span></button>' : '') + '</li>';
     }).join('') + '</ul>';
     h += '<div class="fs-links">';
     if (d.cardio) {
@@ -522,7 +526,7 @@ function mount(root, opts) {
         return '<li><button class="fs-wrow' + (isToday ? ' is-today' : '') + (n ? '' : ' is-rest') + '" style="--el:' + fighterOf(d).color + '" data-act="openday" data-idx="' + d.idx + '"' + (d.idx === sel ? ' aria-current="true"' : '') + '>' +
           '<span class="fs-wart" aria-hidden="true">' + art(fighterOf(d), d) + '</span><span class="fs-date"><small>' + DAYS[d.idx] + '</small><b>' + d.date.getDate() + '</b></span>' + av(fighterOf(d), '', d) +
           '<span class="fs-wmain"><b>' + d.name + '</b><small>' + (isToday ? 'Today' + (d.cardio ? ' · ' : '') : '') + (d.cardio ? d.cardio.short + (swimDone(d) ? ' ✓' : '') : (n || isToday ? '' : 'Recover')) + '</small></span>' + (isSwim(d) ? av(FIGHTERS.pool, 'is-mini', d) : '') + side + ICON.chev + '</button></li>';
-      }).join('') + '</ul><p class="fs-draghint">Hold a day, then drag it onto another to swap them.</p>' +
+      }).join('') + '</ul><button class="fs-link fs-bodylink" data-act="bodyweek">' + ICON.body + '<span class="fs-sumtext"><b>Muscle map</b><small>What ' + (S.preview ? 'next' : 'this') + ' week works, in 3D</small></span>' + ICON.chev + '</button><p class="fs-draghint">Hold a day, then drag it onto another to swap them.</p>' +
       '<button class="fs-art-toggle" data-act="artmotion" aria-pressed="' + S.artMotion + '">' + (S.artMotion ? 'Pause art' : 'Animate art') + '</button></div>';
   }
 
@@ -551,7 +555,7 @@ function mount(root, opts) {
     } else if (S.sheet.kind === 'back') {
       const d = planFor(S.sheet.preview)[S.sheet.idx];
       eyebrow = LONG[d.idx] + ' · ' + d.name; title = 'Back routine';
-      body = '<p class="fs-sheet-lead">' + BACK.lead + '</p><ol class="fs-moves">' + BACK.moves.map(m => '<li><b>' + m[0] + '</b><span>' + m[1] + '</span><small>' + m[2] + '</small></li>').join('') + '</ol><p>' + BACK.care + '</p><p class="fs-hint">' + BACK.flags + '</p>' +
+      body = '<p class="fs-sheet-lead">' + BACK.lead + '</p><button class="fs-btn" data-act="bodyback" data-idx="' + d.idx + '">See the moves in 3D</button><ol class="fs-moves">' + BACK.moves.map(m => '<li><b>' + m[0] + '</b><span>' + m[1] + '</span><small>' + m[2] + '</small></li>').join('') + '</ol><p>' + BACK.care + '</p><p class="fs-hint">' + BACK.flags + '</p>' +
         '<button class="fs-btn is-primary" data-act="checkback" aria-pressed="' + backDone(d) + '">' + (backDone(d) ? 'Done ✓ · Undo' : 'Mark routine done') + '</button>';
     } else {
       const d = planFor(S.sheet.preview)[S.sheet.idx], isCardio = S.sheet.kind === 'cardio', c = isCardio ? splitCardio(d.cardio.note) : null;
@@ -574,20 +578,7 @@ function mount(root, opts) {
     if (S.view !== 'week') return planFor(false)[todayIdx];
     return planFor(S.preview)[S.day == null ? (S.preview ? 0 : todayIdx) : S.day];
   }
-  const coach = global.createCoach?.(NS, () => {
-    const week = planFor(false).map(d => ({
-      day: dateKey(d.date), session: d.name, checked: done(d).length, total: d.ex.length,
-      back: backDone(d), exercises: d.idx === todayIdx ? d.ex.map(e => e.slice(1)) : undefined
-    }));
-    const history = [-1,-2,-3].flatMap(offset => {
-      const start = dateKey(weekOf(offset));
-      const saved = read('checks:swim-core-v5:'+start,null);
-      if (!saved) return [];
-      const counts = KEYS.map(k => Array.isArray(saved[k]) ? new Set(saved[k].filter(i => Number.isInteger(i) && i>=0)).size : 0);
-      return [{start, sessionsWithChecks:counts.filter(Boolean).length, exercisesChecked:counts.reduce((a,b)=>a+b,0)}];
-    });
-    return { today: week[todayIdx].day, week, history };
-  }, () => ({ color: fighterOf(planFor(false)[todayIdx]).color, motion: S.artMotion }));
+  const coach = global.createCoach?.(NS, () => ({ today: dateKey(planFor(false)[todayIdx].date) }), () => ({ color: fighterOf(planFor(false)[todayIdx]).color, motion: S.artMotion }));
   function mainHTML() {
     if (S.view === 'coach') return '<section class="coach"></section>';
 
@@ -751,10 +742,109 @@ function mount(root, opts) {
     el.querySelector('strong').animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, delay: 400, easing: 'ease-out', fill: 'both' });
     setTimeout(() => el.remove(), 1760);
   }
+  /* ---------- 3D body ---------- */
+  /* Performs each exercise and lights the muscles it works. The model and its code load on first use. */
+  const slug = n => n.toLowerCase().replace(/[^a-z]+/g, '-');
+  function bodyThumb(name, f) {
+    const file = 'body/t/' + slug(name) + '-' + f.key + '.webp';
+    return '<img class="fs-bthumb" alt="" loading="lazy" decoding="async" width="56" height="56" src="' + (global.FS_ART && global.FS_ART[file] || 'art/' + file) + '" onerror="this.style.visibility=\'hidden\'">';
+  }
+  const bodyCode = () => global.createBody ? Promise.resolve() : new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'body.js'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('offline')); }; document.head.appendChild(s);
+  });
+  /* sets per muscle in a week: planned, and finished so far. Only muscles an exercise works hard count; a group of 10 second holds counts as one set. */
+  function weekSets(body, preview) {
+    const out = { plan: new Map(), done: new Map(), planList: [], doneList: [] };
+    planFor(preview).forEach(d => { const dn = done(d); d.ex.forEach((e, i) => {
+      const rx = splitRx(e[2]), held = /×10s/.test(rx[0]), n = held ? 1 : setCount(rx), did = dn.indexOf(i) >= 0 ? n : held ? 0 : Math.min(n, setsDone(d, i)); if (!n || !body.has(e[1])) return;
+      out.planList.push([e[1], n]); if (did) out.doneList.push([e[1], did]);
+      body.muscles(e[1], .6).forEach(g => { out.plan.set(g, (out.plan.get(g) || 0) + n); out.done.set(g, (out.done.get(g) || 0) + did); });
+    }); });
+    return out;
+  }
+  let bodyOpen = null;
+  function openBody(a, from) {
+    if (bodyOpen) return;
+    const preview = S.sheet ? S.sheet.preview : S.view === 'today' ? false : S.preview, week = a === 'bodyweek';
+    const d = week ? shownDay() : planFor(preview)[+from.dataset.idx], f = fighterOf(d);
+    const list = week ? [] : a === 'bodyback' ? BACK.moves.map(m => [m[0], m[1]]) : d.ex.map(e => [e[1], splitRx(e[2])[0]]);
+    let at = week ? 0 : +from.dataset.i || 0, body = null, gone = false, mode = '';
+    const el = document.createElement('section'), back = keyOf(from), $ = q => el.querySelector(q);
+    el.className = 'fs-body'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.tabIndex = -1; el.setAttribute('aria-label', week ? 'Muscle map' : 'Exercise in 3D'); el.style.setProperty('--el', f.color);
+    el.innerHTML = '<header><div><h2 data-name></h2><p data-meta></p></div><button data-b="close" aria-label="Close">' + ICON.close + '</button></header>' +
+      '<div class="fs-body-stage" data-stage role="img" aria-label="3D body. Drag to turn it."><p class="fs-body-wait" data-wait role="status">Loading the 3D body</p><p class="fs-body-tag" data-tag role="status"></p></div>' +
+      '<div class="fs-body-foot"><p class="fs-body-cue" data-cue></p>' +
+      (week ? '<div class="fs-seg" role="group" aria-label="Sets"><button data-b="done">Done so far</button><button data-b="plan">Full plan</button></div>' : '') +
+      '<div class="fs-body-chips" data-chips role="group" aria-label="Muscles"></div>' +
+      (week ? '' : '<div class="fs-body-play"><button data-b="play" aria-label="Pause">' + ICON.pause + '</button><input type="range" min="0" max="100" value="0" aria-label="Move through the exercise" data-scrub></div>' +
+        '<div class="fs-body-strip" data-strip role="group" aria-label="Exercises">' + list.map((e, i) => '<button data-b="go" data-n="' + i + '">' + (a === 'bodyback' ? '' : bodyThumb(e[0], f)) + '<span>' + e[0] + '</span></button>').join('') + '</div>') +
+      '<details><summary>3D body credits</summary><p>human-muscle-rig © 2026 Robin Neubauer, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Adapted from BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International (<a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">source</a>). Recolored and posed for this app.</p></details></div>';
+    const behind = [elMain, elSheet, root.querySelector('.fs-nav')], shell = root.firstElementChild;
+    behind.forEach(b => { b.inert = true; }); shell.appendChild(el); shell.classList.add('has-body');
+    bodyOpen = () => {
+      if (gone) return; gone = true; bodyOpen = null; if (body) body.destroy();
+      behind.forEach(b => { b.inert = false; }); shell.classList.remove('has-body'); document.removeEventListener('keydown', esc, true);
+      if (reduceMotion) el.remove(); else el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out', fill: 'forwards' }).onfinish = () => el.remove();
+      render(); const b = back && root.querySelector(back); if (b) b.focus({ preventScroll: true });
+    };
+    const esc = ev => { if (ev.key === 'Escape') { ev.stopPropagation(); bodyOpen(); } };
+    document.addEventListener('keydown', esc, true);
+    const chips = rows => { $('[data-chips]').innerHTML = rows.map(r => '<button data-b="muscle" data-g="' + r[0] + '" aria-pressed="false">' + r[0] + (r[1] == null ? '' : ' <b>' + r[1] + '</b>') + '</button>').join(''); };
+    const tag = t => { const p = $('[data-tag]'); p.textContent = t || ''; p.classList.toggle('is-on', !!t); clearTimeout(tag.t); if (t) tag.t = setTimeout(() => p.classList.remove('is-on'), 2600); };
+    const focus = g => { body.focus(g); el.querySelectorAll('[data-b="muscle"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g)); };
+    const playing = on => { const b = $('[data-b="play"]'); if (!b) return; b.innerHTML = on ? ICON.pause : ICON.play; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    function show(n) {
+      at = n; const e = list[n];
+      $('[data-name]').textContent = e[0]; $('[data-meta]').textContent = (a === 'bodyback' ? 'Back routine' : d.name) + ' · ' + (n + 1) + ' of ' + list.length + ' · ' + e[1]; tag('');
+      el.querySelectorAll('[data-b="go"]').forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      const now = $('[aria-current]'), strip = $('[data-strip]'); strip.scrollTo({ left: now.offsetLeft - (strip.clientWidth - now.offsetWidth) / 2, behavior: body && !reduceMotion ? 'smooth' : 'auto' });
+      if (!body || !body.has(e[0])) return;
+      const go = body.playing; body.show(e[0]); if (!go) { body.seek(.48); $('[data-scrub]').value = 48; }
+      $('[data-cue]').textContent = body.cue(e[0]); chips(body.muscles(e[0]).map(g => [g]));
+    }
+    function showWeek(m) {
+      const w = weekSets(body, preview); mode = m || (w.doneList.length ? 'done' : 'plan');
+      body.heat(mode === 'done' ? w.doneList : w.planList, 11); tag('');
+      el.querySelectorAll('.fs-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === mode));
+      chips([...w.plan].sort((x, y) => y[1] - x[1]).map(r => [r[0], mode === 'done' ? w.done.get(r[0]) + ' of ' + r[1] : r[1]]));
+      $('[data-cue]').textContent = mode === 'plan' ? 'Sets per muscle for the week. Stronger color means more work.' : w.doneList.length ? 'Sets you have finished, out of the plan.' : 'Nothing checked off yet. Finished sets light up here.';
+    }
+    if (week) { $('[data-name]').textContent = 'Muscle map'; $('[data-meta]').textContent = preview ? 'Next week' : 'This week'; } else show(at);
+    el.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-b]'); if (!b) return; ev.stopPropagation(); const k = b.dataset.b;
+      if (k === 'close') bodyOpen();
+      else if (k === 'retry') start();
+      else if (k === 'go') show(+b.dataset.n);
+      else if (!body) return;
+      else if (k === 'play') { body.play(!body.playing); playing(body.playing); }
+      else if (k === 'muscle') focus(body.focused === b.dataset.g ? null : b.dataset.g);
+      else showWeek(k);
+    });
+    el.addEventListener('input', ev => { if (body && ev.target.matches('[data-scrub]')) { body.seek(ev.target.value / 100); playing(false); } });
+    async function start() {
+      const wait = $('[data-wait]'); wait.hidden = false; wait.textContent = 'Loading the 3D body';
+      try {
+        await bodyCode();
+        const b = await global.createBody($('[data-stage]'), { src: x => global.FS_ART && global.FS_ART[x] || 'art/' + x, color: f.color, motion: !reduceMotion, onTap: m => {
+          if (!m) return tag(''); const g = m.group || m.name;
+          if (m.lit && m.group && el.querySelector('[data-g="' + g + '"]')) focus(body.focused === g ? null : g);
+          tag(week ? g + (m.lit ? ': worked' : ': not worked yet') : g + (m.lit ? ': working' : ': not the target here'));
+        } });
+        if (gone) return b.destroy();
+        body = b; wait.hidden = true; if (!week) { body.play(!reduceMotion && S.artMotion); playing(body.playing); body.onTick = u => { $('[data-scrub]').value = u * 100; }; }
+        if (week) showWeek(); else show(at);
+        if (!reduceMotion) $('canvas').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+      } catch (e) { if (!gone) wait.innerHTML = 'The 3D body didn’t load. Check your connection.<button class="fs-btn" data-b="retry">Try again</button>'; }
+    }
+    el.focus({ preventScroll: true });
+    if (!reduceMotion) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    start();
+  }
   /* ---------- events ---------- */
   root.addEventListener('click', ev => {
     const el = ev.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
     const a = el.dataset.act; let finished = null;
+    if (a.indexOf('body') === 0) { openBody(a, el); return; }
     if (a === 'closesheet' && el.classList.contains('fs-sheetwrap') && ev.target !== el) return;
     if (a === 'artmotion') { S.artMotion = !S.artMotion; write('character-motion', S.artMotion); }
     else if (a === 'castsheet') { if (!S.sheet || S.sheet.kind !== 'cast') S.sheetFrom = keyOf(el); S.sheet = { kind: 'cast', k: el.dataset.k, pose: 0 }; }
@@ -783,9 +873,9 @@ function mount(root, opts) {
       const n = p <= had ? p - 1 : p;
       if (n >= setCount(rx)) { setSets(d, i, 0); const arr = done(d).slice(); if (arr.indexOf(i) < 0) arr.push(i); setDone(d, arr); finished = i; }
       else setSets(d, i, n);
-      startRest(n > had && !(finished != null && done(d).length === d.ex.length) ? restSecs(rx[1]) : 0);
+      startRest(n > had && !(finished != null && done(d).length === d.ex.length) ? restSecs(rx[1]) : 0, d);
     }
-    else if (a === 'check') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], arr = done(d).slice(), i = +el.dataset.i, at = arr.indexOf(i); if (at >= 0) arr.splice(at, 1); else arr.push(i); setDone(d, arr); setSets(d, i, 0); }
+    else if (a === 'check') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx], arr = done(d).slice(), i = +el.dataset.i, at = arr.indexOf(i); if (at >= 0) { arr.splice(at, 1); startRest(0); } else arr.push(i); setDone(d, arr); setSets(d, i, 0); }
     else if (a === 'reset') { const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx]; setDone(d, []); const wk = weekChecks(d.preview); delete wk[d.key + ':sets']; write('checks:swim-core-v5:' + dateKey(weekOf(d.preview)), wk); startRest(0); }
     else if (a === 'openday') { if (S.view === 'today') S.view = 'week'; S.day = +el.dataset.idx; }
     else if (a === 'back') { S.day = null; }
