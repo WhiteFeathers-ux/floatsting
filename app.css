@@ -56,7 +56,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .fs-hero-art .fs-kanji{position:absolute;left:2px;top:-4px;font-size:62px;opacity:.22}
 .fs-hero-art .fs-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) var(--py,14%);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
-.fs-hero-name{position:absolute;right:8px;bottom:7px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;padding:4px 6px;border-radius:4px;background:var(--paper);color:var(--el)}
+.fs-art-open{position:absolute;right:8px;bottom:7px}
 .fs-meta{font-size:12px;letter-spacing:.02em}
 /* finish: plays once over the hero when the last lift is checked, then removes itself */
 .fs-finish{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(8,6,13,.9);pointer-events:none;overflow:hidden}
@@ -191,55 +191,17 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .fs-read{gap:12px}
 .fs-read .fs-link{min-height:48px}
 
-/* timer */
-.fs-timer{position:relative;max-width:420px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:6px}
-.fs-timer-kanji{position:absolute;right:-6px;top:-14px;font-family:var(--display);font-size:128px;line-height:1;color:var(--el);opacity:.1;pointer-events:none}
-.fs-phase{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--night-muted)}
-.fs-timer[data-phase="work"] .fs-phase{color:var(--el)}
-.fs-ring{position:relative;width:min(248px,72cqw);aspect-ratio:1}
-.fs-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.fs-ring circle{fill:none;stroke-width:8}
-.fs-ring .bg{stroke:var(--night-line)}
-.fs-ring .fg{stroke:var(--el);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
-.fs-timer[data-phase="rest"] .fs-ring .fg{stroke:var(--night-muted)}
-.fs-clock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.fs-clock b{font-size:60px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.fs-clock span{font-size:14px;color:var(--night-muted);font-variant-numeric:tabular-nums}
-.fs-ctl{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;width:100%}
 .fs-btn{min-height:52px;border-radius:12px;font-size:16px;font-weight:700;text-align:center;border:1px solid var(--night-line)}
 .fs-btn.is-primary{background:var(--el);color:var(--on-accent);border-color:transparent}
 .fs-btn:active{opacity:.85}
-.fs-adjust{width:100%;border-top:1px solid var(--night-line)}
-.fs-adjust summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;font-size:15px;font-weight:600}
-.fs-adjust summary::-webkit-details-marker{display:none}
-.fs-adjust summary small{font-size:13px;font-weight:500;color:var(--night-muted);font-variant-numeric:tabular-nums}
-.fs-adjust-body{display:flex;flex-direction:column;gap:6px;padding-bottom:8px}
-.fs-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.fs-presets button{min-height:44px;border-radius:10px;border:1px solid var(--night-line);font-size:14px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
-.fs-presets button[aria-pressed="true"]{background:var(--night-ink);color:var(--night);border-color:transparent}
-.fs-set{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px}
-.fs-step{display:flex;align-items:center;gap:4px}
-.fs-step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--night-line);font-size:20px;line-height:1;text-align:center}
-.fs-step b{width:54px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
-.fs-switch{width:52px;height:44px;position:relative}
-.fs-switch::before{content:"";position:absolute;left:0;top:6px;width:52px;height:32px;border-radius:16px;background:var(--night-line);transition:background .15s}
-.fs-switch::after{content:"";position:absolute;top:9px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--night-ink);transition:transform .15s}
-.fs-switch[aria-checked="true"]::before{background:var(--el)}
-.fs-switch[aria-checked="true"]::after{transform:translateX(20px);background:var(--on-accent)}
-.fs-timer.is-adjust{gap:12px}
-.fs-timer.is-adjust .fs-ring{width:min(150px,44cqw)}
-.fs-timer.is-adjust .fs-clock b{font-size:38px}
-.fs-timer.is-adjust .fs-presets,.fs-timer.is-adjust .fs-hint{display:none}
 .fs-hint{font-size:13px;color:var(--night-muted);text-align:center;padding-top:4px}
 
 /* navigation */
-.fs-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#100c19;border-top:1px solid var(--line);padding:4px 6px calc(var(--sab) + 4px)}
+.fs-nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#100c19;border-top:1px solid var(--line);padding:4px 6px calc(var(--sab) + 4px)}
 .fs-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;font-size:11px;font-weight:600;color:var(--muted);text-align:center}
 .fs-nav button svg{width:24px;height:24px}
 .fs-nav button[aria-current="page"]{color:var(--el)}
 .fs-nav button span{font-variant-numeric:tabular-nums;white-space:nowrap}
-.fs-nav button.is-live{color:var(--el)}
-.fs-nav button.is-live span{font-weight:700}
 
 /* desktop side composition: hidden until there is room for it */
 .fs-stage{display:none}
@@ -321,8 +283,6 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-wrow{min-height:52px;padding-top:4px;padding-bottom:4px}
   .fs-weekhead{gap:8px}
   .fs-trow{min-height:54px}
-  .fs-ring{width:min(200px,60cqw)}
-  .fs-clock b{font-size:48px}
   .fs-rest-art{height:clamp(130px,28cqh,220px)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -331,11 +291,9 @@ html,body{height:100%;margin:0;background:#0c0a12}
 }
 /* ============ anime training world layer ============
    Theme only. Static textures, blade shaped controls, kanji numerals. Nothing here animates or loops.
-   Works with both the current and the replacement timer markup. */
+   */
 .fs-main{background:repeating-conic-gradient(from 200deg at 100% 0%,rgba(239,233,220,.03) 0 1.1deg,transparent 1.1deg 7deg),
   radial-gradient(120% 55% at 100% 0%,color-mix(in srgb,var(--el) 15%,transparent),transparent 62%),radial-gradient(90% 50% at 0% 100%,#2a1646,transparent 70%),var(--paper)}
-.fs-main.fs-night{background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(239,233,220,.04) 0 1.2deg,transparent 1.2deg 7.5deg),
-  radial-gradient(90% 60% at 50% 34%,color-mix(in srgb,var(--el) 16%,transparent),transparent 70%),var(--night)}
 
 /* small kanji use the system Japanese face: the display face turns to a blob under 24px */
 .fs-app{--kanji:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
@@ -344,11 +302,10 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .fs-head:not(.fs-hero) .fs-h1,.fs-sheet .fs-h2,.fs-read>.fs-h2{align-self:flex-start;padding-bottom:6px;background:linear-gradient(100deg,var(--el),transparent 92%) 0 100%/100% 3px no-repeat}
 
 /* blade controls: the shape is a skewed backing, so the focus ring and the tap area stay rectangular */
-.fs-btn,.fs-btn.is-primary,.fs-presets button,.fs-presets button[aria-pressed="true"],.fs-sheet-close,.fs-cta,.fs-ghost{position:relative;z-index:0;background:none;border:0;border-radius:8px}
-.fs-btn::before,.fs-presets button::before,.fs-sheet-close::before,.fs-cta::before,.fs-ghost::before{content:"";position:absolute;inset:0 4px;z-index:-1;border-radius:5px;transform:skewX(-9deg);border:1px solid var(--box);background:rgba(21,17,31,.7);transition:background .12s,border-color .12s}
+.fs-btn,.fs-btn.is-primary,.fs-sheet-close,.fs-cta,.fs-ghost{position:relative;z-index:0;background:none;border:0;border-radius:8px}
+.fs-btn::before,.fs-sheet-close::before,.fs-cta::before,.fs-ghost::before{content:"";position:absolute;inset:0 4px;z-index:-1;border-radius:5px;transform:skewX(-9deg);border:1px solid var(--box);background:rgba(21,17,31,.7);transition:background .12s,border-color .12s}
 .fs-btn.is-primary::before,.fs-cta::before{background:var(--el);border-color:transparent}
 .fs-sheet-close::before{background:var(--ink);border-color:transparent}
-.fs-presets button[aria-pressed="true"]::before{background:var(--night-ink);border-color:transparent}
 .fs-cta,.fs-ghost{min-height:48px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;text-align:center}
 .fs-cta{color:var(--on-accent)}
 .fs-ghost{color:var(--ink)}
@@ -402,35 +359,13 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .fs-nav button{position:relative}
 .fs-nav button[aria-current="page"]::before{content:"";position:absolute;top:1px;left:50%;width:24px;height:3px;margin-left:-12px;background:var(--el);transform:skewX(-35deg)}
 
-/* timer: a training ground. Fighter strip, ticked ring, round pips */
-.fs-timer-top{align-self:stretch;display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 8px 4px 5px;border-radius:12px;background:rgba(21,17,31,.72);border:1px solid var(--night-line)}
-.fs-timer-top .fs-av{width:36px;height:36px}
-.fs-timer-top>span:not(.fs-av){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
-.fs-timer-top b{font-family:var(--display);font-weight:400;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--el)}
-.fs-timer-top small{font-size:12px;color:var(--night-muted)}
-.fs-seal{flex:none;width:32px;height:32px;display:grid;place-items:center;font-style:normal;font-family:var(--kanji);font-weight:700;font-size:18px;line-height:1;color:var(--el);border:1.5px solid var(--el);border-radius:6px;transform:rotate(-6deg)}
-.fs-phase{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.16em}
-.fs-ring .tk{stroke:var(--night-line);stroke-width:1.5}
-.fs-ring .tk.is-major{stroke:var(--night-muted);stroke-width:2}
-.fs-ring .fg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--el) 75%,transparent))}
-.fs-timer[data-phase="rest"] .fs-ring .fg{filter:none}
-.fs-clock .fs-phase{margin-bottom:2px}
-.fs-pips{display:flex;justify-content:center;gap:5px;margin-top:-8px}
-.fs-pips i{width:16px;height:5px;border-radius:1px;background:var(--night-line);transform:skewX(-24deg)}
-.fs-pips i.is-done{background:var(--night-muted)}
-.fs-pips i.is-on{background:var(--el)}
-.fs-timer.is-adjust .fs-timer-top,.fs-timer.is-adjust .fs-pips{display:none}
-.fs-step button{border-radius:6px}
 
 @container fs (min-width:900px){
   .fs-nav button[aria-current="page"]::before{display:none}
-  .fs-timer{max-width:460px}
   .fs-trow[aria-current="true"]::before{background:var(--el);color:var(--on-accent)}
 }
 @container fs (max-height:720px){
   .fs-trow::before{width:28px;height:28px;font-size:15px}
-  .fs-timer-top{min-height:44px}
-  .fs-timer{gap:14px}
   .fs-link.is-pool{margin:3px 0}
 }
 
@@ -469,25 +404,20 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .is-art-paused .fs-figure,.is-art-paused .fs-art-energy{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.fs-figure,.fs-art-energy{animation:none!important}}
 
-/* ============ cast across Week, Guide and Timer ============
+/* ============ cast across Week and Guide ============
    Each tab opens on a hero band with that tab's pose. Existing art only; crops come from the block above. */
 .fs-weekhero,.fs-topichero{--bh:clamp(84px,15cqh,150px)}
 .fs-guidehero{--bh:clamp(78px,calc(30cqh - 122px),150px)}
-.fs-timerhero{--bh:clamp(72px,calc(34cqh - 120px),190px);display:flex;align-self:stretch}
 .fs-band{position:relative;display:flex;flex-direction:row;align-items:stretch;gap:0;min-height:var(--bh);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(100deg,var(--surface) 46%,color-mix(in srgb,var(--el) 30%,var(--surface)))}
 .fs-band .fs-hero-art{width:46%;max-width:240px}
 .fs-guidehero .fs-hero-art{width:43%}
 .fs-band .fs-sub{text-wrap:balance}
 /* these bands frame by the measured face center of each pose, so every fighter keeps eyes and chin at any height */
 .fs-band .fs-hero-art>.fs-art{inset:auto;left:50%;top:28%;width:max(126%,calc(var(--bh) * 1.45));height:auto;transform:translate(var(--fx,-50%),var(--fy,-25%))}
-.fs-timer-name{font-family:var(--display);font-size:22px;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:var(--el)}
-.fs-timer.is-adjust .fs-timerhero{display:none}
-.fs-timer[data-phase="work"] .fs-timerhero{border-color:color-mix(in srgb,var(--el) 60%,var(--line))}
-.fs-timer[data-phase="work"] .fs-art-energy{animation-duration:2.6s}
 .fs-band .fs-hero-art>.fs-art{-webkit-mask-image:none;mask-image:none}
 .fs-band .fs-hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
 .fs-guidehero .fs-art-toggle{left:calc(57% + 8px);right:auto;top:auto;bottom:6px;z-index:1;background:rgba(8,6,13,.78)}
-.fs-guidehero .fs-hero-name{display:none}
+.fs-guidehero .fs-art-open{display:none}
 .fs-castbtn{width:100%;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 1px;border-radius:10px;text-align:center;line-height:1.15}
 .fs-castbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--el) 18%,transparent)}
 .fs-castbtn[aria-pressed="false"] .fs-av{box-shadow:0 0 0 2px var(--paper),0 0 0 3px color-mix(in srgb,var(--el) 55%,var(--line))}
@@ -509,7 +439,6 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-guidehero .fs-hero-text{gap:1px}
 }
 @container fs (max-height:600px){
-  .fs-timerhero .fs-meta{display:none}
 }
 @container fs (min-width:1240px){
   /* Guide has no side stage, so its bands keep their fighter */
@@ -523,7 +452,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
    so taller phones get a bigger fighter and nothing scrolls sooner than before. */
 @container fs (max-width:899px){
   .fs-main{display:flex;flex-direction:column}
-  .fs-main>.fs-md,.fs-main>.fs-timer{flex:1 0 auto;width:100%}
+  .fs-main>.fs-md{flex:1 0 auto;width:100%}
   .fs-md{display:flex;flex-direction:column}
   .fs-md>.fs-col{flex:1 0 auto;width:100%;position:relative}
   .fs-weekhead{flex:1 0 auto}
@@ -535,13 +464,12 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app :is(.fs-hero,.fs-band) .fs-hero-art>.fs-art{inset:auto;left:67%;top:24%;width:max(82cqw,122cqh);height:auto;transform:translate(var(--fx,-50%),var(--fy,-25%));-webkit-mask-image:none;mask-image:none}
   .fs-app :is(.fs-hero,.fs-band) .fs-hero-text{position:relative;z-index:1;flex:0 1 70%;justify-content:flex-end;padding:0 0 10px 20px;text-shadow:0 1px 3px rgba(8,6,13,.95),0 0 14px rgba(8,6,13,.9)}
   .fs-app :is(.fs-hero,.fs-band) .fs-hero-art .fs-kanji{display:none}
-  .fs-app :is(.fs-hero,.fs-band) .fs-hero-name{right:8px;bottom:auto;top:calc(var(--sat) + 2px);font-size:11px}
+  .fs-app :is(.fs-hero,.fs-band) .fs-art-open{right:8px;bottom:auto;top:calc(var(--sat) + 2px);font-size:11px}
   /* a low scrim keeps the title readable over the art */
   .fs-app :is(.fs-hero,.fs-band)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(64%,128px);pointer-events:none;
     background:linear-gradient(0deg,rgba(12,10,18,.94),rgba(12,10,18,.62) 42%,transparent)}
-  .fs-app .fs-guidehero .fs-hero-name{display:block}
+  .fs-app .fs-guidehero .fs-art-open{display:block}
   .fs-app .fs-guidehero .fs-art-toggle{left:20px;right:auto;bottom:auto;top:calc(var(--sat) + 6px)}
-  .fs-timer{gap:14px;padding-top:0}
   /* back links float over the stage so the fighter still starts at the top edge */
   .fs-md-detail>.fs-backrow,.fs-read>.fs-back{position:absolute;left:-6px;top:0;z-index:2;margin:0}
   .fs-md-detail .fs-back{padding:0 12px 0 6px;border-radius:999px;background:rgba(8,6,13,.62)}
@@ -554,10 +482,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
 
 /* ============ whole-screen fighter theme, Tide partner, cast gallery ============ */
 .fs-backdrop{display:none}
-/* the name tag is a 44px button that opens the gallery; the visible tag is its inner span */
-.fs-app button.fs-hero-name{right:2px;bottom:0;min-width:48px;min-height:44px;padding:0 6px;display:flex;align-items:center;justify-content:flex-end;background:none;border-radius:8px;cursor:pointer;z-index:2}
-.fs-app button.fs-hero-name span{padding:5px 8px;border-radius:4px;background:rgba(8,6,13,.78);border:1px solid color-mix(in srgb,var(--el) 55%,transparent)}
-.fs-app button.fs-hero-name span::after{content:" ›"}
+.fs-app button.fs-art-open{right:2px;bottom:0;min-width:48px;min-height:44px;padding:0 6px;display:flex;align-items:center;justify-content:flex-end;background:none;border-radius:8px;cursor:pointer;z-index:2}
 /* cast gallery: the full illustration, every pose, every fighter */
 .fs-sheet.is-gallery{max-height:96%;gap:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--el) 20%,#1a1528),#1a1528 60%)}
 .fs-gallery{position:relative;flex:1 1 auto;min-height:min(52cqh,480px);margin:-22px -20px 2px;overflow:hidden;container-type:size;border-radius:20px 20px 0 0;
@@ -577,10 +502,9 @@ html,body{height:100%;margin:0;background:#0c0a12}
 .fs-link.is-pool{position:relative;overflow:hidden}
 .fs-link.is-pool>:not(.fs-wart){position:relative}
 .fs-link.is-pool .fs-wart{opacity:.8;width:40%}
-@container fs (min-width:1240px){ .fs-md .fs-hero>.fs-hero-name{display:none} }
+@container fs (min-width:1240px){ .fs-md .fs-hero>.fs-art-open{display:none} }
 @container fs (max-width:899px){
   .fs-shell{background:var(--paper)}
-  .fs-shell[data-view="timer"]{background:var(--night)}
   .fs-backdrop{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;container-type:size;opacity:.36;
     -webkit-mask-image:linear-gradient(transparent 30%,#000 50%,#000 80%,transparent 97%);mask-image:linear-gradient(transparent 30%,#000 50%,#000 80%,transparent 97%)}
   .fs-backdrop .fs-art{position:absolute;left:60%;top:54%;width:max(118cqw,72cqh);height:auto;transform:translate(var(--fx,-50%),var(--fy,-25%))}
@@ -588,8 +512,6 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-main,.fs-nav{position:relative;z-index:1}
   .fs-app .fs-main{background:repeating-conic-gradient(from 200deg at 100% 0%,rgba(239,233,220,.03) 0 1.1deg,transparent 1.1deg 7deg),
     radial-gradient(130% 46% at 50% 100%,color-mix(in srgb,var(--el2,var(--el)) 26%,transparent),transparent 72%)}
-  .fs-app .fs-main.fs-night{background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(239,233,220,.04) 0 1.2deg,transparent 1.2deg 7.5deg),
-    radial-gradient(130% 46% at 50% 100%,color-mix(in srgb,var(--el2,var(--el)) 22%,transparent),transparent 72%)}
   /* panels turn to tinted glass so the fighter reads through the whole page */
   .fs-ex,.fs-week,.fs-topics,.fs-rest{background:color-mix(in srgb,var(--el) 9%,rgba(21,17,31,.58));border-color:color-mix(in srgb,var(--el) 30%,var(--line))}
   .fs-ex li+li,.fs-week li+li,.fs-topics li+li{border-top-color:color-mix(in srgb,var(--el) 16%,var(--line))}
@@ -600,8 +522,6 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-seg{background:color-mix(in srgb,var(--el) 8%,rgba(31,26,46,.7))}
   .fs-link.is-pool{min-height:58px}
   .fs-link.is-pool .fs-av{width:40px;height:40px}
-  .fs-ring .bg{stroke:color-mix(in srgb,var(--el) 18%,var(--night-line))}
-  .fs-clock{border-radius:50%;background:radial-gradient(closest-side,rgba(8,6,13,.72) 78%,transparent)}
 }
 @container fs (max-width:899px) and (max-height:720px){ .fs-link.is-pool{min-height:50px} }
 
@@ -622,11 +542,8 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-seg{background:color-mix(in srgb,var(--el) 8%,rgba(31,26,46,.94))}
   .fs-tally span{background:rgba(21,17,31,.9)}
   .fs-links{background:linear-gradient(180deg,rgba(12,10,18,.55),rgba(12,10,18,.8))}
-  .fs-btn::before,.fs-presets button::before{background:rgba(21,17,31,.93)}
+  .fs-btn::before{background:rgba(21,17,31,.93)}
   .fs-btn.is-primary::before{background:var(--el)}
-  .fs-presets button[aria-pressed="true"]::before{background:var(--night-ink)}
-  .fs-clock{background:radial-gradient(closest-side,rgba(8,6,13,.9) 80%,transparent)}
-  .fs-adjust{background:rgba(8,6,13,.72);border-radius:10px;padding:0 10px}
   .fs-next,.fs-move{background:rgba(12,10,18,.8)}
 }
 
@@ -642,7 +559,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app :is(.fs-hero,.fs-band)::after,.fs-app :is(.fs-hero,.fs-band) .fs-hero-art{display:none}
   .fs-app :is(.fs-hero,.fs-band) .fs-hero-text{flex:0 0 60%;max-width:60%;padding:0 0 2px 20px}
   .fs-app :is(.fs-hero,.fs-band) .fs-h1{font-size:30px}
-  .fs-app .fs-col>:not(.fs-hero):not(.fs-band):not(.fs-backrow):not(.fs-weekhead),.fs-app .fs-weekhead>:not(.fs-band),.fs-app .fs-timer>:not(.fs-band):not(.fs-timer-kanji){max-width:58%}
+  .fs-app .fs-col>:not(.fs-hero):not(.fs-band):not(.fs-backrow):not(.fs-weekhead),.fs-app .fs-weekhead>:not(.fs-band){max-width:58%}
   .fs-app .fs-weekhead{flex:0 0 auto}
   .fs-app .fs-md-detail>.fs-backrow,.fs-app .fs-read>.fs-back{position:static}
   .fs-app :is(.fs-ex,.fs-week,.fs-topics,.fs-rest){background:#17121f}
@@ -651,24 +568,17 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app .fs-rx{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
   .fs-app .fs-rx b{display:inline;font-size:14px;color:var(--el)}
   .fs-app .fs-rx small{display:inline}
-  .fs-app .fs-wart,.fs-app .fs-wrow .is-mini,.fs-app .fs-wrow .fs-chev,.fs-app .fs-wside.is-resttag,.fs-app .fs-link.is-pool .fs-wart,.fs-app .fs-trow small,.fs-app .fs-timer-kanji{display:none}
+  .fs-app .fs-wart,.fs-app .fs-wrow .is-mini,.fs-app .fs-wrow .fs-chev,.fs-app .fs-wside.is-resttag,.fs-app .fs-link.is-pool .fs-wart,.fs-app .fs-trow small{display:none}
   .fs-app .fs-wrow{gap:8px;padding-left:8px}
   .fs-app .fs-cast{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}
   .fs-app .fs-trow{min-height:46px}
   .fs-app .fs-noteactions{flex-direction:column;align-items:stretch}
   .fs-app .fs-links{background:none}
   .fs-app .fs-guidehero .fs-art-toggle{left:auto;right:8px;top:calc(var(--sat) + 46px)}
-  .fs-app .fs-timer{align-items:flex-start}
-  .fs-app .fs-ring{width:min(200px,54cqw)}
-  .fs-app .fs-clock b{font-size:46px}
-  .fs-app .fs-presets{grid-template-columns:1fr}
-  .fs-app .fs-ctl{grid-template-columns:1fr}
   .fs-app .fs-backdrop.is-in{animation:fs-art-in .42s cubic-bezier(.2,.8,.2,1) both}
   .fs-app .fs-wside{font-size:11px}
   .fs-app .fs-wside.is-done{font-size:0;gap:0;padding:2px;border-radius:50%;transform:none}
   .fs-app .fs-tally{gap:6px}
-  .fs-app .fs-set{min-height:46px;font-size:14px}
-  .fs-app .fs-step b{width:44px}
   .fs-app .fs-topic,.fs-app .fs-topic p{font-size:15px}
   /* swim days: Tide stands in with the day's fighter */
   .fs-app .fs-partner{position:absolute;right:-6px;bottom:4px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:none}
@@ -685,7 +595,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app .fs-col{gap:6px}
   .fs-app :is(.fs-hero,.fs-band) .fs-h1{font-size:24px}
   .fs-app :is(.fs-hero,.fs-band) .fs-sub{display:none}
-  .fs-app .fs-col>:not(.fs-hero):not(.fs-band):not(.fs-backrow):not(.fs-weekhead),.fs-app .fs-weekhead>:not(.fs-band),.fs-app .fs-timer>:not(.fs-band):not(.fs-timer-kanji){max-width:61%}
+  .fs-app .fs-col>:not(.fs-hero):not(.fs-band):not(.fs-backrow):not(.fs-weekhead),.fs-app .fs-weekhead>:not(.fs-band){max-width:61%}
   .fs-app .fs-row{min-height:44px;padding:4px 8px;gap:0 8px}
   .fs-app .fs-name{font-size:14px;line-height:1.2}
   .fs-app .fs-rx b{font-size:13px}
@@ -702,10 +612,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app .fs-castbtn{min-height:44px;gap:2px;padding:0}
   .fs-app .fs-trow{min-height:44px;padding-top:4px;padding-bottom:4px}
   .fs-app .fs-trow b{font-size:14px;line-height:1.2}
-  .fs-app .fs-ctl{grid-template-columns:1.25fr 1fr;gap:6px}
   .fs-app .fs-btn{min-height:48px}
-  .fs-app .fs-timer{gap:10px}
-  .fs-app .fs-ring{width:min(180px,50cqw)}
   .fs-app .fs-partner .fs-av{width:66px;height:66px}
 }
 @container fs (max-width:340px){
@@ -741,7 +648,7 @@ html,body{height:100%;margin:0;background:#0c0a12}
 
 /* ============ wide column: the workout takes most of the width, the fighter blends in at the right edge ============ */
 @container fs (max-width:899px){
-  .fs-app .fs-col>:not(.fs-hero):not(.fs-band):not(.fs-backrow):not(.fs-weekhead),.fs-app .fs-weekhead>:not(.fs-band),.fs-app .fs-timer>:not(.fs-band):not(.fs-timer-kanji){max-width:77%}
+  .fs-app .fs-col>:not(.fs-hero):not(.fs-band):not(.fs-backrow):not(.fs-weekhead),.fs-app .fs-weekhead>:not(.fs-band){max-width:77%}
   .fs-app .fs-backdrop{inset:0 0 0 36%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
   .fs-app .fs-backdrop .fs-art{left:70%}
   /* panels stay solid under the text and thin out toward the fighter */
@@ -757,12 +664,6 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app .fs-link.is-pool small{display:block}
   .fs-app .fs-cast{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fs-app .fs-trow{min-height:52px}
-  .fs-app .fs-ctl{grid-template-columns:1.4fr 1fr}
-  .fs-app .fs-presets{grid-template-columns:repeat(3,1fr)}
-  .fs-app .fs-ring{width:min(220px,60cqw)}
-  .fs-app .fs-clock b{font-size:52px}
-  .fs-app .fs-set{font-size:15px}
-  .fs-app .fs-step b{width:54px}
   .fs-app .fs-partner{right:-10px}
 }
 @container fs (max-width:899px) and (max-height:720px){
@@ -770,8 +671,6 @@ html,body{height:100%;margin:0;background:#0c0a12}
   .fs-app .fs-name{font-size:14px}
   .fs-app .fs-link.is-pool small{display:none}
   .fs-app .fs-trow{min-height:44px}
-  .fs-app .fs-ring{width:min(180px,50cqw)}
-  .fs-app .fs-clock b{font-size:44px}
 }
 
 /* ============ heavier hits: check-off impact and the victory card ============ */

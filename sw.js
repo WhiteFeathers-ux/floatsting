@@ -1,4 +1,4 @@
-const CACHE = 'floatsting-v33-cast';
+const CACHE = 'floatsting-v35-portraits';
 // Bump only when replacing artwork at an existing URL.
 const ART = 'floatsting-art-v1';
 const ASSETS = [
@@ -22,7 +22,7 @@ const ASSETS = [
 
 const ART_FILES = [
   './art/gale-poses.webp',
-  './art/fang-poses.webp',
+  './art/fang-garnet-poses.webp',
   './art/ember-poses.webp',
   './art/tide-poses.webp',
   './art/volt-poses.webp',
@@ -31,20 +31,32 @@ const ART_FILES = [
   './art/flash-poses.webp',
   './art/tide-pair-poses.webp',
   './art/scenes/gale-7.webp',
-  './art/scenes/fang-14.webp',
-  './art/scenes/fang-15.webp',
-  './art/scenes/fang-16.webp',
+  './art/scenes/fang-20.webp',
+  './art/scenes/fang-23.webp',
+  './art/scenes/fang-21.webp',
+  './art/scenes/fang-25.webp',
+  './art/scenes/fang-24.webp',
+  './art/scenes/fang-22.webp',
   './art/scenes/ember-14.webp',
+  './art/scenes/ember-18.webp',
   './art/scenes/ember-15.webp',
-  './art/scenes/ember-16.webp',
+  './art/scenes/ember-21.webp',
+  './art/scenes/ember-17.webp',
+  './art/scenes/ember-19.webp',
   './art/scenes/volt-14.webp',
+  './art/scenes/volt-17.webp',
   './art/scenes/volt-15.webp',
+  './art/scenes/volt-18.webp',
   './art/scenes/volt-16.webp',
-  './art/scenes/flash-9.webp',
-  './art/scenes/granite-14.webp',
+  './art/scenes/volt-19.webp',
   './art/scenes/still-13.webp',
+  './art/scenes/still-22.webp',
   './art/scenes/still-14.webp',
-  './art/scenes/still-15.webp',
+  './art/scenes/still-20.webp',
+  './art/scenes/still-18.webp',
+  './art/scenes/still-21.webp',
+  './art/scenes/flash-9.webp',
+  './art/scenes/granite-15.webp',
   './art/scenes/tide-7.webp',
 ];
 

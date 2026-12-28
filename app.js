@@ -44,10 +44,10 @@ const WORKOUTS = {
   },
   "lower": {
     "type": "lo",
-    "name": "Lower A",
+    "name": "Lower",
     "tag": "Legs + Abs",
-    "freq": "Lower A",
-    "short": "Lower A",
+    "freq": "Lower",
+    "short": "Lower",
     "ex": [
       [
         "1",
@@ -87,97 +87,12 @@ const WORKOUTS = {
     ],
     "note": "18 working sets. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Back squat is an alternative if a hack squat is unavailable; keep the choice consistent. Warm up separately for the hinge. Curl ribs toward pelvis during crunches. Add the smallest load once all sets reach 15 clean reps with 1–2 reps left. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
   },
-  "push": {
-    "type": "up",
-    "name": "Push",
-    "tag": "Chest + Delts + Arms",
-    "freq": "Push",
-    "short": "Push",
-    "ex": [
-      [
-        "1",
-        "Incline Dumbbell Press",
-        "3×8–12 · 2m"
-      ],
-      [
-        "2",
-        "Cable Chest Fly",
-        "2×10–15 · 90s"
-      ],
-      [
-        "3",
-        "Seated Shoulder Press",
-        "2×8–12 · 2m"
-      ],
-      [
-        "4",
-        "Lateral Raise",
-        "3×12–20 · 60–90s"
-      ],
-      [
-        "5",
-        "Overhead Triceps Extension",
-        "2×10–15 · 90s"
-      ],
-      [
-        "6",
-        "Cable External Rotation",
-        "2×12–20/side · 60s"
-      ]
-    ],
-    "note": "14 working sets. External rotation: use light resistance, keep elbow near the side and rotate without moving the torso. This is shoulder-control practice, not a heavy lift or an injury-prevention guarantee. Use a comfortable shoulder range. Keep compounds about two clean reps from failure. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
-  },
-  "pull": {
-    "type": "lo",
-    "name": "Pull",
-    "tag": "Back + Biceps + Core",
-    "freq": "Pull",
-    "short": "Pull",
-    "ex": [
-      [
-        "1",
-        "Lat Pulldown",
-        "3×8–12 · 2m"
-      ],
-      [
-        "2",
-        "Chest-Supported Row",
-        "3×8–12 · 2m"
-      ],
-      [
-        "3",
-        "Straight-Arm Cable Pulldown",
-        "2×12–15 · 90s"
-      ],
-      [
-        "4",
-        "Reverse Pec Deck",
-        "2×12–20 · 90s"
-      ],
-      [
-        "5",
-        "Dumbbell Curl",
-        "2×10–15 · 90s"
-      ],
-      [
-        "6",
-        "Pallof Press",
-        "2×10–12/side · 60–90s"
-      ],
-      [
-        "7",
-        "Cable Crunch",
-        "3×10–15 · 90s"
-      ]
-    ],
-    "note": "17 working sets. Straight-arm pulldown: arms long with a soft elbow, sweep the bar to the thighs by driving with the lats, not the triceps. Pallof press: stand side-on to a cable at chest height, press straight out and pause 2 seconds without twisting. Train both sides. Cable crunch: curl ribs toward pelvis without pulling with the arms; build load gradually. Chest support limits lower-back fatigue before Saturday legs. Avoid forced reps. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
-  },
-  "legs": {
-    "type": "lo",
-    "name": "Lower B",
-    "tag": "Legs + Core",
-    "freq": "Lower B",
-    "short": "Lower B",
+  "full": {
+    "type": "full",
+    "name": "Full Body",
+    "tag": "Legs + Push + Pull",
+    "freq": "Full Body",
+    "short": "Full Body",
     "ex": [
       [
         "1",
@@ -186,13 +101,13 @@ const WORKOUTS = {
       ],
       [
         "2",
-        "Romanian Deadlift",
-        "2×8–12 · 2–3m"
+        "Incline Dumbbell Press",
+        "3×8–12 · 2m"
       ],
       [
         "3",
-        "Supported Split Squat",
-        "2×8–12/leg · 2m"
+        "Lat Pulldown",
+        "3×8–12 · 2m"
       ],
       [
         "4",
@@ -201,26 +116,26 @@ const WORKOUTS = {
       ],
       [
         "5",
-        "Seated Calf Raise",
-        "3×12–20 · 90s"
+        "Chest-Supported Row",
+        "3×8–12 · 2m"
       ],
       [
         "6",
-        "Suitcase Carry",
-        "3×20–30s/side · 90s"
+        "Lateral Raise",
+        "2×12–20 · 60s"
       ],
       [
         "7",
-        "Lateral Raise",
-        "2×12–20 · 60s"
+        "Pallof Press",
+        "2×10–12/side · 60–90s"
       ]
     ],
-    "note": "18 working sets; split squats mean two sets per leg, counted as two sets for each leg. Lateral raise (cable or seated dumbbell): light load, lead with the elbow, stop before any shoulder pinch. Use hand support for balance. Suitcase carry: hold one dumbbell at the side and walk slowly without leaning or shrugging; repeat on the other side. Breathe normally. Add load after every set reaches 30 seconds with level shoulders. If grip limits the trunk work, use a side plank for the same time instead. Aim for 45–60 minutes; allow up to 65 with warm-ups and equipment waits. Do not shorten compound rest just to finish."
+    "note": "19 working sets. Warm up before the leg press and again before pressing. Keep rows chest-supported. For the Pallof press, pause for two seconds with arms extended and keep your hips still. Train both sides."
   },
   "flash": {
     "type": "lo",
     "name": "Cardio Day",
-    "tag": "Cardio + Strength + Abs",
+    "tag": "Cardio + Functional",
     "freq": "Cardio Day",
     "short": "Cardio Day",
     "ex": [
@@ -270,7 +185,7 @@ const WORKOUTS = {
         "low back down"
       ]
     ],
-    "note": "About 55 minutes with a 5 minute warm-up.<br><br><b>Cardio:</b> stay easy enough to talk in full sentences. Walk if sitting bothers your back.<br><br><b>Strength:</b> do moves 2, 3 and 4 as a circuit, 3 rounds. Keep the chop light and your trunk still.<br><br><b>Abs and back:</b> hold each rep 10 seconds and keep breathing. Curl-Up: one knee bent, hands under your lower back.<br><br><b>No gym:</b> brisk walk or easy jog, step-ups 8 per leg, carry two loaded bags, and a band chop.<br><br>Stop anything that makes back pain worse. If Friday Pull numbers drop, run this day every other week."
+    "note": "About 55 minutes with a 5 minute warm-up.<br><br><b>Cardio:</b> stay easy enough to talk in full sentences. Walk if sitting bothers your back.<br><br><b>Strength:</b> do moves 2, 3 and 4 as a circuit, 3 rounds. Keep the chop light and your trunk still.<br><br><b>Abs and back:</b> hold each rep 10 seconds and keep breathing. Curl-Up: one knee bent, hands under your lower back.<br><br><b>No gym:</b> brisk walk or easy jog, step-ups 8 per leg, carry two loaded bags, and a band chop.<br><br>Stop anything that makes back pain worse."
   },
   "rest": {
     "type": "rest",
@@ -283,7 +198,7 @@ const WORKOUTS = {
   }
 };
 const ROTATION = [
-  ['upper','lower','push','flash','pull','legs','rest']
+  ['upper','lower','rest','flash','full','flash','rest']
 ];
 /* Swimming is paused (Black, 2026-12-28). Set true to bring both swims back on their old days. */
 const SWIMMING = false;
@@ -306,44 +221,44 @@ const GUIDE = [
   {
     "id": "week",
     "title": "The weekly plan",
-    "summary": "Five lifts, one cardio day, one rest day",
-    "html": "<p class=\"lead\">The schedule repeats each week. Use Move session to swap days for the selected week; checks stay with each session. Swimming is paused.</p><ul><li><b>Monday.</b> Upper: chest, back, delts and anti-extension core.</li><li><b>Tuesday.</b> Lower A.</li><li><b>Wednesday.</b> Push: chest, delts and triceps.</li><li><b>Thursday.</b> Cardio Day: easy cardio, functional strength and abs.</li><li><b>Friday.</b> Pull: back, rear delts, biceps, loaded abs and anti-rotation core.</li><li><b>Saturday.</b> Lower B.</li><li><b>Sunday.</b> Full rest.</li></ul>"
+    "summary": "3 lifts, 2 cardio and functional days, 2 rest days",
+    "html": "<p class=\"lead\">The schedule repeats each week. Use Move session to swap days for the selected week; checks stay with each session. Swimming is paused.</p><ul><li><b>Monday.</b> Upper.</li><li><b>Tuesday.</b> Lower.</li><li><b>Wednesday.</b> Full rest.</li><li><b>Thursday.</b> Cardio and functional strength.</li><li><b>Friday.</b> Full body.</li><li><b>Saturday.</b> Cardio and functional strength.</li><li><b>Sunday.</b> Full rest.</li></ul>"
   },
   {
     "id": "sets",
     "title": "Sets, effort & progress",
     "summary": "Rep targets and saved checks",
-    "html": "<p class=\"lead\">The displayed sets are the full target.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. The revised routine starts unchecked; previous-plan records remain stored. The back routine has its own check in its sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
+    "html": "<p class=\"lead\">The displayed sets are the full target.</p><ul><li><b>Effort.</b> Finish most sets with about 2 clean reps left. On stable isolation exercises, the final set may finish with 1–2 reps left. No forced reps or compound failure required. No soreness or fatigue is not evidence that training failed.</li><li><b>Rest.</b> Use 2–3 minutes for demanding compounds and 60–90 seconds for isolation work, or longer if needed to repeat good reps. Warm-up sets are additional.</li><li><b>Add weight.</b> Record weight, reps for every set and estimated reps left in a notebook. Once every set reaches the top of the range with the intended effort and form, increase by the smallest available load. Keep exercises consistent for 6–8 weeks.</li><li><b>Saved checks.</b> Tap after all prescribed sets are done. Checks save by week on this device. Upper, Lower and the original cardio session keep their checks. New sessions start unchecked. Previous records stay on this device. The back routine has its own check in its sheet. Moving a session keeps its checks. This app does not log weights or reps.</li></ul>"
   },
   {
     "id": "progress",
     "title": "Growth & recovery",
     "summary": "Weekly volume and adjustment rules",
-    "html": "<p class=\"lead\">Full target: 10 direct weekly sets each for chest, quads and hamstrings; 14 for back (8 of them lat-focused pulldowns), 10 lateral-delt, 2 rear-delt, 2 shoulder-press, 2 direct biceps, 2 direct triceps and 6 calves. Core work comprises 6 cable-crunch sets, 2 rollout sets, 2 Pallof sets per side and 3 carry sets per side; these train different trunk functions and should not be treated as 13 equivalent hypertrophy sets. There are also 2 light external-rotation sets per side. Compound presses and pulls add indirect arm/shoulder work. Glutes work during squats, presses, split squats and hinges.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> Full sessions have 14–18 working sets across six or seven exercises. Aim for 45–60 minutes including warm-ups and abs; some days may take 60–65. On lower days, fit the lateral raises into calf-raise rests. If time runs out, drop a calf set first; keep the lateral raises, pulldowns and core work. Do not make it up on rest days.</li><li><b>Width block.</b> Lats and side delts are the priority: pulldowns on Upper and Pull, straight-arm pulldowns on Pull, and lateral raises on four days. Lower days get only light lateral raises, no added back work. Judge it at 4–6 weeks by more pulldown and raise reps at similar effort.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
+    "html": "<p class=\"lead\">Upper, Lower and Full Body cover the three lifting days. Keep an eye on pulldowns and lateral raises as you track progress.</p><ul><li><b>Warm up.</b> Use 5–10 minutes of easy movement and progressively heavier warm-up sets for the first compound. Warm up again when switching to a different movement pattern.</li><li><b>Time budget.</b> The lifts have 16 to 19 working sets. Leave time for a warm-up and the back routine.</li><li><b>Review after 4–6 weeks.</b> Look for more reps or load at similar effort, and a gradual body-weight trend. If one muscle stalls despite consistent training, food and recovery, add only 1–2 weekly sets for it and reassess. Do not add volume simply because there is no soreness.</li><li><b>Reduce when needed.</b> If performance drops over several sessions, soreness persists or shoulders are irritated, reduce sets by about half for a week. Persistent joint pain needs assessment.</li></ul><p class=\"lead\">This split and these exact doses are coaching choices, not a tested optimal protocol. Progressive loading and adequate volume are supported by the <a href=\"https://pubmed.ncbi.nlm.nih.gov/41843416/\" target=\"_blank\" rel=\"noopener\">2026 ACSM scientific review</a>.</p>"
   },
   {
     "id": "core",
     "title": "Strong core",
     "summary": "Loaded abs, bracing and trunk control",
-    "html": "<p class=\"lead\">Core is a main training goal. Strengthen the trunk while arms and legs move.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower A and Pull: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Pull: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Lower B: resist leaning.</b> Suitcase carry, 3 × 20–30 seconds per side. Walk slowly, shoulders level, breathing normally. Add load after all sets reach 30 seconds without leaning. Use side planks if grip is the limiting factor.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and carry load/time. Finish before technique breaks down. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">The exercises and exact doses are coaching choices.</p>"
+    "html": "<p class=\"lead\">Core is a main training goal. Strengthen the trunk while arms and legs move.</p><ul><li><b>Upper: resist arching.</b> Kneeling ab-wheel rollout, 2 × 6–10. Brace, keep ribs over pelvis and stop before the lower back extends. Use a short range or stability ball first. Progress range, then reps; advanced loading is optional.</li><li><b>Lower: loaded abs.</b> Cable crunch, 3 × 10–15 each day. Curl ribs toward pelvis with controlled motion. When every set reaches 15 with 1–2 clean reps left, add the smallest load.</li><li><b>Full Body: resist twisting.</b> Pallof press, 2 × 10–12 per side. Pause 2 seconds with arms extended, hips and ribs facing forward. Add resistance only while the trunk stays still.</li><li><b>Progress, do not just endure.</b> Log cable weight/reps, rollout range/reps, Pallof resistance and farmer carry time. Finish before technique breaks down. Keep core work after main lifts so bracing is fresh for heavy compounds.</li></ul><p class=\"lead\">The exercises and exact doses are coaching choices.</p>"
   },
   {
     "id": "cardio",
     "title": "Cardio Day and your back",
-    "summary": "Thursday session and back routine",
-    "html": "<p class=\"lead\">Thursday pairs easy cardio with functional strength and low-load core work. It replaced one rest day, so keep it easy.</p><ul><li><b>Cardio.</b> 25 minutes at a pace where you can talk. A bike or incline walk is easiest to recover from.</li><li><b>Strength.</b> Sled push, farmer carry and half-kneeling chop as a circuit, 3 rounds.</li><li><b>Abs.</b> Side plank, bird dog, curl-up and dead bug. These work the trunk with low load on the spine.</li><li><b>Back routine.</b> Open it from any lifting day. About 10 minutes, 3 to 5 days a week.</li><li><b>Back off.</b> If Friday Pull numbers drop, run Cardio Day every other week.</li></ul><p class=\"lead\">Sources: <a href=\"https://doi.org/10.1093/ptj/78.7.754\" target=\"_blank\" rel=\"noopener\">McGill 1998, low back exercises</a> and a <a href=\"https://link.springer.com/article/10.1007/s40279-021-01587-7\" target=\"_blank\" rel=\"noopener\">43-study review of cardio with lifting</a>. The exact sets and times are coaching choices.</p>"
+    "summary": "Both cardio sessions and the back routine",
+    "html": "<p class=\"lead\">Thursday and Saturday pair easy cardio with functional strength and core work. Each session has its own checklist.</p><ul><li><b>Cardio.</b> 25 minutes at a pace where you can talk. A bike or incline walk is easiest to recover from.</li><li><b>Strength.</b> Sled push, farmer carry and half-kneeling chop as a circuit, 3 rounds.</li><li><b>Abs.</b> Side plank, bird dog, curl-up and dead bug. These work the trunk with low load on the spine.</li><li><b>Back routine.</b> Open it from any lifting day. About 10 minutes, 3 to 5 days a week.</li><li><b>Back off.</b> Keep the pace easy enough to talk. Stop any movement that makes your back feel worse.</li></ul><p class=\"lead\">Sources: <a href=\"https://doi.org/10.1093/ptj/78.7.754\" target=\"_blank\" rel=\"noopener\">McGill 1998, low back exercises</a> and a <a href=\"https://link.springer.com/article/10.1007/s40279-021-01587-7\" target=\"_blank\" rel=\"noopener\">43-study review of cardio with lifting</a>. The exact sets and times are coaching choices.</p>"
   },
   {
     "id": "fuel",
     "title": "Nutrition & the 160 lb goal",
     "summary": "Surplus, protein, watching the trend",
-    "html": "<div class=\"guide-content\">\n    <p class=\"lead\">Aim for gradual weight gain while lifts improve. Reaching 160 lb does not guarantee a particular appearance or seven pounds of muscle.</p>\n    <div class=\"panel\">\n      <h3>Fuel the Build</h3>\n      <ul>\n        <li><b>Start with a small surplus.</b> Add roughly 150–250 calories to the intake that keeps body weight stable with this activity level. Adjust from weight trends rather than a watch's calorie estimate.</li>\n        <li><b>Protein: 120–145 g daily.</b> A practical target near 1.6–2.0 g/kg around the goal weight. Spread it across 3–4 meals, using foods such as eggs, dairy, fish, meat, tofu or beans.</li>\n        <li><b>Watch the trend.</b> Weigh under similar morning conditions several times a week and compare weekly averages. A conservative starting target is about 0.25–0.5 lb per week. If the average is flat for 2–3 weeks, add about 100 calories daily; reduce slightly if gaining faster or waist size rises quickly.</li>\n        <li><b>Eat for performance.</b> Include carbohydrates, fruit, vegetables and dietary fats. Keep protein consistent on rest days. No supplement is required for this plan.</li>\n        <li><b>Protect the rest day.</b> Easy walking or gentle mobility is optional. Nothing is scheduled on Sunday by default.</li>\n        <li><b>Think in months.</b> At the suggested pace, a seven-pound scale increase may take roughly 14–28 weeks. Water and glycogen can move the scale sooner; muscle gain varies.</li>\n      </ul>\n    </div>\n    <p class=\"lead\">Research supports adequate protein and cautions against aggressive surpluses. The calorie adjustments and slower gain target above are practical starting choices, not guaranteed outcomes. Sources: <a href=\"https://link.springer.com/article/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">ISSN protein position stand</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/37914977/\" target=\"_blank\" rel=\"noopener\">Helms et al., energy-surplus trial (2023)</a>.</p>\n    </div>"
+    "html": "<div class=\"guide-content\">\n    <p class=\"lead\">Aim for gradual weight gain while lifts improve. Reaching 160 lb does not guarantee a particular appearance or seven pounds of muscle.</p>\n    <div class=\"panel\">\n      <h3>Fuel the Build</h3>\n      <ul>\n        <li><b>Start with a small surplus.</b> Add roughly 150–250 calories to the intake that keeps body weight stable with this activity level. Adjust from weight trends rather than a watch's calorie estimate.</li>\n        <li><b>Protein: 120–145 g daily.</b> A practical target near 1.6–2.0 g/kg around the goal weight. Spread it across 3–4 meals, using foods such as eggs, dairy, fish, meat, tofu or beans.</li>\n        <li><b>Watch the trend.</b> Weigh under similar morning conditions several times a week and compare weekly averages. A conservative starting target is about 0.25–0.5 lb per week. If the average is flat for 2–3 weeks, add about 100 calories daily; reduce slightly if gaining faster or waist size rises quickly.</li>\n        <li><b>Eat for performance.</b> Include carbohydrates, fruit, vegetables and dietary fats. Keep protein consistent on rest days. No supplement is required for this plan.</li>\n        <li><b>Protect both rest days.</b> Easy walking or gentle mobility is optional. Wednesday and Sunday are free by default.</li>\n        <li><b>Think in months.</b> At the suggested pace, a seven-pound scale increase may take roughly 14–28 weeks. Water and glycogen can move the scale sooner; muscle gain varies.</li>\n      </ul>\n    </div>\n    <p class=\"lead\">Research supports adequate protein and cautions against aggressive surpluses. The calorie adjustments and slower gain target above are practical starting choices, not guaranteed outcomes. Sources: <a href=\"https://link.springer.com/article/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">ISSN protein position stand</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/37914977/\" target=\"_blank\" rel=\"noopener\">Helms et al., energy-surplus trial (2023)</a>.</p>\n    </div>"
   },
   {
     "id": "care",
     "title": "Lifting and back safety",
     "summary": "Technique, pain and when to get help",
-    "html": "<p class=\"lead\">Train through effort, not through pain.</p><ul><li><b>Joint comfort.</b> Stop exercises that cause sharp or joint pain. Use a comfortable range and seek assessment for persistent symptoms.</li><li><b>Back pain.</b> Go lighter on Romanian deadlifts and skip cable crunches while it hurts.</li><li><b>Emergency.</b> Weakness or numbness in both legs, numbness around the groin, bladder or bowel changes, chest pain, or pain after a serious accident.</li><li><b>Call a doctor the same day.</b> Fever with back pain, or severe pain that starts suddenly or gets worse quickly.</li><li><b>Rest day.</b> Sunday by default. Easy walking or mobility is optional.</li></ul>"
+    "html": "<p class=\"lead\">Train through effort, not through pain.</p><ul><li><b>Joint comfort.</b> Stop exercises that cause sharp or joint pain. Use a comfortable range and seek assessment for persistent symptoms.</li><li><b>Back pain.</b> Go lighter on Romanian deadlifts and skip cable crunches while it hurts.</li><li><b>Emergency.</b> Weakness or numbness in both legs, numbness around the groin, bladder or bowel changes, chest pain, or pain after a serious accident.</li><li><b>Call a doctor the same day.</b> Fever with back pain, or severe pain that starts suddenly or gets worse quickly.</li><li><b>Rest days.</b> Wednesday and Sunday by default. Easy walking or mobility is optional.</li></ul>"
   }
 ];
 const BACK = {
@@ -375,31 +290,31 @@ const BACK = {
 };
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const LONG = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const KEYS = ['mon','tue','wed','thu','fri','sat','sun'];
-const PRESETS = [[3,180,60],[5,180,60],[12,180,60]];
+const KEYS = ['mon','tue','wed-rest','thu','fri-full','sat-cardio','sun'];
 /* Cast: one fighter per kind of day, Tide owns the pool. Presentation only. */
 const FIGHTERS = {
   upper: { key: 'gale', name: 'Gale', kanji: '風', color: '#5ef2a0', label: 'Upper', title: 'Wood sage' },
-  lower: { key: 'fang', name: 'Fang', kanji: '牙', color: '#ff3b6b', label: 'Lower A', title: 'Wolf huntress' },
-  push: { key: 'ember', name: 'Ember', kanji: '炎', color: '#ff7a3d', label: 'Push', title: 'Raven flame' },
-  pull: { key: 'volt', name: 'Volt', kanji: '雷', color: '#ffe14a', label: 'Pull', title: 'Storm dancer' },
-  legs: { key: 'granite', name: 'Granite', kanji: '岩', color: '#b48cff', label: 'Lower B', title: 'Sand guardian' },
+  lower: { key: 'fang', name: 'Fang', kanji: '牙', color: '#ff3b6b', label: 'Lower', title: 'Wolf huntress' },
+  push: { key: 'ember', name: 'Ember', kanji: '炎', color: '#ff7a3d', label: 'Rest', title: 'Raven flame' },
+  pull: { key: 'volt', name: 'Volt', kanji: '雷', color: '#ffe14a', label: 'Full Body', title: 'Storm dancer' },
+  legs: { key: 'granite', name: 'Granite', kanji: '岩', color: '#b48cff', label: 'Cardio', title: 'Sand guardian' },
   pool: { key: 'tide', name: 'Tide', kanji: '水', color: '#22d3ee', label: 'On break', title: 'Sea turtle sage' },
   rest: { key: 'still', name: 'Still', kanji: '静', color: '#bcd6ff', label: 'Rest', title: 'Twin lion guardian' },
   flash: { key: 'flash', name: 'Flash', kanji: '閃', color: '#5b8cff', label: 'Cardio', title: 'Toad sage' }
 };
-/* Cardio Day belongs to Flash, Sunday's rest to Still */
-const fighterOf = d => FIGHTERS[d.id] || FIGHTERS.rest;
+// Sessions with matching routines still have separate art and progress when moved.
+const CAST_BY_ORIGIN = ['upper','lower','push','flash','pull','legs','rest'];
+const fighterOf = d => FIGHTERS[CAST_BY_ORIGIN[d.origin]] || FIGHTERS.rest;
 /* scene art shown on each fighter's own day: art/scenes/<key>-<n>.webp */
 /* face x (0..1) for scenes whose subject is off center, so every face lands in the same spot */
-const SCENE_FX = {"flash-7":0.55,"flash-8":0.45,"fang-13":0.46,"ember-13":0.53,"volt-13":0.53,"granite-14":0.58,"tide-7":0.45,"still-12":0.45,"ember-11":0.52,"volt-11":0.48,"still-10":0.52,"granite-8":0.46,"ember-10":0.39,"fang-1":0.43,"fang-3":0.64,"fang-6":0.45,"fang-7":0.38,"fang-8":0.42,"gale-3":0.41,"still-5":0.37,"still-8":0.59,"volt-4":0.65,"volt-6":0.42,"volt-7":0.3,"fang-14":0.56,"fang-15":0.53,"fang-16":0.55,"ember-14":0.49,"ember-15":0.5,"ember-16":0.52,"volt-14":0.55,"volt-15":0.54,"volt-16":0.54,"still-14":0.49,"still-13":0.44,"still-15":0.45};
+const SCENE_FX = {"flash-7":0.55,"flash-8":0.45,"fang-13":0.46,"ember-13":0.53,"volt-13":0.53,"granite-14":0.58,"tide-7":0.45,"still-12":0.45,"ember-11":0.52,"volt-11":0.48,"still-10":0.52,"granite-8":0.46,"ember-10":0.39,"fang-1":0.43,"fang-3":0.64,"fang-6":0.45,"fang-7":0.38,"fang-8":0.42,"gale-3":0.41,"still-5":0.37,"still-8":0.59,"volt-4":0.65,"volt-6":0.42,"volt-7":0.3,"fang-14":0.56,"fang-15":0.53,"fang-16":0.55,"ember-14":0.49,"ember-15":0.5,"ember-16":0.52,"volt-14":0.55,"volt-15":0.54,"volt-16":0.54,"still-14":0.49,"still-13":0.44,"still-15":0.45,"fang-17":0.51,"fang-19":0.43,"fang-18":0.49,"ember-18":0.5,"ember-20":0.51,"ember-17":0.51,"ember-19":0.31,"volt-17":0.49,"volt-18":0.51,"volt-19":0.42,"still-19":0.47,"still-16":0.46,"still-18":0.5,"still-17":0.48,"fang-20":0.56,"fang-21":0.51,"fang-22":0.55,"fang-23":0.51,"fang-24":0.49,"fang-25":0.43,"still-20":0.46,"still-21":0.5,"still-22":0.31,"ember-21":0.47,"granite-15":0.48};
 /* Rotating portraits share the same setting per fighter; earlier scenes stay in art/scenes */
-const SCENES = { gale: [7], fang: [14,15,16], ember: [14,15,16], volt: [14,15,16], granite: [14], tide: [7], still: [13,14,15], flash: [9] };
+const SCENES = { gale: [7], fang: [20,23,21,25,24,22], ember: [14,18,15,21,17,19], volt: [14,17,15,18,16,19], granite: [15], tide: [7], still: [13,22,14,20,18,21], flash: [9] };
 /* Guide pages each borrow one fighter. Presentation only. */
 const TOPIC_CAST = { week: 'upper', sets: 'push', progress: 'pull', core: 'legs', cardio: 'flash', fuel: 'lower', care: 'rest' };
 const fid = f => Object.keys(FIGHTERS).find(k => FIGHTERS[k] === f);
-const heroArt = (f, inner) => '<div class="fs-hero-art" aria-hidden="true"><span class="fs-kanji">' + f.kanji + '</span>' + inner + '</div><button class="fs-hero-name" data-act="castsheet" data-k="' + fid(f) + '" aria-label="View ' + f.name + '"><span>' + f.name + '</span></button>';
-const POSE_VIEWS = ['today', 'week', 'guide', 'timer'];
+const heroArt = (f, inner) => '<div class="fs-hero-art" aria-hidden="true"><span class="fs-kanji">' + f.kanji + '</span>' + inner + '</div><button class="fs-art-open" data-act="castsheet" data-k="' + fid(f) + '" aria-label="View ' + f.name + '"></button>';
+const POSE_VIEWS = ['today', 'week', 'guide', 'victory'];
 const isSwim = d => !!d.cardio && /swim/i.test(d.cardio.short) && !/optional/i.test(d.cardio.short);
 
 const svg = (d, extra) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>';
@@ -407,7 +322,6 @@ const ICON = {
   today: svg('<path d="M4 8v8m4-11v14m8-14v14m4-11v8M8 12h8M2 12h2m16 0h2"/>'),
   week: svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>'),
   guide: svg('<path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM13 7a3 3 0 0 1 3-3h4v15h-3a4 4 0 0 0-4 2"/>'),
-  timer: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3"/>'),
   check: svg('<path d="m5 12 4 4L19 6"/>', ' stroke-width="2.4"'),
   chev: svg('<path d="m9 6 6 6-6 6"/>', ' class="fs-chev"'),
   back: svg('<path d="m15 6-6 6 6 6"/>'),
@@ -421,7 +335,6 @@ function weekStart(date) {
   d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d;
 }
 function dateKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function fmt(s) { const m = Math.floor(s / 60), ss = s % 60; return m + ':' + (ss < 10 ? '0' : '') + ss; }
 function shortDate(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
 function splitRx(pr) { const p = pr.split(' · '); return [p[0], p[1] || 'as needed']; }
 function splitCardio(note) {
@@ -437,17 +350,16 @@ function mount(root, opts) {
   let monday = weekStart(now);
   const S = {
     view: opts.view || 'today', day: opts.day == null ? null : opts.day, topic: opts.topic || null,
-    preview: !!opts.preview, checks: {}, orders: {}, storageError: !!opts.storageError, open: Object.assign({}, opts.open),
+    preview: !!opts.preview, checks: {}, orders: {}, storageError: !!opts.storageError,
     sheet: opts.sheet || null, sheetFrom: null, cast: null,
-    timer: Object.assign({ rounds: 3, work: 180, rest: 60, sound: true, round: 1, phase: 'ready', remaining: null, running: false }, opts.timer)
   };
   function art(f, d, view) {
     d = d || shownDay();
     const context = view || S.view;
-    let pose = { today: 0, week: 1, guide: 2, timer: 3 }[context] || 0;
+    let pose = { today: 0, week: 1, guide: 2, victory: 3 }[context] || 0;
     const alternate = f.key === 'tide' && d.origin === 5;
     const extra = alternate && pose < 2;
-    const file = f.key + (extra ? '-pair' : '') + '-poses.webp';
+    const file = f.key === 'fang' ? 'fang-garnet-poses.webp' : f.key + (extra ? '-pair' : '') + '-poses.webp';
     const w = extra ? 1536 : 1122, h = extra ? 1024 : 1402;
     const cw = w / 2, ch = extra ? h : f.key === 'tide' ? (pose < 2 ? 670 : 728) : h / 2;
     const x = (pose % 2) * cw, y = extra ? 0 : f.key === 'tide' ? (pose < 2 ? 0 : 674) : Math.floor(pose / 2) * ch;
@@ -490,12 +402,6 @@ function mount(root, opts) {
     write('width-v1', true);
   }
   S.artMotion =read('character-motion', true) !== false;
-  const prefs=read('prefs',{}) || {};
-  const valid=(v,min,max,fallback)=>Number.isInteger(v)&&v>=min&&v<=max?v:fallback;
-  Object.assign(S.timer,{rounds:valid(prefs.rounds,1,20,3),work:valid(prefs.work,30,300,180),rest:valid(prefs.rest,15,180,60),sound:typeof prefs.sound==='boolean'?prefs.sound:true});
-  function savePrefs() { const t=S.timer; write('prefs',{rounds:t.rounds,work:t.work,rest:t.rest,sound:t.sound}); }
-  if (S.timer.remaining == null) S.timer.remaining = S.timer.work;
-  let tick = null;
 
   function weekOf(preview) { const w = new Date(monday); if (preview) w.setDate(w.getDate() + 7 * Number(preview)); return w; }
   function weekOrder(preview) {
@@ -529,10 +435,10 @@ function mount(root, opts) {
       let saved=read('checks:swim-core-v5:'+k,null);
       if (saved===null) {
         const previous=read('checks:swim-build-v4:'+k,{});
-        const changed={upper:[5],lower:[],push:[5],pull:[4],legs:[5],rest:[]};
+        const changed={upper:[5],lower:[]};
         saved={};
         planFor(preview).forEach(d=>{
-          if (Array.isArray(previous?.[d.key])) saved[d.key]=previous[d.key].filter(i=>Number.isInteger(i)&&i>=0&&i<d.ex.length&&!changed[d.id].includes(i));
+          if (changed[d.id] && Array.isArray(previous?.[d.key])) saved[d.key]=previous[d.key].filter(i=>Number.isInteger(i)&&i>=0&&i<d.ex.length&&!changed[d.id].includes(i));
         });
         write('checks:swim-core-v5:'+k,saved);
       }
@@ -646,37 +552,10 @@ function mount(root, opts) {
     const cur = GUIDE.find(g => g.id === S.topic) || GUIDE[0];
     const tid = fid(fighterOf(planFor(false)[todayIdx])), ck = FIGHTERS[S.cast] ? S.cast : FIGHTERS[tid] ? tid : 'rest', cf = FIGHTERS[ck], tf = FIGHTERS[TOPIC_CAST[cur.id]] || cf;
     return '<div class="fs-md' + (S.topic ? ' has-detail' : '') + '"><div class="fs-col fs-md-list"><header class="fs-head fs-band fs-guidehero" style="--el:' + cf.color + '"><div class="fs-hero-text"><h1 class="fs-h1">Guide</h1><p class="fs-sub">How the plan works and why</p><p class="fs-eyebrow fs-meta">' + cf.label + ' · ' + cf.title + '</p></div>' + heroArt(cf, art(cf)) + '</header>' +
-      '<ul class="fs-cast" aria-label="The cast">' + ['upper', 'lower', 'push', 'pull', 'legs', 'pool', 'rest', 'flash'].map(k => '<li style="--el:' + FIGHTERS[k].color + '"><button class="fs-castbtn" data-act="cast" data-k="' + k + '" aria-pressed="' + (k === ck) + '" aria-label="' + FIGHTERS[k].name + ', ' + FIGHTERS[k].label + '">' + av(FIGHTERS[k]) + '<b>' + FIGHTERS[k].name + '</b><small>' + FIGHTERS[k].label + '</small></button></li>').join('') + '</ul>' +
+      '<ul class="fs-cast" aria-label="The cast">' + ['upper', 'lower', 'push', 'pull', 'legs', 'pool', 'rest', 'flash'].map(k => '<li style="--el:' + FIGHTERS[k].color + '"><button class="fs-castbtn" data-act="cast" data-k="' + k + '" aria-pressed="' + (k === ck) + '" aria-label="' + FIGHTERS[k].name + ', ' + FIGHTERS[k].label + '">' + av(FIGHTERS[k]) + '<small>' + FIGHTERS[k].label + '</small></button></li>').join('') + '</ul>' +
       '<ul class="fs-topics">' + GUIDE.map(g => '<li><button class="fs-trow" data-act="opentopic" data-topic="' + g.id + '"' + (g.id === cur.id ? ' aria-current="true"' : '') + '><span><b>' + g.title + '</b><small>' + g.summary + '</small></span>' + ICON.chev + '</button></li>').join('') + '</ul>' +
       '<button class="fs-art-toggle" data-act="artmotion" aria-pressed="' + S.artMotion + '">' + (S.artMotion ? 'Pause art' : 'Animate art') + '</button></div>' +
       '<div class="fs-col fs-md-detail fs-read"><button class="fs-back" data-act="back">' + ICON.back + 'Guide</button><header class="fs-head fs-band fs-topichero" style="--el:' + tf.color + '"><div class="fs-hero-text"><h1 class="fs-h2">' + cur.title + '</h1><p class="fs-sub">' + cur.summary + '</p></div>' + heroArt(tf, art(tf)) + '</header>' + topicHTML(cur) + '</div></div>';
-  }
-
-  function timerHTML() {
-    const t = S.timer, R = 104, C = 2 * Math.PI * R, total = t.phase === 'rest' ? t.rest : t.work;
-    const label = { ready: 'Ready', work: 'Work', rest: 'Rest', done: 'Complete' }[t.phase];
-    const btn = t.running ? 'Pause' : (t.phase === 'work' || t.phase === 'rest') ? 'Resume' : 'Start';
-    const active = t.phase === 'work' || t.phase === 'rest';
-    const openAdj = !!S.open.adjust;
-    const d = planFor(false)[todayIdx], f = fighterOf(d);
-    let ticks = '';
-    for (let i = 0; i < 60; i++) ticks += '<line class="tk' + (i % 5 ? '' : ' is-major') + '" x1="112" y1="' + (i % 5 ? 17 : 16) + '" x2="112" y2="' + (i % 5 ? 21 : 25) + '" transform="rotate(' + i * 6 + ' 112 112)"/>';
-    let pips = '';
-    if (t.rounds <= 12) {
-      for (let i = 1; i <= t.rounds; i++) pips += '<i' + (t.phase === 'done' || i < t.round ? ' class="is-done"' : (i === t.round && active ? ' class="is-on"' : '')) + '></i>';
-      pips = '<div class="fs-pips" aria-hidden="true">' + pips + '</div>';
-    }
-    return '<div class="fs-timer' + (openAdj ? ' is-adjust' : '') + '" data-phase="' + t.phase + '" style="--el:' + f.color + '"><span class="fs-timer-kanji" aria-hidden="true">' + f.kanji + '</span>' +
-      '<div class="fs-band fs-timerhero"><div class="fs-hero-text"><p class="fs-timer-name">' + f.name + '</p><p class="fs-sub">' + d.name + '</p><p class="fs-eyebrow fs-meta">' + f.title + '</p></div>' + heroArt(f, art(f, d)) + '</div>' +
-      '<div class="fs-ring"><svg viewBox="0 0 224 224">' + ticks + '<circle class="bg" cx="112" cy="112" r="' + R + '"/><circle class="fg" data-t="ring" cx="112" cy="112" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - Math.max(t.remaining, 0) / total)) + '"/></svg>' +
-      '<div class="fs-clock"><p class="fs-phase" data-t="phase">' + label + '</p><b data-t="time">' + fmt(Math.max(t.remaining, 0)) + '</b><span data-t="round">Round ' + t.round + ' of ' + t.rounds + '</span></div></div>' + pips +
-      '<div class="fs-ctl"><button class="fs-btn' + (t.running ? '' : ' is-primary') + '" data-act="toggletimer">' + btn + '</button><button class="fs-btn" data-act="resettimer">Reset</button></div>' +
-      (active ? '' : '<div class="fs-presets">' + PRESETS.map(p => '<button data-act="preset" data-p="' + p.join(',') + '" aria-pressed="' + (p[0] === t.rounds && p[1] === t.work && p[2] === t.rest) + '">' + p[0] + ' × 3 min</button>').join('') + '</div>') +
-      '<details class="fs-adjust" data-open="adjust"' + (openAdj ? ' open' : '') + '><summary>Adjust<small>' + t.rounds + ' × ' + fmt(t.work) + ' · rest ' + fmt(t.rest) + '</small></summary><div class="fs-adjust-body">' +
-      [['rounds', 'Rounds', t.rounds], ['work', 'Work', fmt(t.work)], ['rest', 'Rest', fmt(t.rest)]].map(r =>
-        '<div class="fs-set"><span>' + r[1] + '</span><span class="fs-step"><button data-act="step" data-k="' + r[0] + '" data-d="-1" aria-label="Less ' + r[1].toLowerCase() + '">−</button><b>' + r[2] + '</b><button data-act="step" data-k="' + r[0] + '" data-d="1" aria-label="More ' + r[1].toLowerCase() + '">+</button></span></div>').join('') +
-      '<div class="fs-set"><span>Bell sound</span><button class="fs-switch" role="switch" aria-checked="' + t.sound + '" aria-label="Bell sound" data-act="sound"></button></div>' +
-      '<p class="fs-hint">' + ('wakeLock' in navigator ? 'Screen stays awake while the timer runs.' : 'Keep this tab open while the timer runs.') + '</p></div></details></div>';
   }
 
   function sheetHTML() {
@@ -689,7 +568,7 @@ function mount(root, opts) {
       for (let i = 0; i < n; i++) poses += '<button data-act="castpose" data-p="' + i + '" aria-pressed="' + (i === p) + '" aria-label="Pose ' + (i + 1) + '">' + av(f, '', pd(i)[0], pd(i)[1]) + '</button>';
       return '<div class="fs-sheetwrap" data-act="closesheet"><div class="fs-sheet is-gallery" role="dialog" aria-modal="true" aria-label="' + f.name + '" style="--el:' + f.color + '">' +
         '<div class="fs-gallery" aria-hidden="true"><span class="fs-kanji">' + f.kanji + '</span>' + art(f, pd(p)[0], pd(p)[1]) + '</div>' +
-        '<h2 class="fs-h2">' + f.name + '</h2><p class="fs-eyebrow fs-meta">' + f.label + ' · ' + f.title + '</p>' +
+        '<p class="fs-eyebrow fs-meta">' + f.label + ' · ' + f.title + '</p>' +
         '<div class="fs-poses" role="group" aria-label="Poses">' + poses + '</div>' +
         '<div class="fs-poses is-cast" role="group" aria-label="Fighters">' + Object.keys(FIGHTERS).map(k => '<button data-act="castsheet" data-k="' + k + '" aria-pressed="' + (FIGHTERS[k] === f) + '" aria-label="' + FIGHTERS[k].name + '" style="--el:' + FIGHTERS[k].color + '">' + av(FIGHTERS[k], '', { origin: -1 }, 'guide') + '</button>').join('') + '</div>' +
         '<button class="fs-sheet-close" data-act="closesheet" data-close>Done</button></div></div>';
@@ -700,7 +579,7 @@ function mount(root, opts) {
       body = '<p class="fs-sheet-lead">Swap with another day. Saved checks move with the session.</p>' +
         (!S.sheet.preview && d.idx !== todayIdx ? '<button class="fs-btn is-primary" data-act="swap" data-to="' + todayIdx + '">Train today · swap with ' + plan[todayIdx].name + '</button>' : '') +
         '<div class="fs-move-list">' + plan.filter(p => p.idx !== d.idx).map(p => '<button class="fs-link" data-act="swap" data-to="' + p.idx + '">' + av(fighterOf(p), '', p) + '<span class="fs-sumtext"><b>' + LONG[p.idx] + '</b><small>' + p.name + (p.cardio ? ' + ' + p.cardio.short : '') + '</small></span>' + ICON.chev + '</button>').join('') + '</div>' +
-        '<p class="fs-hint">This week only. Five lifts, Cardio Day and one full rest day stay in the plan.</p>';
+        '<p class="fs-hint">This week only. Three lifts, two cardio and functional days and two rest days stay in the plan.</p>';
     } else if (S.sheet.kind === 'back') {
       const d = planFor(S.sheet.preview)[S.sheet.idx];
       eyebrow = LONG[d.idx] + ' · ' + d.name; title = 'Back routine';
@@ -720,17 +599,11 @@ function mount(root, opts) {
       '<h2 class="fs-h2">' + title + '</h2><p class="fs-eyebrow fs-meta">' + eyebrow + '</p>' + body + '<button class="fs-sheet-close" data-act="closesheet" data-close>Done</button></div></div>';
   }
 
-  function navTimerLabel() {
-    const tm = S.timer;
-    if (tm.phase !== 'work' && tm.phase !== 'rest') return '<span>Timer</span>';
-    return tm.running ? '<span data-t="time">' + fmt(tm.remaining) + '</span>' : '<span>Paused ' + fmt(tm.remaining) + '</span>';
-  }
-
   function stageHTML(d) {
     const f = fighterOf(d);
     return '<aside class="fs-stage" style="--el:' + f.color + '" aria-hidden="true"><span class="fs-kanji">' + f.kanji + '</span>' + art(f, d) +
       (isSwim(d) ? '<span class="fs-stage-pool">' + av(FIGHTERS.pool, '', d) + '<b>' + d.cardio.short + '</b></span>' : '') +
-      '<p><b>' + f.name + '</b><small>' + d.name + '</small></p></aside>';
+      '<p><small>' + d.name + '</small></p></aside>';
   }
   function shownDay() {
     if (S.view !== 'week') return planFor(false)[todayIdx];
@@ -738,7 +611,6 @@ function mount(root, opts) {
   }
   function mainHTML() {
     if (S.view === 'guide') return guideHTML();
-    if (S.view === 'timer') return timerHTML();
     const d = shownDay();
     if (S.view === 'today') return '<div class="fs-md has-detail">' + weekListHTML() + dayHTML(d, '') + stageHTML(d) + '</div>';
     return '<div class="fs-md' + (S.day == null ? '' : ' has-detail') + '">' + weekListHTML() + dayHTML(d, 'Week') + stageHTML(d) + '</div>';
@@ -746,8 +618,8 @@ function mount(root, opts) {
 
   /* ---------- paint ---------- */
   root.innerHTML = '<div class="fs-shell"><main class="fs-main" data-main></main><div data-sheethost></div><nav class="fs-nav" aria-label="App navigation">' +
-    [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide'], ['timer', 'Timer']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span data-navlabel>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
-  const elMain = root.querySelector('[data-main]'), elTimerTab = root.querySelector('.fs-nav [data-view="timer"]'), elSheet = root.querySelector('[data-sheethost]'), elBack = root.querySelector('[data-backdrop]');
+    [['today', 'Today'], ['week', 'Week'], ['guide', 'Guide']].map(v => '<button data-act="nav" data-view="' + v[0] + '">' + ICON[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav><div class="fs-backdrop" data-backdrop aria-hidden="true"></div></div>';
+  const elMain = root.querySelector('[data-main]'), elSheet = root.querySelector('[data-sheethost]'), elBack = root.querySelector('[data-backdrop]');
   let lastScreen = '', lastEnter = '';
   const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (opts.intro !== false && !reduceMotion) {
@@ -769,7 +641,7 @@ function mount(root, opts) {
     const d = shownDay(), own = fighterOf(d);
     let f = own; const view = S.view;
     if (S.view === 'guide') { const cur = GUIDE.find(g => g.id === S.topic); f = (cur && FIGHTERS[TOPIC_CAST[cur.id]]) || FIGHTERS[S.cast] || own; }
-    const mine = view !== 'timer' && ((opts.scenes || {})[f.key] || SCENES[f.key]);
+    const mine = ((opts.scenes || {})[f.key] || SCENES[f.key]);
     /* swim days share the stage with Tide, alternating scenes */
     const scenes = mine && (isSwim(d) && f === own ? [].concat.apply([], mine.map((n, i) => [[f.key, n], ['tide', SCENES.tide[i % SCENES.tide.length]]])) : mine.map(n => [f.key, n]));
     const key = f.key + '|' + view + '|' + d.origin + (scenes ? '|scenes' : '');
@@ -782,7 +654,7 @@ function mount(root, opts) {
     sceneList = scenes || [];
     if (sceneList.length > 1) sceneTick = setInterval(nextScene, 5000);
   }
-  /* every day the stage cycles that fighter's scene art every 5 seconds (Timer keeps the pose); it holds still while art is paused, hidden or reduced */
+  /* every day the stage cycles that fighter's scene art every 5 seconds; it holds still while art is paused, hidden or reduced */
   let sceneTick = null, sceneList = [];
   const sceneFx = kn => SCENE_FX[kn[0] + '-' + kn[1]] || 0.5;
   const sceneSrc = kn => { const file = 'scenes/' + kn[0] + '-' + kn[1] + '.webp'; return global.FS_ART && global.FS_ART[file] || 'art/' + file; };
@@ -808,14 +680,11 @@ function mount(root, opts) {
     elMain.classList.toggle('is-enter', screen + S.cast !== lastEnter); lastEnter = screen + S.cast;
     const fk = root.contains(document.activeElement) ? keyOf(document.activeElement) : null, st = elMain.scrollTop;
     elMain.innerHTML = mainHTML();
-    elMain.classList.toggle('fs-night', S.view === 'timer');
     root.firstElementChild.dataset.view = S.view;
     root.firstElementChild.style.setProperty('--el', fighterOf(shownDay()).color);
     paintBackdrop();
-    elTimerTab.querySelector('[data-navlabel], span').outerHTML = navTimerLabel().replace('<span', '<span data-navlabel');
     elSheet.innerHTML = sheetHTML();
     elMain.inert=!!S.sheet; root.querySelector('.fs-nav').inert=!!S.sheet;
-    elTimerTab.classList.toggle('is-live', S.timer.phase === 'work' || S.timer.phase === 'rest');
     root.querySelectorAll('.fs-nav button').forEach(b => { if (b.dataset.view === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     elMain.scrollTop = screen === lastScreen ? st : 0; lastScreen = screen;
     if (S.sheet && opts.autofocus !== false) { const cl = elSheet.querySelector('[data-close]'); if (cl) cl.focus({ preventScroll: true }); }
@@ -875,9 +744,9 @@ function mount(root, opts) {
     if (old) old.remove();
     const el = document.createElement('div');
     el.className = 'fs-victory'; el.setAttribute('role', 'status'); el.style.setProperty('--el', f.color);
-    el.innerHTML = '<span class="fs-v-kanji" aria-hidden="true">' + f.kanji + '</span><div class="fs-v-art" aria-hidden="true">' + art(f, d, 'timer') + '</div>' +
+    el.innerHTML = '<span class="fs-v-kanji" aria-hidden="true">' + f.kanji + '</span><div class="fs-v-art" aria-hidden="true">' + art(f, d, 'victory') + '</div>' +
       '<i class="fs-v-slash" aria-hidden="true"></i><i class="fs-v-slash is-b" aria-hidden="true"></i>' +
-      '<div class="fs-v-text"><small>' + f.name + '</small><strong>' + title + '</strong><span>' + sub + '</span></div><p class="fs-v-hint" aria-hidden="true">Tap to continue</p>';
+      '<div class="fs-v-text"><strong>' + title + '</strong><span>' + sub + '</span></div><p class="fs-v-hint" aria-hidden="true">Tap to continue</p>';
     shell.appendChild(el);
     const close = () => { if (!el.isConnected || el.classList.contains('is-out')) return; el.classList.add('is-out'); setTimeout(() => el.remove(), 280); };
     el.addEventListener('click', close);
@@ -897,57 +766,10 @@ function mount(root, opts) {
     el.querySelector('strong').animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, delay: 400, easing: 'ease-out', fill: 'both' });
     setTimeout(() => el.remove(), 1760);
   }
-  function paintTimer() {
-    const t = S.timer, total = t.phase === 'rest' ? t.rest : t.work, C = 2 * Math.PI * 104;
-    root.querySelectorAll('[data-t="time"]').forEach(e => { e.textContent = fmt(Math.max(t.remaining, 0)); });
-    const ring = root.querySelector('[data-t="ring"]'); if (ring) ring.setAttribute('stroke-dashoffset', C * (1 - Math.max(t.remaining, 0) / total));
-  }
-
-  /* ---------- timer ---------- */
-  let ctx=null, wake=null, wakePending=false, lastTick=0;
-  function ensureCtx() {
-    try { if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended')ctx.resume().catch(()=>{}); return ctx; } catch(e) { return null; }
-  }
-  function tone(freq,dur,delay,vol) {
-    if(!S.timer.sound)return;
-    try { const c=ensureCtx(); if(!c)return; const at=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.start(at);o.stop(at+dur+.02); } catch(e) {}
-  }
-  function bell(n) { for(let i=0;i<n;i++)tone(660,.5,i*.6,.4); }
-  async function acquireWake() {
-    if(wakePending||wake||!S.timer.running||document.visibilityState!=='visible')return;
-    wakePending=true;
-    try { if('wakeLock' in navigator){ const lock=await navigator.wakeLock.request('screen'); if(!S.timer.running)await lock.release(); else {wake=lock;lock.addEventListener('release',()=>{if(wake===lock)wake=null;});} } } catch(e) {} finally {wakePending=false;}
-  }
-  function releaseWake() { if(wake){wake.release().catch(()=>{});wake=null;} }
-  function step() {
-    const t=S.timer;if(!t.running)return;
-    const elapsed=Math.max(0,Math.floor((Date.now()-lastTick)/1000));if(!elapsed)return;
-    lastTick+=elapsed*1000;
-    let left=elapsed,changed=false;
-    while(left>0&&t.running){
-      if(left<t.remaining){t.remaining-=left;left=0;}
-      else {left-=t.remaining;changed=true;
-        if(t.phase==='work'){
-          if(t.round>=t.rounds){t.phase='done';t.running=false;t.remaining=0;clearInterval(tick);tick=null;releaseWake();}
-          else {t.phase='rest';t.remaining=t.rest;}
-        } else {t.round++;t.phase='work';t.remaining=t.work;}
-      }
-    }
-    if(changed){bell(t.phase==='done'?3:t.phase==='rest'?1:2);render();}
-    else {if(t.phase==='work'){if(t.remaining===10)tone(880,.14,0,.32);else if(t.remaining<=3)tone(520,.09,0,.28);}paintTimer();}
-  }
-  function run(){clearInterval(tick);lastTick=Date.now();tick=setInterval(step,1000);acquireWake();}
-  function toggleTimer(){
-    const t=S.timer;ensureCtx();
-    if(t.running){step();t.running=false;clearInterval(tick);tick=null;releaseWake();}
-    else {if(t.phase==='ready'||t.phase==='done'){t.round=1;t.phase='work';t.remaining=t.work;S.open.adjust=null;bell(2);}t.running=true;run();}
-  }
-  function idle() { return S.timer.phase === 'ready' || S.timer.phase === 'done'; }
-
   /* ---------- events ---------- */
   root.addEventListener('click', ev => {
     const el = ev.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
-    const a = el.dataset.act, t = S.timer;
+    const a = el.dataset.act;
     if (a === 'closesheet' && el.classList.contains('fs-sheetwrap') && ev.target !== el) return;
     if (a === 'artmotion') { S.artMotion = !S.artMotion; write('character-motion', S.artMotion); }
     else if (a === 'cast') { S.cast = el.dataset.k; }
@@ -977,24 +799,13 @@ function mount(root, opts) {
     else if (a === 'back') { S.day = null; S.topic = null; }
     else if (a === 'opentopic') { S.topic = el.dataset.topic; }
     else if (a === 'seg') { S.view='week'; S.preview = el.dataset.preview === '1'; S.day = null; }
-    else if (a === 'toggletimer') toggleTimer();
-    else if (a === 'resettimer') { releaseWake(); clearInterval(tick); tick = null; Object.assign(t, { running: false, round: 1, phase: 'ready', remaining: t.work }); S.open.adjust = null; }
-    else if (a === 'preset') { const p = el.dataset.p.split(',').map(Number); t.rounds = p[0]; t.work = p[1]; t.rest = p[2]; if (t.round > t.rounds) t.round = t.rounds; if (idle()) t.remaining = t.work; }
-    else if (a === 'step') {
-      const k = el.dataset.k, d = +el.dataset.d;
-      if (k === 'rounds') { t.rounds = Math.min(20, Math.max(1, t.rounds + d)); if (t.round > t.rounds) t.round = t.rounds; }
-      else if (k === 'work') { t.work = Math.min(300, Math.max(30, t.work + 15 * d)); if (idle()) t.remaining = t.work; }
-      else t.rest = Math.min(180, Math.max(15, t.rest + 15 * d));
-    }
-    else if (a === 'sound') t.sound = !t.sound;
-    if(['preset','step','sound'].includes(a))savePrefs();
     render();
     if (a === 'check' && ev.detail > 0) {
       /* detail is 0 for keyboard activation: state still changes, the moving effect is skipped */
       const row = root.querySelector(keyOf(el));
       if (row && row.getAttribute('aria-pressed') === 'true') {
         const d = planFor(S.view === 'today' ? false : S.preview)[+el.dataset.idx];
-        playCheck(row, d.id);
+        playCheck(row, CAST_BY_ORIGIN[d.origin]);
         if (done(d).length === d.ex.length) playVictory(fighterOf(d), d, 'Session complete', d.name + ' · ' + d.ex.length + ' of ' + d.ex.length);
       }
     }
@@ -1007,22 +818,16 @@ function mount(root, opts) {
   root.addEventListener('keydown', ev => {
     if(ev.key==='Tab'&&S.sheet){const all=[...elSheet.querySelectorAll('button,a[href]')];const first=all[0],last=all[all.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}}
     if (ev.key === 'Escape' && S.sheet) { S.sheet = null; render(); const f = S.sheetFrom && root.querySelector(S.sheetFrom); if (f) f.focus({ preventScroll: true }); } });
-  root.addEventListener('toggle', ev => {
-    const k = ev.target.dataset && ev.target.dataset.open; if (!k) return;
-    S.open[k] = ev.target.open;
-    if (k === 'adjust') ev.target.closest('.fs-timer').classList.toggle('is-adjust', ev.target.open);
-  }, true);
 
   function refreshDate(){
     if(opts.now)return;
     const next=new Date(),w=weekStart(next),idx=(next.getDay()+6)%7;
     if(dateKey(w)!==dateKey(monday)||idx!==todayIdx){monday=w;todayIdx=idx;S.day=null;S.sheet=null;render();}
   }
-  document.addEventListener('visibilitychange',()=>{root.classList.toggle('is-art-paused', !S.artMotion || document.hidden);if(document.visibilityState==='visible'){refreshDate();step();acquireWake();}});
+  document.addEventListener('visibilitychange',()=>{root.classList.toggle('is-art-paused', !S.artMotion || document.hidden);if(document.visibilityState==='visible'){refreshDate();}});
   window.addEventListener('focus',refreshDate);
   setInterval(refreshDate,30000);
   render();
-  if (S.timer.running) run();
   return { state: S, render: render, fx: { check: playCheck, finish: playFinish, victory: id => playVictory(FIGHTERS[id] || FIGHTERS.rest, shownDay(), 'Session complete', (FIGHTERS[id] || FIGHTERS.rest).label) } };
 }
 
